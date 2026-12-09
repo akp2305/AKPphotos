@@ -2,38 +2,44 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Akanksha Priya | Multimedia Portfolio</title>
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akanksha Priya | Photography &amp; Motion</title>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- AOS Animation Library -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
-    <!-- Google Fonts -->
+
+    <!-- Google Fonts: Whimsical Editorial Serif + Clean Sans + Subtle Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght=0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Tailwind Config for Custom Fonts & Colors -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
                         sans: ['Outfit', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
                     },
                     colors: {
-                        black: '#050505',
-                        zinc: {
-                            900: '#121214',
-                            950: '#0a0a0b',
-                        }
+                        forest: {
+                            950: '#080b09',
+                            900: '#0e1410',
+                            800: '#162019',
+                        },
+                        moss: {
+                            300: '#b7cbb4',
+                            400: '#8fb392',
+                            500: '#658b6a',
+                        },
+                        amberwarm: {
+                            300: '#ebd0a7',
+                            400: '#d8a66c',
+                        },
+                        parchment: '#f3eee4',
                     }
                 }
             }
@@ -41,642 +47,917 @@
     </script>
 
     <style>
-        /* Premium custom scrollbar */
+        :root {
+            --bg-deep: #080b09;
+            --bg-card: #101612;
+            --text-main: #f3eee4;
+            --text-muted: #9aa59b;
+            --accent-moss: #8fb392;
+            --accent-amber: #d8a66c;
+        }
+
+        html, body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+
+        /* Custom subtle scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #050505;
+            background: #080b09;
         }
         ::-webkit-scrollbar-thumb {
-            background: #27272a;
+            background: #233026;
             border-radius: 3px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #3f3f46;
-        }
-        
-        .img-hover-effect {
-            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), filter 0.8s ease;
-            filter: grayscale(20%) brightness(0.85);
-        }
-        .group:hover .img-hover-effect {
-            transform: scale(1.04);
-            filter: grayscale(0%) brightness(1);
+            background: #3a4f3f;
         }
 
-        /* Prevent background scroll when modal open without shifting window position */
+        /* Moving Ambient Nature Mist Layers */
+        .ambient-mist {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .mist-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(110px);
+            opacity: 0.24;
+            will-change: transform;
+        }
+
+        .mist-orb-1 {
+            width: 55vw;
+            height: 55vw;
+            max-width: 720px;
+            max-height: 720px;
+            top: -12%;
+            left: -10%;
+            background: radial-gradient(circle, rgba(101, 139, 106, 0.55) 0%, rgba(22, 32, 25, 0) 70%);
+            animation: driftSlowOne 24s ease-in-out infinite alternate;
+        }
+
+        .mist-orb-2 {
+            width: 50vw;
+            height: 50vw;
+            max-width: 640px;
+            max-height: 640px;
+            bottom: -15%;
+            right: -8%;
+            background: radial-gradient(circle, rgba(216, 166, 108, 0.35) 0%, rgba(22, 32, 25, 0) 70%);
+            animation: driftSlowTwo 28s ease-in-out infinite alternate;
+        }
+
+        .mist-orb-3 {
+            width: 42vw;
+            height: 42vw;
+            max-width: 520px;
+            max-height: 520px;
+            top: 40%;
+            left: 35%;
+            background: radial-gradient(circle, rgba(75, 118, 108, 0.3) 0%, rgba(14, 20, 16, 0) 70%);
+            animation: driftSlowThree 22s ease-in-out infinite alternate;
+        }
+
+        @keyframes driftSlowOne {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(8vw, 6vh, 0) scale(1.12); }
+        }
+        @keyframes driftSlowTwo {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(-9vw, -7vh, 0) scale(1.15); }
+        }
+        @keyframes driftSlowThree {
+            0% { transform: translate3d(-4vw, 3vh, 0) scale(0.95); }
+            100% { transform: translate3d(6vw, -5vh, 0) scale(1.08); }
+        }
+
+        /* Subtle film grain overlay */
+        .film-grain {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Camera Lens Custom Cursor (Desktop fine pointers only) */
+        @media (pointer: fine) {
+            body.has-lens-cursor,
+            body.has-lens-cursor a,
+            body.has-lens-cursor button,
+            body.has-lens-cursor [data-cursor] {
+                cursor: none !important;
+            }
+        }
+
+        #lensCursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate3d(-100px, -100px, 0);
+            transition: opacity 0.25s ease;
+            opacity: 0;
+        }
+
+        .lens-ring {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            margin-left: -20px;
+            margin-top: -20px;
+            border-radius: 9999px;
+            border: 1px solid rgba(243, 238, 228, 0.55);
+            box-shadow: 0 0 20px rgba(143, 179, 146, 0.14), inset 0 0 12px rgba(255, 255, 255, 0.04);
+            transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        margin 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.28s ease,
+                        background-color 0.28s ease,
+                        transform 0.28s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lens-ticks {
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 1px dashed rgba(216, 166, 108, 0.32);
+            opacity: 0.45;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+        }
+
+        .lens-dot {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            margin-left: -2.5px;
+            margin-top: -2.5px;
+            border-radius: 9999px;
+            background-color: #d8a66c;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .lens-label {
+            font-family: 'Outfit', sans-serif;
+            font-size: 9px;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #f3eee4;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        /* Cursor Hover States */
+        #lensCursor.cursor-photo .lens-ring {
+            width: 72px;
+            height: 72px;
+            margin-left: -36px;
+            margin-top: -36px;
+            border-color: rgba(216, 166, 108, 0.85);
+            background-color: rgba(8, 11, 9, 0.35);
+            backdrop-filter: blur(2px);
+        }
+        #lensCursor.cursor-photo .lens-ticks {
+            opacity: 0.9;
+            transform: rotate(65deg) scale(1.06);
+        }
+        #lensCursor.cursor-photo .lens-dot {
+            opacity: 0;
+        }
+        #lensCursor.cursor-photo .lens-label {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        #lensCursor.cursor-video .lens-ring {
+            width: 76px;
+            height: 76px;
+            margin-left: -38px;
+            margin-top: -38px;
+            border-color: rgba(143, 179, 146, 0.9);
+            background-color: rgba(14, 20, 16, 0.45);
+            backdrop-filter: blur(3px);
+        }
+        #lensCursor.cursor-video .lens-ticks {
+            opacity: 0.95;
+            transform: rotate(-75deg) scale(1.08);
+        }
+        #lensCursor.cursor-video .lens-dot {
+            opacity: 0;
+        }
+        #lensCursor.cursor-video .lens-label {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        #lensCursor.cursor-interactive .lens-ring {
+            width: 52px;
+            height: 52px;
+            margin-left: -26px;
+            margin-top: -26px;
+            border-color: rgba(143, 179, 146, 0.8);
+            background-color: rgba(143, 179, 146, 0.08);
+        }
+
+        #lensCursor.cursor-shutter .lens-ring {
+            transform: scale(0.74);
+            border-color: #f3eee4;
+        }
+
+        /* Photo Cards & Interactive Hover */
+        .photo-card {
+            position: relative;
+            overflow: hidden;
+            background-color: var(--bg-card);
+            border: 1px solid rgba(243, 238, 228, 0.08);
+            border-radius: 4px;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.4s ease,
+                        box-shadow 0.55s ease;
+        }
+
+        .photo-card:hover {
+            border-color: rgba(216, 166, 108, 0.35);
+            box-shadow: 0 22px 45px -18px rgba(0, 0, 0, 0.75);
+        }
+
+        .photo-card img {
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease;
+            filter: saturate(0.92) contrast(1.02);
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.045);
+            filter: saturate(1.04) contrast(1.04);
+        }
+
+        /* Subtle viewfinder corner brackets on hover */
+        .viewfinder-corners::before,
+        .viewfinder-corners::after {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+            z-index: 5;
+        }
+        .viewfinder-corners::before {
+            top: 10px;
+            left: 10px;
+            border-top: 1.5px solid rgba(243, 238, 228, 0.75);
+            border-left: 1.5px solid rgba(243, 238, 228, 0.75);
+            transform: translate(4px, 4px);
+        }
+        .viewfinder-corners::after {
+            bottom: 10px;
+            right: 10px;
+            border-bottom: 1.5px solid rgba(243, 238, 228, 0.75);
+            border-right: 1.5px solid rgba(243, 238, 228, 0.75);
+            transform: translate(-4px, -4px);
+        }
+        .photo-card:hover .viewfinder-corners::before,
+        .photo-card:hover .viewfinder-corners::after {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+
+        /* Tab Panel Transition */
+        .tab-panel {
+            display: none;
+            animation: panelFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes panelFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Reveal on scroll */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Prevent background scroll when modal open */
         .modal-open {
             overflow: hidden !important;
         }
+
+        /* Floating gentle sway for botanical ornaments */
+        @keyframes gentleSway {
+            0%, 100% { transform: rotate(-2deg) translateY(0px); }
+            50% { transform: rotate(2deg) translateY(-5px); }
+        }
+        .animate-sway {
+            animation: gentleSway 7s ease-in-out infinite;
+        }
+
+        /* Nav active indicator */
+        .nav-tab-btn {
+            position: relative;
+        }
+        .nav-tab-btn::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -6px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #d8a66c, transparent);
+            transform: scaleX(0);
+            transition: transform 0.35s ease;
+        }
+        .nav-tab-btn.is-active {
+            color: #f3eee4;
+        }
+        .nav-tab-btn.is-active::after {
+            transform: scaleX(1);
+        }
     </style>
 </head>
-<body class="bg-black text-zinc-300 font-sans antialiased selection:bg-white selection:text-black w-full max-w-full overflow-x-hidden">
+<body class="font-sans antialiased selection:bg-amberwarm-400 selection:text-forest-950 relative">
+
+    <!-- Scroll Progress Horizon Line -->
+    <div id="scrollProgress" class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-moss-400 via-amberwarm-400 to-moss-300 z-50 w-0 transition-[width] duration-100"></div>
+
+    <!-- Moving Ambient Nature & Travel Background -->
+    <div class="ambient-mist" aria-hidden="true">
+        <div class="mist-orb mist-orb-1" id="mistOne"></div>
+        <div class="mist-orb mist-orb-2" id="mistTwo"></div>
+        <div class="mist-orb mist-orb-3" id="mistThree"></div>
+    </div>
+    <canvas id="fireflyCanvas" class="fixed inset-0 z-[1] pointer-events-none" aria-hidden="true"></canvas>
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <!-- Custom Camera Lens Cursor (Desktop) -->
+    <div id="lensCursor" aria-hidden="true">
+        <div class="lens-ring">
+            <div class="lens-ticks"></div>
+            <span id="lensLabel" class="lens-label">FOCUS</span>
+        </div>
+        <div class="lens-dot"></div>
+    </div>
 
     <!-- Navigation -->
-    <nav class="fixed w-full z-40 top-0 transition-all duration-300 backdrop-blur-md bg-black/70 border-b border-white/5 px-4 md:px-8 py-4">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <a href="#" class="text-xl font-serif font-bold tracking-widest text-white">AKANKSHA PRIYA<span class="text-zinc-500">.</span></a>
-            <div class="hidden md:flex space-x-8 text-xs uppercase tracking-widest items-center text-zinc-400">
-                <a href="#gallery" class="hover:text-white transition-colors duration-300">Photography</a>
-                <a href="#cinema" class="hover:text-white transition-colors duration-300">Cinema</a>
-                <a href="#experience" class="hover:text-white transition-colors duration-300">Experience</a>
-                <button onclick="openModal()" class="border border-white/20 hover:border-white bg-white/5 text-white px-4 py-2 rounded-sm transition-all duration-300 tracking-widest uppercase text-[10px]">
-                    View CV
+    <nav class="fixed w-full z-40 top-0 transition-all duration-300 backdrop-blur-md bg-forest-950/75 border-b border-parchment/10 px-4 md:px-10 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center gap-4">
+            <button onclick="switchTab('home')" data-cursor="interactive" class="text-left group focus:outline-none">
+                <span class="text-xl md:text-2xl font-serif font-medium tracking-[0.14em] text-parchment group-hover:text-amberwarm-300 transition-colors">
+                    AKANKSHA PRIYA<span class="text-moss-400">.</span>
+                </span>
+            </button>
+
+            <!-- Desktop Navigation Tabs -->
+            <div class="hidden md:flex items-center space-x-10 text-xs uppercase tracking-[0.22em] text-parchment/60">
+                <button onclick="switchTab('home')" data-tab-btn="home" data-cursor="interactive" class="nav-tab-btn is-active hover:text-parchment transition-colors duration-300 py-1">
+                    Home
+                </button>
+                <button onclick="switchTab('photography')" data-tab-btn="photography" data-cursor="interactive" class="nav-tab-btn hover:text-parchment transition-colors duration-300 py-1">
+                    Photography
+                </button>
+                <button onclick="switchTab('motion-and-direction')" data-tab-btn="motion-and-direction" data-cursor="interactive" class="nav-tab-btn hover:text-parchment transition-colors duration-300 py-1">
+                    Motion &amp; Direction
                 </button>
             </div>
-            <!-- Mobile Menu button for CV -->
-            <button onclick="openModal()" class="md:hidden border border-white/20 bg-white/5 text-white px-3 py-1.5 rounded-sm text-xs tracking-widest uppercase">
-                CV
+
+            <!-- Mobile Navigation Toggle -->
+            <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden border border-parchment/20 bg-parchment/5 text-parchment px-3.5 py-1.5 rounded-full text-[11px] tracking-[0.2em] uppercase flex items-center gap-2">
+                <span id="mobileActiveTabLabel">Home</span>
+                <i class="fa-solid fa-bars text-[10px] text-amberwarm-400"></i>
             </button>
+        </div>
+
+        <!-- Mobile Dropdown Tabs -->
+        <div id="mobileMenu" class="hidden md:hidden pt-4 pb-2 border-t border-parchment/10 mt-3 flex flex-col space-y-2 text-xs uppercase tracking-[0.2em]">
+            <button onclick="switchTab('home'); toggleMobileMenu(false)" data-tab-btn="home" class="nav-tab-btn text-left py-2 px-2 text-parchment/80 hover:text-parchment">Home</button>
+            <button onclick="switchTab('photography'); toggleMobileMenu(false)" data-tab-btn="photography" class="nav-tab-btn text-left py-2 px-2 text-parchment/80 hover:text-parchment">Photography</button>
+            <button onclick="switchTab('motion-and-direction'); toggleMobileMenu(false)" data-tab-btn="motion-and-direction" class="nav-tab-btn text-left py-2 px-2 text-parchment/80 hover:text-parchment">Motion &amp; Direction</button>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header class="relative h-screen flex items-center justify-center overflow-hidden w-full max-w-full">
-        <div class="absolute inset-0 bg-gradient-to-b from-zinc-900 to-black z-0"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-zinc-800/10 via-black to-black z-0"></div>
-        
-        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto" data-aos="fade-up" data-aos-duration="1200">
-            <span class="text-xs uppercase tracking-[0.3em] text-zinc-500 block mb-4"><i class="fa-solid fa-location-dot mr-2"></i>Delhi, India</span>
-            <h1 class="text-4xl md:text-7xl lg:text-8xl font-serif text-white mb-6 tracking-tight">Visual Storyteller & Multimedia Creator</h1>
-            <p class="text-base md:text-lg text-zinc-400 font-light mb-10 max-w-xl mx-auto leading-relaxed">
-                Exploring the subtle alignment of nature, urban realities, and human connection through photography and documentary film.
-            </p>
-            <div class="flex flex-wrap justify-center gap-4">
-                <a href="#gallery" class="border border-white/20 px-6 py-3 uppercase tracking-widest text-xs hover:bg-white hover:text-black transition-all duration-500 min-w-[160px]">
-                    Portfolio
-                </a>
-                <button onclick="openModal()" class="bg-zinc-900 border border-zinc-800 px-6 py-3 uppercase tracking-widest text-xs hover:bg-zinc-800 text-white transition-all duration-500 min-w-[160px]">
-                    Interactive CV
-                </button>
-            </div>
-        </div>
-    </header>
+    <!-- Main Container -->
+    <div class="relative z-10 pt-20">
 
-    <!-- Main Grid Content -->
-    <main id="gallery" class="bg-black pt-12 w-full max-w-full overflow-hidden">
-        
-        <!-- 1. Rulers of the Sky -->
-        <section class="py-20 px-4 md:px-12 max-w-7xl mx-auto border-t border-white/5">
-            <div class="mb-12 max-w-2xl" data-aos="fade-right">
-                <h2 class="text-2xl md:text-3xl font-serif text-white mb-3">01. Rulers of the Sky</h2>
-                <p class="text-sm text-zinc-400 italic font-light">A dynamic wildlife study capturing the sharp focus, powerful wingbeats, and predatory grace of black kites and urban crows in their natural elements.</p>
-            </div>
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[200px] md:auto-rows-[280px]">
-                <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="fade-up" data-aos-delay="50">
-                    <img src="photography/Kite.webp" alt="Black Kite Focus" class="w-full h-full object-cover img-hover-effect">
+        <!-- =========================================================
+             TAB 1: HOME (Whimsical Nature Hero + Curated Best Shots)
+             ========================================================= -->
+        <section id="tab-home" class="tab-panel active">
+            <!-- Hero -->
+            <header class="relative min-h-[86vh] flex items-center justify-center overflow-hidden px-4 py-16">
+                <!-- Interactive Parallax Botanical / Compass Backdrop -->
+                <div id="heroParallax" class="absolute inset-0 pointer-events-none flex items-center justify-center opacity-20">
+                    <svg viewBox="0 0 600 600" class="w-[520px] md:w-[680px] h-auto text-moss-400 animate-sway" fill="none" stroke="currentColor" stroke-width="0.7">
+                        <circle cx="300" cy="300" r="240" stroke-dasharray="4 8"/>
+                        <circle cx="300" cy="300" r="185" stroke-opacity="0.5"/>
+                        <path d="M300 40 V560 M40 300 H560" stroke-opacity="0.25"/>
+                        <path d="M300 115 C325 180, 360 225, 300 285 C240 225, 275 180, 300 115 Z" stroke-opacity="0.45"/>
+                        <path d="M165 380 C215 335, 255 315, 300 300 C275 350, 230 390, 165 380 Z" stroke-opacity="0.35"/>
+                        <path d="M435 380 C385 335, 345 315, 300 300 C325 350, 370 390, 435 380 Z" stroke-opacity="0.35"/>
+                    </svg>
                 </div>
-                <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="fade-up" data-aos-delay="100">
-                    <img src="photography/kite 1.webp" alt="Kite Wingbeat" class="w-full h-full object-cover img-hover-effect">
-                </div>
-                <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="fade-up" data-aos-delay="150">
-                    <img src="photography/kite 3.webp" alt="Kite Flight" class="w-full h-full object-cover img-hover-effect">
-                </div>
-                <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="fade-up" data-aos-delay="200">
-                    <img src="photography/crow.webp" alt="Urban Crow Portrait" class="w-full h-full object-cover img-hover-effect">
-                </div>
-            </div>
-        </section>
 
-        <!-- 2. Where Earth Meets Silence -->
-        <section class="py-20 px-4 md:px-12 max-w-7xl mx-auto border-t border-white/5">
-            <div class="mb-12 max-w-2xl" data-aos="fade-right">
-                <h2 class="text-2xl md:text-3xl font-serif text-white mb-3">02. Where Earth Meets Silence</h2>
-                <p class="text-sm text-zinc-400 italic font-light">A poetic exploration of minimalist, mist-shrouded landscapes, capturing the quiet stillness of rural banks and endless green expanses.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 auto-rows-[300px] md:auto-rows-[400px]">
-                <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="zoom-in" data-aos-delay="50">
-                    <img src="photography/landscape 1.webp" alt="Mist Landscape 1" class="w-full h-full object-cover img-hover-effect">
-                </div>
-                <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="zoom-in" data-aos-delay="100">
-                    <img src="photography/landscape 2.webp" alt="Minimalist Bank" class="w-full h-full object-cover img-hover-effect">
-                </div>
-                <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="zoom-in" data-aos-delay="150">
-                    <img src="photography/landscape 3.webp" alt="Green Horizon" class="w-full h-full object-cover img-hover-effect">
-                </div>
-                <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="zoom-in" data-aos-delay="200">
-                    <img src="photography/landscape 4.webp" alt="Quiet Atmosphere" class="w-full h-full object-cover img-hover-effect">
-                </div>
-            </div>
-        </section>
+                <div class="relative z-10 text-center max-w-4xl mx-auto">
+                    <div class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.34em] text-moss-300/90 mb-6 px-4 py-1.5 rounded-full border border-moss-400/20 bg-forest-900/50 backdrop-blur-sm">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amberwarm-400 animate-pulse"></span>
+                        <span>Wilderness &bull; Wanderlust &bull; Visual Stories</span>
+                    </div>
 
-        <!-- 3 & 4. Avian Vignettes & Majesty in the Canopy -->
-        <section class="py-20 px-4 md:px-12 max-w-7xl mx-auto border-t border-white/5">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
-                <!-- 03 -->
-                <div>
-                    <div class="mb-8" data-aos="fade-up">
-                        <h2 class="text-2xl font-serif text-white mb-2">03. Avian Vignettes</h2>
-                        <p class="text-sm text-zinc-400 italic font-light">A close-up exploration of native birdlife, highlighting the fragile grace, sharp expressions, and quiet moments of our feathered neighbors.</p>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 auto-rows-[280px]">
-                        <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="fade-up">
-                            <img src="photography/Magpie Robin.webp" alt="Magpie Robin" class="w-full h-full object-cover img-hover-effect">
-                        </div>
-                        <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="fade-up" data-aos-delay="100">
-                            <img src="photography/Rose Ringed Parakeet.webp" alt="Rose Ringed Parakeet" class="w-full h-full object-cover img-hover-effect">
-                        </div>
-                    </div>
-                </div>
-                <!-- 04 -->
-                <div>
-                    <div class="mb-8" data-aos="fade-up" data-aos-delay="50">
-                        <h2 class="text-2xl font-serif text-white mb-2">04. Majesty in the Canopy</h2>
-                        <p class="text-sm text-zinc-400 italic font-light">A majestic wildlife feature tracking the elegant poses, vivid plumage, and commanding presence of wild peacocks perched high within the forest canopy.</p>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4 auto-rows-[134px] md:auto-rows-[132px]">
-                        <div class="group overflow-hidden bg-zinc-950 border border-white/5 col-span-2 row-span-2" data-aos="fade-up">
-                            <img src="photography/Peacock.webp" alt="Peacock Profile" class="w-full h-full object-cover img-hover-effect">
-                        </div>
-                        <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="fade-up">
-                            <img src="photography/peacock 1.webp" alt="Canopy Perch" class="w-full h-full object-cover img-hover-effect">
-                        </div>
-                        <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="fade-up" data-aos-delay="100">
-                            <img src="photography/Peacock2.webp" alt="Vivid Plumage" class="w-full h-full object-cover img-hover-effect">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+                    <h1 class="text-5xl sm:text-6xl md:text-8xl font-serif font-normal text-parchment mb-6 leading-[1.03] tracking-tight">
+                        Chasing Quiet <span class="italic text-amberwarm-300">Light</span>,<br class="hidden sm:inline">
+                        Wild <span class="italic text-moss-300">Horizons</span> &amp; Fleeting Life
+                    </h1>
 
-        <!-- 5 & 6. Faces of Joy & Tales of the Striped Forager -->
-        <section class="py-20 px-4 md:px-12 max-w-7xl mx-auto border-t border-white/5">
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-                <!-- Portrait Section -->
-                <div class="lg:col-span-1">
-                    <div class="mb-8" data-aos="fade-right">
-                        <h2 class="text-2xl font-serif text-white mb-2">05. Faces of Joy</h2>
-                        <p class="text-sm text-zinc-400 italic font-light">A heartfelt collection of portraiture capturing the raw innocence, bright smiles, and unfiltered wonder of childhood.</p>
-                    </div>
-                    <div class="group overflow-hidden bg-zinc-950 border border-white/5 h-[400px] md:h-[500px]" data-aos="fade-up">
-                        <img src="photography/portrait.webp" alt="Childhood Portrait" class="w-full h-full object-cover object-top img-hover-effect">
-                    </div>
-                </div>
-                <!-- Squirrel Section -->
-                <div class="lg:col-span-2">
-                    <div class="mb-8" data-aos="fade-left">
-                        <h2 class="text-2xl font-serif text-white mb-2">06. Tales of the Striped Forager</h2>
-                        <p class="text-sm text-zinc-400 italic font-light">A close-up wildlife series focusing on the nimble movements, alert nature, and endless curiosity of the Indian palm squirrel within its urban green habitats.</p>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4 auto-rows-[192px] md:auto-rows-[242px]">
-                        <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="fade-up" data-aos-delay="50">
-                            <img src="photography/Squirrel.webp" alt="Forager 1" class="w-full h-full object-cover img-hover-effect">
-                        </div>
-                        <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="fade-up" data-aos-delay="100">
-                            <img src="photography/Squirrel(1).webp" alt="Forager 2" class="w-full h-full object-cover img-hover-effect">
-                        </div>
-                        <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="fade-up" data-aos-delay="150">
-                            <img src="photography/Squirrel(2).webp" alt="Forager 3" class="w-full h-full object-cover img-hover-effect">
-                        </div>
-                        <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="fade-up" data-aos-delay="200">
-                            <img src="photography/Squirrel(3).webp" alt="Forager 4" class="w-full h-full object-cover img-hover-effect">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. Rhythms of the Concrete -->
-        <section class="py-20 px-4 md:px-12 max-w-7xl mx-auto border-t border-white/5">
-            <div class="mb-12 max-w-2xl" data-aos="fade-right">
-                <h2 class="text-2xl md:text-3xl font-serif text-white mb-3">07. Rhythms of the Concrete</h2>
-                <p class="text-sm text-zinc-400 italic font-light">A compelling street photography series documenting the vibrant labor, daily transits, and candid interactions that define urban street life.</p>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div class="space-y-4">
-                    <div class="group overflow-hidden bg-zinc-950 border border-white/5 h-[300px]" data-aos="fade-up">
-                        <img src="photography/street 1.webp" alt="Street Scene" class="w-full h-full object-cover img-hover-effect">
-                    </div>
-                    <div class="group overflow-hidden bg-zinc-950 border border-white/5 h-[240px]" data-aos="fade-up" data-aos-delay="50">
-                        <img src="photography/street 4.webp" alt="Street Labor Documented" class="w-full h-full object-cover img-hover-effect">
-                    </div>
-                </div>
-                <div class="space-y-4">
-                    <div class="group overflow-hidden bg-zinc-950 border border-white/5 h-[220px]" data-aos="fade-up" data-aos-delay="100">
-                        <img src="photography/street 2.webp" alt="Street Geometry" class="w-full h-full object-cover img-hover-effect">
-                    </div>
-                    <div class="group overflow-hidden bg-zinc-950 border border-white/5 h-[320px]" data-aos="fade-up" data-aos-delay="150">
-                        <img src="photography/street 5.webp" alt="Transit Capture" class="w-full h-full object-cover img-hover-effect">
-                    </div>
-                </div>
-                <div class="sm:col-span-2 lg:col-span-1">
-                    <div class="group overflow-hidden bg-zinc-950 border border-white/5 h-[350px] sm:h-[556px]" data-aos="fade-up" data-aos-delay="200">
-                        <img src="photography/street 3.webp" alt="Candid Street Interaction" class="w-full h-full object-cover img-hover-effect">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 8 & 9. Microscopic Worlds & Domestic Companions -->
-        <section class="py-20 px-4 md:px-12 max-w-7xl mx-auto border-t border-white/5">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
-                <div>
-                    <div class="mb-8" data-aos="fade-up">
-                        <h2 class="text-2xl font-serif text-white mb-2">08. Microscopic Worlds</h2>
-                        <p class="text-sm text-zinc-400 italic font-light">A macro photography look into the intricate details of garden life, from pollen-dusted insects to the hidden textures of caterpillars and flora.</p>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4 auto-rows-[160px] md:auto-rows-[200px]">
-                        <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="fade-up"><img src="photography/Bee 1.webp" alt="Macro Bee" class="w-full h-full object-cover img-hover-effect"></div>
-                        <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="fade-up" data-aos-delay="50"><img src="photography/Bee 2.webp" alt="Macro Honeybee" class="w-full h-full object-cover img-hover-effect"></div>
-                        <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="fade-up" data-aos-delay="100"><img src="photography/caterpillar 1.webp" alt="Garden Textures" class="w-full h-full object-cover img-hover-effect"></div>
-                        <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="fade-up" data-aos-delay="150"><img src="photography/flower bed.webp" alt="Flora Detail" class="w-full h-full object-cover img-hover-effect"></div>
-                    </div>
-                </div>
-                <div>
-                    <div class="mb-8" data-aos="fade-up" data-aos-delay="50">
-                        <h2 class="text-2xl font-serif text-white mb-2">09. Domestic Companions</h2>
-                        <p class="text-sm text-zinc-400 italic font-light">Candid and intimate portraits capturing the quiet curiosity, independent spirit, and soft textures of neighborhood cats.</p>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4 auto-rows-[336px] md:auto-rows-[416px]">
-                        <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="fade-up">
-                            <img src="photography/cat 1.webp" alt="Feline Portrait 1" class="w-full h-full object-cover img-hover-effect">
-                        </div>
-                        <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="fade-up" data-aos-delay="100">
-                            <img src="photography/cat 2.webp" alt="Feline Portrait 2" class="w-full h-full object-cover img-hover-effect">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 10 & 11. Echoes of the Past & Commercial Displays -->
-        <section class="py-20 px-4 md:px-12 max-w-7xl mx-auto border-t border-white/5">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
-                <div>
-                    <div class="mb-8" data-aos="fade-up">
-                        <h2 class="text-2xl font-serif text-white mb-2">10. Echoes of the Past</h2>
-                        <p class="text-sm text-zinc-400 italic font-light">An architectural exploration of historic monuments, focusing on structural geometry, weathered stone textures, and heritage storytelling.</p>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 auto-rows-[260px]">
-                        <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="fade-up">
-                            <img src="photography/historical monuments 1.webp" alt="Heritage Stone Detail" class="w-full h-full object-cover img-hover-effect">
-                        </div>
-                        <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="fade-up" data-aos-delay="100">
-                            <img src="photography/historical monuments 2.webp" alt="Structural Arch" class="w-full h-full object-cover img-hover-effect">
-                        </div>
-                    </div>
-                </div>
-                <div>
-                    <div class="mb-8" data-aos="fade-up" data-aos-delay="50">
-                        <h2 class="text-2xl font-serif text-white mb-2">11. Commercial Displays</h2>
-                        <p class="text-sm text-zinc-400 italic font-light">Clean and sharp studio product photography focusing on commercial presentation, lighting precision, and material detail.</p>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 auto-rows-[260px]">
-                        <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="fade-up">
-                            <img src="photography/Akanksha_Product_1(1).webp" alt="Studio Presentation 1" class="w-full h-full object-cover img-hover-effect">
-                        </div>
-                        <div class="group overflow-hidden bg-zinc-950 border border-white/5" data-aos="fade-up" data-aos-delay="100">
-                            <img src="photography/Akanksha_Product_2(1).webp" alt="Studio Presentation 2" class="w-full h-full object-cover img-hover-effect">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 12 & 13. Cinema Section (Sleek Lightbox Trigger Framework) -->
-        <section id="cinema" class="py-20 px-4 md:px-12 max-w-7xl mx-auto border-t border-white/5">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <span class="text-xs uppercase tracking-widest text-zinc-500 block mb-2">Moving Image Work</span>
-                <h2 class="text-3xl md:text-5xl font-serif text-white">Motion & Direction</h2>
-            </div>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            
-                <!-- Promo -->
-                <div data-aos="fade-right">
-                    <span class="text-[10px] uppercase tracking-widest text-zinc-500 block mb-1">
-                        12. Promotional Media
-                    </span>
-                
-                    <h3 class="text-xl font-serif text-white mb-2">
-                        Cinematic Previews (PROMO LCA 2025)
-                    </h3>
-                
-                    <p class="text-xs text-zinc-400 font-light mb-6">
-                        A rhythmic and high-energy musical promotional showcase built on core themes of personal adventure,
-                        timing, companionship, and celestial wonders.
+                    <p class="text-sm md:text-lg text-parchment/70 font-light mb-10 max-w-2xl mx-auto leading-relaxed">
+                        A travel-inspired visual journal of untamed wildlife, quiet botanicals, candid streets, and poetic motion captured through a curious lens.
                     </p>
-                
-                    <div onclick="openVideoTheater('ROGhgz8qKb0')"
-                         class="group relative aspect-video overflow-hidden rounded-sm border border-white/5 bg-zinc-900 shadow-2xl cursor-pointer">
-                
-                        <img
-                            src="https://img.youtube.com/vi/ROGhgz8qKb0/hqdefault.jpg"
-                            alt="PROMO LCA 2025"
-                            loading="lazy"
-                            class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
-                
-                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition"></div>
-                
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <div class="rounded-full bg-red-600 p-4 shadow-xl transition duration-300 group-hover:scale-110 group-hover:bg-red-700">
-                                <i class="fa-brands fa-youtube text-3xl text-white"></i>
+
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <button onclick="switchTab('photography')" data-cursor="interactive" class="group px-7 py-3.5 rounded-full bg-parchment text-forest-950 text-xs uppercase tracking-[0.22em] font-medium hover:bg-amberwarm-300 transition-all duration-300 flex items-center gap-3 shadow-lg shadow-black/30">
+                            <span>Explore Photography</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                        <button onclick="switchTab('motion-and-direction')" data-cursor="interactive" class="px-7 py-3.5 rounded-full border border-parchment/25 bg-forest-900/40 backdrop-blur-sm text-parchment text-xs uppercase tracking-[0.22em] hover:border-moss-400 hover:text-moss-300 transition-all duration-300">
+                            Motion &amp; Direction
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Curated Best Shots on Home Page -->
+            <section class="py-16 md:py-24 px-4 md:px-12 max-w-7xl mx-auto border-t border-parchment/10">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal-item">
+                    <div>
+                        <span class="text-[11px] uppercase tracking-[0.3em] text-moss-400 block mb-2">Curated Highlights</span>
+                        <h2 class="text-3xl md:text-5xl font-serif text-parchment">Selected <span class="italic text-amberwarm-300">Frames</span></h2>
+                    </div>
+                    <button onclick="switchTab('photography')" data-cursor="interactive" class="self-start sm:self-auto text-xs uppercase tracking-[0.22em] text-parchment/70 hover:text-amberwarm-300 transition-colors flex items-center gap-2">
+                        <span>View Complete Archive</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                </div>
+
+                <!-- Editorial Curated Layout (No titles, no descriptions, no numberings) -->
+                <div id="homeCuratedGrid" class="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
+                    <!-- Populated cleanly via JS for unified lightbox navigation -->
+                </div>
+
+                <div class="mt-16 text-center reveal-item">
+                    <button onclick="switchTab('photography')" data-cursor="interactive" class="inline-flex items-center gap-3 px-8 py-4 rounded-full border border-moss-400/35 bg-forest-900/60 hover:bg-moss-400/15 hover:border-amberwarm-400/60 text-parchment text-xs uppercase tracking-[0.24em] transition-all duration-300">
+                        <span>Step Into the Full Photography Gallery</span>
+                        <i class="fa-solid fa-camera-retro text-amberwarm-400"></i>
+                    </button>
+                </div>
+            </section>
+        </section>
+
+        <!-- =========================================================
+             TAB 2: PHOTOGRAPHY (All Sorted Categories, No Numbers/Blurbs)
+             ========================================================= -->
+        <section id="tab-photography" class="tab-panel">
+            <div class="py-12 md:py-20 px-4 md:px-12 max-w-7xl mx-auto">
+                <!-- Gallery Header -->
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-[11px] uppercase tracking-[0.32em] text-moss-400 block mb-3">Visual Archive</span>
+                    <h1 class="text-4xl md:text-6xl font-serif text-parchment mb-6">
+                        Through the <span class="italic text-amberwarm-300">Lens</span>
+                    </h1>
+
+                    <!-- Interactive Category Filter Pills -->
+                    <div id="photoFilterBar" class="flex flex-wrap justify-center gap-2.5 mt-6">
+                        <button onclick="filterPhotography('all')" data-filter="all" data-cursor="interactive" class="filter-pill px-5 py-2 rounded-full text-xs uppercase tracking-[0.18em] border transition-all duration-300 bg-parchment text-forest-950 border-parchment">
+                            All
+                        </button>
+                        <button onclick="filterPhotography('wildlife')" data-filter="wildlife" data-cursor="interactive" class="filter-pill px-5 py-2 rounded-full text-xs uppercase tracking-[0.18em] border transition-all duration-300 border-parchment/20 text-parchment/75 hover:border-moss-400 hover:text-parchment">
+                            Wildlife &amp; Botanicals
+                        </button>
+                        <button onclick="filterPhotography('street')" data-filter="street" data-cursor="interactive" class="filter-pill px-5 py-2 rounded-full text-xs uppercase tracking-[0.18em] border transition-all duration-300 border-parchment/20 text-parchment/75 hover:border-moss-400 hover:text-parchment">
+                            Street &amp; Portraits
+                        </button>
+                        <button onclick="filterPhotography('mobile')" data-filter="mobile" data-cursor="interactive" class="filter-pill px-5 py-2 rounded-full text-xs uppercase tracking-[0.18em] border transition-all duration-300 border-parchment/20 text-parchment/75 hover:border-moss-400 hover:text-parchment">
+                            Mobile Photography
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Categorized Masonry Container -->
+                <div id="photographySections" class="space-y-20"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 3: MOTION & DIRECTION
+             ========================================================= -->
+        <section id="tab-motion-and-direction" class="tab-panel">
+            <div class="py-12 md:py-20 px-4 md:px-12 max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-6xl font-serif text-parchment">Motion &amp; Direction</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- India in Motion (Local Video) -->
+                    <div class="lg:col-span-2 reveal-item">
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-moss-400 block mb-1.5">
+                            Travel &amp; Motion Film
+                        </span>
+                        <h3 class="text-2xl md:text-3xl font-serif text-parchment mb-3">
+                            India in Motion
+                        </h3>
+                        <div onclick="openLocalVideoTheater('video/India in motion.mp4')"
+                             data-cursor="video"
+                             class="tilt-card group relative aspect-video overflow-hidden rounded-sm border border-parchment/15 bg-forest-900 shadow-2xl">
+                            <video
+                                src="video/India in motion.mp4#t=2"
+                                preload="metadata"
+                                muted
+                                loop
+                                playsinline
+                                class="india-preview-video absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+                            </video>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent group-hover:bg-black/20 transition"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-parchment/90 text-forest-950 flex items-center justify-center shadow-2xl transition duration-300 group-hover:scale-110 group-hover:bg-amberwarm-300">
+                                    <i class="fa-solid fa-play text-xl md:text-2xl ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Promo -->
+                    <div class="reveal-item">
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-moss-400 block mb-1.5">
+                            Promotional Media
+                        </span>
+                        <h3 class="text-xl md:text-2xl font-serif text-parchment mb-2">
+                            Cinematic Previews (PROMO LCA 2025)
+                        </h3>
+                        <p class="text-xs text-parchment/65 font-light mb-6 leading-relaxed">
+                            A rhythmic and high-energy musical promotional showcase built on core themes of personal adventure,
+                            timing, companionship, and celestial wonders.
+                        </p>
+                        <div onclick="openVideoTheater('ROGhgz8qKb0')"
+                             data-cursor="video"
+                             class="tilt-card group relative aspect-video overflow-hidden rounded-sm border border-parchment/10 bg-forest-900 shadow-2xl">
+                            <img
+                                src="https://img.youtube.com/vi/ROGhgz8qKb0/hqdefault.jpg"
+                                alt="PROMO LCA 2025"
+                                loading="lazy"
+                                class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="rounded-full bg-red-600/95 p-4 shadow-xl transition duration-300 group-hover:scale-110 group-hover:bg-red-700">
+                                    <i class="fa-brands fa-youtube text-3xl text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Short Film -->
+                    <div class="reveal-item">
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-moss-400 block mb-1.5">
+                            Independent Film Production
+                        </span>
+                        <h3 class="text-xl md:text-2xl font-serif text-parchment mb-2">
+                            KHEL — Short Film
+                        </h3>
+                        <p class="text-xs text-parchment/65 font-light mb-6 leading-relaxed">
+                            An emotional narrative exploring sports, perseverance, trust, competition, and friendship.
+                            Roles: Director, Cinematographer, Editor.
+                        </p>
+                        <div onclick="openVideoTheater('i1T090PPQ9Q')"
+                             data-cursor="video"
+                             class="tilt-card group relative aspect-video overflow-hidden rounded-sm border border-parchment/10 bg-forest-900 shadow-2xl">
+                            <img
+                                src="https://img.youtube.com/vi/i1T090PPQ9Q/hqdefault.jpg"
+                                alt="KHEL Short Film"
+                                loading="lazy"
+                                class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="rounded-full bg-red-600/95 p-4 shadow-xl transition duration-300 group-hover:scale-110 group-hover:bg-red-700">
+                                    <i class="fa-brands fa-youtube text-3xl text-white"></i>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            
-                <!-- Short Film -->
-                <div data-aos="fade-left">
-                    <span class="text-[10px] uppercase tracking-widest text-zinc-500 block mb-1">
-                        13. Independent Film Production
-                    </span>
-                
-                    <h3 class="text-xl font-serif text-white mb-2">
-                        KHEL — Short Film
-                    </h3>
-                
-                    <p class="text-xs text-zinc-400 font-light mb-6">
-                        An emotional narrative exploring sports, perseverance, trust, competition, and friendship.
-                        Roles: Director, Cinematographer, Editor.
-                    </p>
-                
-                    <div onclick="openVideoTheater('i1T090PPQ9Q')"
-                         class="group relative aspect-video overflow-hidden rounded-sm border border-white/5 bg-zinc-900 shadow-2xl cursor-pointer">
-                
-                        <img
-                            src="https://img.youtube.com/vi/i1T090PPQ9Q/hqdefault.jpg"
-                            alt="KHEL Short Film"
-                            loading="lazy"
-                            class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
-                
-                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition"></div>
-                
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <div class="rounded-full bg-red-600 p-4 shadow-xl transition duration-300 group-hover:scale-110 group-hover:bg-red-700">
-                                <i class="fa-brands fa-youtube text-3xl text-white"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            
-            </div>            
-        </section>
-
-        <!-- Experience Overview & Technical Matrix -->
-        <section id="experience" class="py-20 px-4 md:px-12 max-w-7xl mx-auto border-t border-white/5">
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
-                <div data-aos="fade-up">
-                    <h3 class="text-xs uppercase tracking-widest text-zinc-500 mb-6">Expertise Matrix</h3>
-                    <div class="space-y-6">
-                        <div>
-                            <h4 class="text-sm font-medium text-white mb-2">Production & Capture</h4>
-                            <p class="text-xs text-zinc-400 leading-relaxed">Videography, Cinematography, Field Documentation, Architectural & Wildlife Documentation, Event Coverage.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-sm font-medium text-white mb-2">Production Execution & Software Tools</h4>
-                            <p class="text-xs text-zinc-400 leading-relaxed">Adobe Premiere Pro, After Effects (Basic), Photoshop, Audition, Audacity, Canva, Capcut.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-sm font-medium text-white mb-2">Strategic Communication</h4>
-                            <p class="text-xs text-zinc-400 leading-relaxed">Social Media Architecture, Digital Storytelling, Outreach Strategy, Research Foundations, Cross-functional Coordination.</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="lg:col-span-2" data-aos="fade-up" data-aos-delay="100">
-                    <h3 class="text-xs uppercase tracking-widest text-zinc-500 mb-6">Selected Industry Engagement</h3>
-                    <div class="space-y-6 border-l border-zinc-800 pl-4 ml-1">
-                        <div class="relative">
-                            <span class="text-[10px] tracking-wider text-zinc-500 block">Nov 2025 — May 2026</span>
-                            <h4 class="text-sm font-medium text-white">Centre for Professional Development in Higher Education (DU)</h4>
-                            <p class="text-xs text-zinc-400 mt-1 break-words">Managed production operational logic, handled dynamic stakeholder communication arrays, system updates, and systematic participant dataset custody.</p>
-                        </div>
-                        <div class="relative">
-                            <span class="text-[10px] tracking-wider text-zinc-500 block">July — Nov 2025</span>
-                            <h4 class="text-sm font-medium text-white">Budding Mariner</h4>
-                            <p class="text-xs text-zinc-400 mt-1 break-words">Engineered over 100 high-fidelity pedagogical diagrams and structured digital learning presentations from technical, complex raw datasets.</p>
-                        </div>
-                        <div class="relative">
-                            <span class="text-[10px] tracking-wider text-zinc-500 block">July 2025 (1 Month)</span>
-                            <h4 class="text-sm font-medium text-white">A. P. Khanna Textiles Pvt. Ltd</h4>
-                            <p class="text-xs text-zinc-400 mt-1 break-words">Assisted in creative corporate digital architecture development and managed social narrative video distribution patterns.</p>
-                        </div>
-                        <div class="relative">
-                            <span class="text-[10px] tracking-wider text-zinc-500 block">June — July 2025</span>
-                            <h4 class="text-sm font-medium text-white">New Delhi Nature Society (NDNS)</h4>
-                            <p class="text-xs text-zinc-400 mt-1 break-words">Produced high-engagement micro-documentary short forms, thematic audio podcasts, and on-site media configurations for strategic conservation advocacy.</p>
-                        </div>
-                        <div class="relative">
-                            <span class="text-[10px] tracking-wider text-zinc-500 block">Feb – March 2024</span>
-                            <h4 class="text-sm font-medium text-white">Samarth Bharat Project - Bhaorao Deoras Seva Nyas</h4>
-                            <p class="text-xs text-zinc-400 mt-1 break-words">Captured documentary photography for annual reports focusing on social development infrastructure metrics.</p>
-                        </div>
-                        <div class="relative">
-                            <span class="text-[10px] tracking-wider text-zinc-500 block">2023 — 2024</span>
-                            <h4 class="text-sm font-medium text-white">Unnat Bharat Abhiyan</h4>
-                            <p class="text-xs text-zinc-400 mt-1 break-words">Conducted community engagement and rural development activities as part of the Unnat Bharat Abhiyan Internship Programme.</p>
-                        </div>
-                    </div>
-                </div>
             </div>
         </section>
 
-    </main>
+    </div>
 
-    <!-- Footer -->
-    <footer class="bg-black py-16 border-t border-white/5 text-center w-full max-w-full overflow-hidden">
+    <!-- Footer (Location removed, Email updated to akanshap033@gmail.com) -->
+    <footer class="relative z-10 bg-forest-950/90 py-16 border-t border-parchment/10 text-center w-full max-w-full overflow-hidden">
         <div class="max-w-4xl mx-auto px-4">
-            <h2 class="text-xl font-serif text-white tracking-widest mb-6">AKANKSHA PRIYA</h2>
-            
-            <div class="flex flex-wrap justify-center gap-6 text-xs text-zinc-400 mb-8 font-light max-w-full">
-                <a href="mailto:aziel231105@gmail.com" class="hover:text-white transition-colors break-all inline-block"><i class="fa-regular fa-envelope mr-2 text-zinc-600"></i>aziel231105@gmail.com</a>
-                <a href="tel:+918540916141" class="hover:text-white transition-colors break-all inline-block"><i class="fa-solid fa-phone mr-2 text-zinc-600"></i>+91 8540916141</a>
-                <a href="https://www.linkedin.com/in/akanksha-priya-46048a3b3/" target="_blank" class="hover:text-white transition-colors inline-block"><i class="fa-brands fa-linkedin-in mr-2 text-zinc-600"></i>LinkedIn</a>
-                <a href="https://github.com/akp2305" target="_blank" class="hover:text-white transition-colors inline-block"><i class="fa-brands fa-github mr-2 text-zinc-600"></i>GitHub</a>
+            <h2 class="text-xl font-serif text-parchment tracking-[0.2em] mb-6">AKANKSHA PRIYA</h2>
+
+            <div class="flex flex-wrap justify-center gap-6 text-xs text-parchment/65 mb-8 font-light max-w-full">
+                <a href="mailto:akanshap033@gmail.com" data-cursor="interactive" class="hover:text-amberwarm-300 transition-colors break-all inline-block">
+                    <i class="fa-regular fa-envelope mr-2 text-moss-400"></i>akanshap033@gmail.com
+                </a>
+                <a href="tel:+918540916141" data-cursor="interactive" class="hover:text-amberwarm-300 transition-colors break-all inline-block">
+                    <i class="fa-solid fa-phone mr-2 text-moss-400"></i>+91 8540916141
+                </a>
+                <a href="https://www.linkedin.com/in/akanksha-priya-46048a3b3/" target="_blank" rel="noopener noreferrer" data-cursor="interactive" class="hover:text-amberwarm-300 transition-colors inline-block">
+                    <i class="fa-brands fa-linkedin-in mr-2 text-moss-400"></i>LinkedIn
+                </a>
+                <a href="https://github.com/akp2305" target="_blank" rel="noopener noreferrer" data-cursor="interactive" class="hover:text-amberwarm-300 transition-colors inline-block">
+                    <i class="fa-brands fa-github mr-2 text-moss-400"></i>GitHub
+                </a>
             </div>
-            
-            <p class="text-[11px] text-zinc-600 tracking-widest uppercase">&copy; 2026 Akanksha Priya. Crafted with absolute precision.</p>
+
+            <p class="text-[11px] text-parchment/40 tracking-[0.22em] uppercase">&copy; 2026 Akanksha Priya.</p>
         </div>
     </footer>
 
-    <!-- INTERACTIVE CV MODAL POPUP -->
-    <div id="cvModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 md:p-6 bg-black/85 backdrop-blur-md">
-        <div class="bg-zinc-950 border border-white/10 w-full max-w-4xl max-h-[90vh] rounded-sm shadow-2xl flex flex-col overflow-hidden relative">
-            <div class="flex justify-between items-center px-6 py-4 border-b border-white/10 bg-zinc-950 z-10">
-                <div>
-                    <h2 class="text-lg font-serif text-white tracking-wide">Curriculum Vitae</h2>
-                    <p class="text-[10px] text-zinc-500 uppercase tracking-widest">Akanksha Priya &bull; Delhi, India</p>
-                </div>
-                <button onclick="closeModal()" class="text-zinc-400 hover:text-white text-xl p-2 focus:outline-none transition-colors">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <!-- Scrollable CV Context -->
-            <div class="overflow-y-auto p-6 md:p-8 space-y-8 text-xs leading-relaxed text-zinc-300">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-zinc-900/50 p-4 border border-white/5 rounded-sm">
-                    <div class="space-y-1">
-                        <p class="text-white font-medium">Akanksha Priya</p>
-                        <p class="text-zinc-400"><i class="fa-solid fa-location-dot mr-2 text-zinc-600"></i>Delhi, India</p>
-                        <p class="text-zinc-400"><i class="fa-regular fa-calendar mr-2 text-zinc-600"></i>DOB: 23/11/2005</p>
-                    </div>
-                    <div class="space-y-1 sm:text-right flex flex-col sm:items-end">
-                        <a href="mailto:aziel231105@gmail.com" class="text-zinc-400 hover:text-white break-all"><i class="fa-regular fa-envelope mr-2 text-zinc-600"></i>aziel231105@gmail.com</a>
-                        <a href="tel:+918540916141" class="text-zinc-400 hover:text-white break-all"><i class="fa-solid fa-phone mr-2 text-zinc-600"></i>+91 8540916141</a>
-                        <div class="pt-1 flex gap-3 text-sm">
-                            <a href="https://www.linkedin.com/in/akanksha-priya-46048a3b3/" target="_blank" class="text-zinc-500 hover:text-white"><i class="fa-brands fa-linkedin"></i></a>
-                            <a href="https://github.com/akp2305" target="_blank" class="text-zinc-500 hover:text-white"><i class="fa-brands fa-square-github"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Education -->
-                <div>
-                    <h3 class="text-white font-serif text-sm tracking-wider uppercase border-b border-white/5 pb-2 mb-3">Educational Profiles</h3>
-                    <div class="overflow-x-auto w-full max-w-full block">
-                        <table class="w-full text-left text-zinc-400 min-w-[500px]">
-                            <thead>
-                                <tr class="text-white border-b border-white/10 text-[11px]">
-                                    <th class="pb-2 font-medium">Course / Examination</th>
-                                    <th class="pb-2 font-medium">Institution / University</th>
-                                    <th class="pb-2 font-medium">Year</th>
-                                    <th class="pb-2 font-medium text-right">Performance</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-white/5">
-                                <tr>
-                                    <td class="py-3 text-white">B.A. (Hons) Multimedia & Mass Comm</td>
-                                    <td class="py-3">Indraprastha College for Women (DU)</td>
-                                    <td class="py-3">2026</td>
-                                    <td class="py-3 text-right text-white font-medium">8.59 CGPA</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-3 text-white">CBSE (Class 12th Science)</td>
-                                    <td class="py-3">Mother Teresa Academy (Darbhanga)</td>
-                                    <td class="py-3">2023</td>
-                                    <td class="py-3 text-right font-medium">75%</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-3 text-white">CBSE (Class 10th)</td>
-                                    <td class="py-3">DAV Public School (Darbhanga)</td>
-                                    <td class="py-3">2021</td>
-                                    <td class="py-3 text-right font-medium">90%</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Internships -->
-                <div>
-                    <h3 class="text-white font-serif text-sm tracking-wider uppercase border-b border-white/5 pb-2 mb-3">Professional Internships</h3>
-                    <div class="space-y-4">
-                        <div>
-                            <div class="flex flex-col sm:flex-row justify-between text-zinc-400 font-medium mb-1">
-                                <span class="text-white">Centre for Professional Development in Higher Education (DU)</span>
-                                <span class="text-xs mt-0.5 sm:mt-0">Nov 2025 — May 2026</span>
-                            </div>
-                            <p class="text-zinc-400 pl-3 border-l border-zinc-800 break-words">Managed backend technical configurations for online educational initiatives, synchronized data matrices, and handled core participant communication platforms.</p>
-                        </div>
-                        <div>
-                            <div class="flex flex-col sm:flex-row justify-between text-zinc-400 font-medium mb-1">
-                                <span class="text-white">Budding Mariner</span>
-                                <span class="text-xs mt-0.5 sm:mt-0">July — Nov 2025</span>
-                            </div>
-                            <p class="text-zinc-400 pl-3 border-l border-zinc-800 break-words">Engineered over 100 discrete technical visual assets and educational data layouts constructed from comprehensive raw datasets.</p>
-                        </div>
-                        <div>
-                            <div class="flex flex-col sm:flex-row justify-between text-zinc-400 font-medium mb-1">
-                                <span class="text-white">A. P. Khanna Textiles Pvt. Ltd</span>
-                                <span class="text-xs mt-0.5 sm:mt-0">July 2025 (1 Month)</span>
-                            </div>
-                            <p class="text-zinc-400 pl-3 border-l border-zinc-800 break-words">Assisted in creative corporate digital architecture development and managed social narrative video distribution patterns.</p>
-                        </div>
-                        <div>
-                            <div class="flex flex-col sm:flex-row justify-between text-zinc-400 font-medium mb-1">
-                                <span class="text-white">NDNS (New Delhi Nature Society)</span>
-                                <span class="text-xs mt-0.5 sm:mt-0">June — July 2025</span>
-                            </div>
-                            <p class="text-zinc-400 pl-3 border-l border-zinc-800 break-words">Produced distinct micro-documentary features, visual reports, and ecosystem protection podcasts alongside real-world documentary operations.</p>
-                        </div>
-                        <div>
-                            <div class="flex flex-col sm:flex-row justify-between text-zinc-400 font-medium mb-1">
-                                <span class="text-white">Samarth Bharat Project - Bhaorao Deoras Seva Nyas</span>
-                                <span class="text-xs mt-0.5 sm:mt-0">Feb – March 2024</span>
-                            </div>
-                            <p class="text-zinc-400 pl-3 border-l border-zinc-800 break-words">Captured documentary photography for annual reports focusing on social development infrastructure.</p>
-                        </div>
-                        <div>
-                            <div class="flex flex-col sm:flex-row justify-between text-zinc-400 font-medium mb-1">
-                                <span class="text-white">Unnat Bharat Abhiyan</span>
-                                <span class="text-xs mt-0.5 sm:mt-0">2023 — 2024</span>
-                            </div>
-                            <p class="text-zinc-400 pl-3 border-l border-zinc-800 break-words">Conducted community engagement and rural development activities as part of the Unnat Bharat Abhiyan Internship Programme.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Academic Projects -->
-                <div>
-                    <h3 class="text-white font-serif text-sm tracking-wider uppercase border-b border-white/5 pb-2 mb-3">Academic Project Track</h3>
-                    <ul class="space-y-2 pl-4 list-disc marker:text-zinc-700 text-zinc-400">
-                        <li><strong class="text-white">Short Film (KHEL):</strong> Spearheaded execution metrics as Director, Principal Cinematographer, and Editor.</li>
-                        <li><strong class="text-white">News Package:</strong> Managed local field capture and post-production processing tracking architectural spaces.</li>
-                        <li><strong class="text-white">Stray Dog Welfare Campaign:</strong> Generated full PSA design systems, script lines, and interactive communication layout tools.</li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div class="p-4 border-t border-white/10 bg-zinc-900/40 flex justify-end">
-                <button onclick="closeModal()" class="bg-zinc-800 text-white hover:bg-zinc-700 px-5 py-2 text-[11px] uppercase tracking-widest rounded-sm transition-colors">
-                    Close Layout
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- PURE LIGHTBOX CINEMA THEATER POPUP -->
+    <!-- CINEMA THEATER POPUP (Supports Both YouTube Embeds & Local MP4 Video) -->
     <div id="videoTheaterModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/95 backdrop-blur-xl transition-all duration-300">
-        <button onclick="closeVideoTheater()" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-2xl z-50 bg-black/50 w-10 h-10 rounded-full flex items-center justify-center border border-white/10 transition-colors">
+        <button onclick="closeVideoTheater()" data-cursor="interactive" aria-label="Close video player" class="absolute top-4 right-4 text-parchment/70 hover:text-parchment text-xl z-50 bg-forest-900/80 w-11 h-11 rounded-full flex items-center justify-center border border-parchment/15 transition-colors">
             <i class="fa-solid fa-xmark"></i>
         </button>
-        <div class="w-full max-w-5xl aspect-video bg-zinc-950 border border-white/10 rounded-sm overflow-hidden shadow-2xl relative">
-            <iframe id="theaterIframe" class="absolute inset-0 w-full h-full" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <div class="w-full max-w-5xl aspect-video bg-forest-950 border border-parchment/15 rounded-sm overflow-hidden shadow-2xl relative">
+            <iframe id="theaterIframe" class="hidden absolute inset-0 w-full h-full" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            <video id="theaterLocalVideo" class="hidden absolute inset-0 w-full h-full object-contain bg-black" controls playsinline></video>
         </div>
     </div>
 
-    <!-- PURE LIGHTBOX IMAGE THEATER POPUP -->
+    <!-- LIGHTBOX IMAGE THEATER POPUP (With Next / Prev & Keyboard Controls) -->
     <div id="imageTheaterModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/95 backdrop-blur-xl transition-all duration-300">
-        <button onclick="closeImageTheater()" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-2xl z-55 bg-black/60 w-12 h-12 rounded-full flex items-center justify-center border border-white/10 transition-colors shadow-lg">
+        <button onclick="closeImageTheater()" data-cursor="interactive" aria-label="Close lightbox" class="absolute top-4 right-4 text-parchment/75 hover:text-parchment text-xl z-50 bg-forest-900/80 w-11 h-11 rounded-full flex items-center justify-center border border-parchment/15 transition-colors shadow-lg">
             <i class="fa-solid fa-xmark"></i>
         </button>
+
+        <button onclick="stepImageTheater(-1)" data-cursor="interactive" aria-label="Previous photograph" class="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 text-parchment/75 hover:text-amberwarm-300 z-50 bg-forest-900/70 hover:bg-forest-900 w-11 h-11 rounded-full flex items-center justify-center border border-parchment/15 transition-all">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
         <div class="max-w-full max-h-[calc(100svh-4rem)] flex items-center justify-center p-2 relative">
-            <img id="theaterImage" class="max-w-full max-h-[calc(100svh-6rem)] object-contain rounded-sm shadow-2xl border border-white/5" src="" alt="">
+            <img id="theaterImage" class="max-w-full max-h-[calc(100svh-5.5rem)] object-contain rounded-sm shadow-2xl border border-parchment/10 transition-transform duration-300" src="" alt="Photograph">
         </div>
+
+        <button onclick="stepImageTheater(1)" data-cursor="interactive" aria-label="Next photograph" class="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 text-parchment/75 hover:text-amberwarm-300 z-50 bg-forest-900/70 hover:bg-forest-900 w-11 h-11 rounded-full flex items-center justify-center border border-parchment/15 transition-all">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
     </div>
 
-    <!-- Scripts -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        AOS.init({
-            once: true,
-            offset: 80,
-            duration: 900,
-            easing: 'ease-out-cubic',
-        });
+        // =========================================================
+        // PHOTOGRAPHY DATA (Sorted cleanly, zero titles/blurbs/numbers)
+        // =========================================================
+        const HOME_HIGHLIGHTS = [
+            { src: 'photography/wildlife/108 moon-24.png', category: 'wildlife' },
+            { src: 'photography/mobile photography/108 moon-8.png', category: 'mobile' },
+            { src: 'photography/wildlife/108 moon-3.png', category: 'wildlife' },
+            { src: 'photography/street/Street 1-2.png', category: 'street' },
+            { src: 'photography/mobile photography/108 moon-20.png', category: 'mobile' },
+            { src: 'photography/wildlife/108 moon-10.png', category: 'wildlife' },
+            { src: 'photography/wildlife/108 moon-12.png', category: 'wildlife' },
+            { src: 'photography/wildlife/108 moon-31.png', category: 'wildlife' },
+            { src: 'photography/mobile photography/108 moon-9.png', category: 'mobile' }
+        ];
 
-        // CV Modal Framework
-        const cvModal = document.getElementById('cvModal');
-        function openModal() {
-            cvModal.classList.remove('hidden');
-            cvModal.classList.add('flex');
-            document.body.classList.add('modal-open');
-        }
-        function closeModal() {
-            cvModal.classList.add('hidden');
-            cvModal.classList.remove('flex');
-            document.body.classList.remove('modal-open');
+        const PHOTO_COLLECTIONS = [
+            {
+                id: 'wildlife',
+                heading: 'Wildlife & Botanicals',
+                photos: [
+                    'photography/wildlife/108 moon-3.png',
+                    'photography/wildlife/108 moon-24.png',
+                    'photography/wildlife/108 moon-10.png',
+                    'photography/wildlife/108 moon-11.png',
+                    'photography/wildlife/108 moon-12.png',
+                    'photography/wildlife/108 moon-21.png',
+                    'photography/wildlife/108 moon-22.png',
+                    'photography/wildlife/108 moon-14.png',
+                    'photography/wildlife/108 moon-31.png',
+                    'photography/wildlife/108 moon-5.png',
+                    'photography/wildlife/108 moon-23.png',
+                    'photography/wildlife/108 moon-26.png',
+                    'photography/wildlife/108 moon-13.png',
+                    'photography/wildlife/108 moon-15.png',
+                    'photography/wildlife/108 moon-4.png',
+                    'photography/wildlife/108 moon-27.png',
+                    'photography/wildlife/108 moon-28.png',
+                    'photography/wildlife/108 moon-29.png'
+                ]
+            },
+            {
+                id: 'street',
+                heading: 'Street & Portraits',
+                photos: [
+                    'photography/street/Street 1-2.png',
+                    'photography/108 moon-25.png',
+                    'photography/street/108 moon.png',
+                    'photography/108 moon-19.png',
+                    'photography/street/Street 1-3.png',
+                    'photography/street/Street 1-4.png'
+                ]
+            },
+            {
+                id: 'mobile',
+                heading: 'Mobile Photography',
+                photos: [
+                    'photography/mobile photography/108 moon-8.png',
+                    'photography/mobile photography/108 moon-20.png',
+                    'photography/mobile photography/108 moon-17.png',
+                    'photography/mobile photography/108 moon-9.png',
+                    'photography/mobile photography/108 moon-18.png',
+                    'photography/mobile photography/108 moon-7.png',
+                    'photography/mobile photography/108 moon-16.png',
+                    'photography/mobile photography/108 moon-6.png'
+                ]
+            }
+        ];
+
+        // =========================================================
+        // RENDER CURATED HOME GRID & FULL PHOTOGRAPHY GALLERY
+        // =========================================================
+        function createPhotoCard(src, listRef, index) {
+            const card = document.createElement('div');
+            card.className = 'photo-card break-inside-avoid mb-5 reveal-item';
+            card.setAttribute('data-cursor', 'photo');
+
+            const frame = document.createElement('div');
+            frame.className = 'viewfinder-corners relative w-full overflow-hidden';
+
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = 'Photograph by Akanksha Priya';
+            img.loading = 'lazy';
+            img.className = 'w-full h-auto block object-cover';
+
+            frame.appendChild(img);
+            card.appendChild(frame);
+            card.addEventListener('click', () => openImageTheater(listRef, index));
+            return card;
         }
 
-        // Advanced Video Lightbox Controls
+        function renderHomeHighlights() {
+            const container = document.getElementById('homeCuratedGrid');
+            container.innerHTML = '';
+            const homeList = HOME_HIGHLIGHTS.map(item => item.src);
+            homeList.forEach((src, idx) => {
+                container.appendChild(createPhotoCard(src, homeList, idx));
+            });
+        }
+
+        let currentPhotoFilter = 'all';
+
+        function renderPhotography(filterId = 'all') {
+            currentPhotoFilter = filterId;
+            const container = document.getElementById('photographySections');
+            container.innerHTML = '';
+
+            const collectionsToShow = filterId === 'all'
+                ? PHOTO_COLLECTIONS
+                : PHOTO_COLLECTIONS.filter(col => col.id === filterId);
+
+            // Build combined list for seamless lightbox prev/next across visible photos
+            const activePhotoList = collectionsToShow.flatMap(col => col.photos);
+            let globalIdx = 0;
+
+            collectionsToShow.forEach(col => {
+                const sectionBlock = document.createElement('div');
+                sectionBlock.className = 'space-y-8';
+
+                const header = document.createElement('div');
+                header.className = 'flex items-center gap-4 border-b border-parchment/10 pb-4 reveal-item';
+                header.innerHTML = `
+                    <span class="w-2 h-2 rounded-full bg-amberwarm-400/80"></span>
+                    <h2 class="text-2xl md:text-3xl font-serif text-parchment tracking-wide">${col.heading}</h2>
+                `;
+                sectionBlock.appendChild(header);
+
+                const masonry = document.createElement('div');
+                masonry.className = 'columns-1 sm:columns-2 lg:columns-3 gap-5';
+
+                col.photos.forEach(src => {
+                    const idxForClick = globalIdx++;
+                    masonry.appendChild(createPhotoCard(src, activePhotoList, idxForClick));
+                });
+
+                sectionBlock.appendChild(masonry);
+                container.appendChild(sectionBlock);
+            });
+
+            observeRevealItems();
+        }
+
+        function filterPhotography(filterId) {
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                const active = btn.getAttribute('data-filter') === filterId;
+                if (active) {
+                    btn.className = 'filter-pill px-5 py-2 rounded-full text-xs uppercase tracking-[0.18em] border transition-all duration-300 bg-parchment text-forest-950 border-parchment';
+                } else {
+                    btn.className = 'filter-pill px-5 py-2 rounded-full text-xs uppercase tracking-[0.18em] border transition-all duration-300 border-parchment/20 text-parchment/75 hover:border-moss-400 hover:text-parchment';
+                }
+            });
+            renderPhotography(filterId);
+        }
+
+        // =========================================================
+        // TAB NAVIGATION (Home / Photography / Motion & Direction)
+        // =========================================================
+        const TAB_LABELS = {
+            'home': 'Home',
+            'photography': 'Photography',
+            'motion-and-direction': 'Motion & Direction'
+        };
+
+        function switchTab(tabId, updateHash = true) {
+            if (!TAB_LABELS[tabId]) tabId = 'home';
+
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            const target = document.getElementById(`tab-${tabId}`);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('[data-tab-btn]').forEach(btn => {
+                btn.classList.toggle('is-active', btn.getAttribute('data-tab-btn') === tabId);
+            });
+
+            const mobileLabel = document.getElementById('mobileActiveTabLabel');
+            if (mobileLabel) mobileLabel.textContent = TAB_LABELS[tabId];
+
+            if (updateHash) {
+                history.replaceState(null, '', `#${tabId}`);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(observeRevealItems, 60);
+        }
+
+        function toggleMobileMenu(forceState) {
+            const menu = document.getElementById('mobileMenu');
+            if (typeof forceState === 'boolean') {
+                menu.classList.toggle('hidden', !forceState);
+            } else {
+                menu.classList.toggle('hidden');
+            }
+        }
+
+        // =========================================================
+        // CINEMA VIDEO THEATER (YouTube + Local Video Support)
+        // =========================================================
         const videoTheaterModal = document.getElementById('videoTheaterModal');
         const theaterIframe = document.getElementById('theaterIframe');
+        const theaterLocalVideo = document.getElementById('theaterLocalVideo');
 
         function openVideoTheater(youtubeId) {
+            theaterLocalVideo.pause();
+            theaterLocalVideo.src = '';
+            theaterLocalVideo.classList.add('hidden');
+
             theaterIframe.src = `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&modestbranding=1&rel=0`;
+            theaterIframe.classList.remove('hidden');
+
+            videoTheaterModal.classList.remove('hidden');
+            videoTheaterModal.classList.add('flex');
+            document.body.classList.add('modal-open');
+        }
+
+        function openLocalVideoTheater(videoSrc) {
+            theaterIframe.src = '';
+            theaterIframe.classList.add('hidden');
+
+            theaterLocalVideo.src = videoSrc;
+            theaterLocalVideo.classList.remove('hidden');
+            theaterLocalVideo.currentTime = 0;
+            theaterLocalVideo.play().catch(() => {});
+
             videoTheaterModal.classList.remove('hidden');
             videoTheaterModal.classList.add('flex');
             document.body.classList.add('modal-open');
@@ -685,43 +966,259 @@
         function closeVideoTheater() {
             videoTheaterModal.classList.add('hidden');
             videoTheaterModal.classList.remove('flex');
-            theaterIframe.src = ""; 
+            theaterIframe.src = '';
+            theaterLocalVideo.pause();
+            theaterLocalVideo.src = '';
             document.body.classList.remove('modal-open');
         }
 
-        // Advanced Image Lightbox Controls
+        // Subtle live hover playback on the India in Motion card preview
+        document.querySelectorAll('.india-preview-video').forEach(vid => {
+            const wrapper = vid.parentElement;
+            wrapper.addEventListener('mouseenter', () => {
+                vid.play().catch(() => {});
+            });
+            wrapper.addEventListener('mouseleave', () => {
+                vid.pause();
+            });
+        });
+
+        // =========================================================
+        // IMAGE LIGHTBOX WITH PREV/NEXT & KEYBOARD NAVIGATION
+        // =========================================================
         const imageTheaterModal = document.getElementById('imageTheaterModal');
         const theaterImage = document.getElementById('theaterImage');
+        let activeGalleryList = [];
+        let activeGalleryIndex = 0;
 
-        function openImageTheater(src, alt) {
-            theaterImage.src = src;
-            theaterImage.alt = alt;
+        function openImageTheater(list, index) {
+            activeGalleryList = list;
+            activeGalleryIndex = index;
+            theaterImage.src = activeGalleryList[activeGalleryIndex];
             imageTheaterModal.classList.remove('hidden');
             imageTheaterModal.classList.add('flex');
             document.body.classList.add('modal-open');
         }
 
+        function stepImageTheater(delta) {
+            if (!activeGalleryList.length) return;
+            activeGalleryIndex = (activeGalleryIndex + delta + activeGalleryList.length) % activeGalleryList.length;
+            theaterImage.style.opacity = '0.35';
+            setTimeout(() => {
+                theaterImage.src = activeGalleryList[activeGalleryIndex];
+                theaterImage.style.opacity = '1';
+            }, 90);
+        }
+
         function closeImageTheater() {
             imageTheaterModal.classList.add('hidden');
             imageTheaterModal.classList.remove('flex');
-            theaterImage.src = "";
+            theaterImage.src = '';
             document.body.classList.remove('modal-open');
         }
 
-        // Automatically bind dynamic click listeners to all matching gallery elements
-        document.querySelectorAll('img.img-hover-effect').forEach(img => {
-            img.classList.add('cursor-pointer');
-            img.addEventListener('click', function() {
-                openImageTheater(this.src, this.alt);
-            });
-        });
-
-        // Global key/click external wrapper handler to close models
-        window.addEventListener('click', function(e) {
-            if (e.target === cvModal) closeModal();
+        window.addEventListener('click', (e) => {
             if (e.target === videoTheaterModal) closeVideoTheater();
             if (e.target === imageTheaterModal) closeImageTheater();
         });
+
+        window.addEventListener('keydown', (e) => {
+            if (!imageTheaterModal.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeImageTheater();
+                if (e.key === 'ArrowRight') stepImageTheater(1);
+                if (e.key === 'ArrowLeft') stepImageTheater(-1);
+            } else if (!videoTheaterModal.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeVideoTheater();
+            }
+        });
+
+        // =========================================================
+        // CAMERA LENS INTERACTIVE CURSOR + SHUTTER PULSE
+        // =========================================================
+        (function initLensCursor() {
+            if (!window.matchMedia('(pointer: fine)').matches) return;
+
+            const cursor = document.getElementById('lensCursor');
+            const label = document.getElementById('lensLabel');
+            document.body.classList.add('has-lens-cursor');
+
+            let targetX = -100, targetY = -100;
+            let currentX = -100, currentY = -100;
+            let visible = false;
+
+            window.addEventListener('mousemove', (e) => {
+                targetX = e.clientX;
+                targetY = e.clientY;
+                if (!visible) {
+                    visible = true;
+                    cursor.style.opacity = '1';
+                }
+
+                const el = e.target.closest('[data-cursor], a, button');
+                cursor.classList.remove('cursor-photo', 'cursor-video', 'cursor-interactive');
+
+                if (el) {
+                    const type = el.getAttribute('data-cursor') || 'interactive';
+                    if (type === 'photo') {
+                        cursor.classList.add('cursor-photo');
+                        label.textContent = 'FOCUS';
+                    } else if (type === 'video') {
+                        cursor.classList.add('cursor-video');
+                        label.textContent = 'PLAY';
+                    } else {
+                        cursor.classList.add('cursor-interactive');
+                    }
+                }
+            });
+
+            window.addEventListener('mousedown', () => {
+                cursor.classList.add('cursor-shutter');
+            });
+            window.addEventListener('mouseup', () => {
+                cursor.classList.remove('cursor-shutter');
+            });
+            document.addEventListener('mouseleave', () => {
+                visible = false;
+                cursor.style.opacity = '0';
+            });
+
+            function animateCursor() {
+                currentX += (targetX - currentX) * 0.22;
+                currentY += (targetY - currentY) * 0.22;
+                cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+                requestAnimationFrame(animateCursor);
+            }
+            animateCursor();
+        })();
+
+        // =========================================================
+        // AMBIENT FIREFLY & POLLEN MOVING BACKGROUND CANVAS
+        // =========================================================
+        (function initFireflies() {
+            const canvas = document.getElementById('fireflyCanvas');
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+            let mouseX = width / 2;
+            let mouseY = height / 2;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+
+                // Subtle parallax on hero ornament & mist
+                const dx = (e.clientX / width - 0.5) * 26;
+                const dy = (e.clientY / height - 0.5) * 26;
+                const heroParallax = document.getElementById('heroParallax');
+                if (heroParallax) {
+                    heroParallax.style.transform = `translate3d(${dx * -0.6}px, ${dy * -0.6}px, 0)`;
+                }
+            });
+
+            const count = Math.min(44, Math.max(20, Math.floor(width / 36)));
+            const motes = Array.from({ length: count }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: 0.9 + Math.random() * 2.1,
+                vx: (Math.random() - 0.5) * 0.32,
+                vy: -0.15 - Math.random() * 0.35,
+                phase: Math.random() * Math.PI * 2,
+                warm: Math.random() > 0.45
+            }));
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                for (const m of motes) {
+                    m.phase += 0.018;
+                    const driftX = Math.sin(m.phase) * 0.25;
+
+                    // Gentle cursor breeze repulsion
+                    const distX = m.x - mouseX;
+                    const distY = m.y - mouseY;
+                    const dist = Math.hypot(distX, distY);
+                    if (dist < 130 && dist > 0) {
+                        const push = (130 - dist) / 130;
+                        m.x += (distX / dist) * push * 0.85;
+                        m.y += (distY / dist) * push * 0.85;
+                    }
+
+                    m.x += m.vx + driftX;
+                    m.y += m.vy;
+
+                    if (m.y < -10) { m.y = height + 10; m.x = Math.random() * width; }
+                    if (m.x < -10) m.x = width + 10;
+                    if (m.x > width + 10) m.x = -10;
+
+                    const alpha = 0.22 + (Math.sin(m.phase * 1.4) + 1) * 0.24;
+                    ctx.beginPath();
+                    ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+                    ctx.fillStyle = m.warm
+                        ? `rgba(216, 166, 108, ${alpha})`
+                        : `rgba(143, 179, 146, ${alpha})`;
+                    ctx.fill();
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+        // =========================================================
+        // SUBTLE 3D TILT ON VIDEO CARDS & SCROLL PROGRESS + REVEALS
+        // =========================================================
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                card.style.transform = `perspective(950px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(950px) rotateX(0deg) rotateY(0deg)';
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const doc = document.documentElement;
+            const scrollable = doc.scrollHeight - doc.clientHeight;
+            const progress = scrollable > 0 ? (doc.scrollTop / scrollable) * 100 : 0;
+            document.getElementById('scrollProgress').style.width = `${progress}%`;
+        });
+
+        let revealObserver;
+        function observeRevealItems() {
+            if (revealObserver) revealObserver.disconnect();
+            revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+            document.querySelectorAll('.tab-panel.active .reveal-item').forEach(el => {
+                revealObserver.observe(el);
+            });
+        }
+
+        // =========================================================
+        // INITIALIZE PAGE & HASH ROUTING
+        // =========================================================
+        renderHomeHighlights();
+        renderPhotography('all');
+
+        const initialHash = window.location.hash.replace('#', '');
+        const hashAlias = initialHash === 'cinema' ? 'motion-and-direction' : initialHash;
+        if (TAB_LABELS[hashAlias]) {
+            switchTab(hashAlias, false);
+        } else {
+            observeRevealItems();
+        }
     </script>
 </body>
 </html>
