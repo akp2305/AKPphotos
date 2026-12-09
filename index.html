@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Akanksha Priya</title>
+    <title>Akanksha Priya — Photography &amp; Motion</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Editorial Serif + Clean Grotesk Sans -->
+    <!-- Playful Editorial Serif + Clean Geometric Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,60,1,300..600;1,9..144,100,1,300..600&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
 
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -21,15 +21,15 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        serif: ['Fraunces', 'serif'],
                     },
                     colors: {
-                        paper: '#f5efe6',
-                        ink: '#1e1a16',
-                        sepia: '#665c50',
-                        rust: '#9e4733',
-                        indigoink: '#2d445c',
+                        purewhite: '#ffffff',
+                        ink: '#171512',
+                        mutedink: '#6a635a',
+                        terracotta: '#b84b36',
+                        cobalt: '#2f4d6d',
                     }
                 }
             }
@@ -38,38 +38,37 @@
 
     <style>
         :root {
-            --bg-paper: #f5efe6;
-            --text-ink: #1e1a16;
-            --text-muted: #665c50;
-            --accent-rust: #9e4733;
+            --bg-canvas: #ffffff;
+            --text-ink: #171512;
+            --text-muted: #6a635a;
+            --accent: #b84b36;
         }
 
         html, body {
-            background-color: var(--bg-paper);
+            background-color: var(--bg-canvas);
             color: var(--text-ink);
             overflow-x: hidden;
             max-width: 100%;
             min-height: 100vh;
         }
 
-        /* Subtle light scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #f5efe6;
+            background: #ffffff;
         }
         ::-webkit-scrollbar-thumb {
-            background: #cfc4b4;
+            background: #dcd8d0;
             border-radius: 3px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #b5a793;
+            background: #bcb5a9;
         }
 
         /* =========================================================
-           USER WALLPAPER (elements/background.png)
+           WHITE CANVAS + SOFTLY INTEGRATED WALLPAPER (elements/background.png)
            ========================================================= */
         .wallpaper-layer {
             position: fixed;
@@ -80,23 +79,27 @@
             background-size: cover;
             background-position: center 42%;
             background-repeat: no-repeat;
+            opacity: 0.42;
+            transition: opacity 0.45s ease;
+        }
+        body.is-internal-view .wallpaper-layer {
+            opacity: 0.16;
         }
 
-        /* Soft warm-paper wash so typography and borderless photos always read effortlessly */
-        .wallpaper-veil {
+        .white-wash {
             position: fixed;
             inset: 0;
             z-index: 1;
             pointer-events: none;
-            background: rgba(247, 242, 234, 0.42);
+            background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.56) 100%);
             transition: background 0.45s ease;
         }
-        body.is-internal-view .wallpaper-veil {
-            background: rgba(247, 242, 234, 0.72);
+        body.is-internal-view .white-wash {
+            background: rgba(255, 255, 255, 0.82);
         }
 
         /* =========================================================
-           MOVING ELEMENT ACROSS WEBSITE (elements/moving element.jpg)
+           MOVING ELEMENT ACROSS WHITE CANVAS (elements/moving element.jpg)
            ========================================================= */
         .moving-element-layer {
             position: fixed;
@@ -110,26 +113,14 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: clamp(110px, 13vw, 190px);
+            width: clamp(105px, 12.5vw, 180px);
             height: auto;
-            /* Pure white background of moving element.jpg blends seamlessly into the light paper */
             mix-blend-mode: multiply;
-            opacity: 0.88;
+            opacity: 0.9;
             will-change: transform;
             transform-origin: center center;
             pointer-events: none;
             user-select: none;
-        }
-
-        /* =========================================================
-           SUBTLE MINIMAL CURSOR (Desktop fine pointer only)
-           ========================================================= */
-        @media (pointer: fine) {
-            body.has-minimal-cursor a,
-            body.has-minimal-cursor button,
-            body.has-minimal-cursor [data-interactive] {
-                cursor: pointer;
-            }
         }
 
         /* =========================================================
@@ -146,7 +137,8 @@
             pointer-events: auto;
             user-select: none;
             will-change: transform, opacity;
-            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
         }
 
         .trail-photo img {
@@ -160,32 +152,32 @@
         }
 
         /* =========================================================
-           PAGE VIEWS & NAVIGATION
+           PLAYFUL EDITORIAL VIEWS & NAVIGATION
            ========================================================= */
         .page-view {
             display: none;
-            animation: gentleAppear 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: editorialEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         .page-view.is-active {
             display: block;
         }
-        @keyframes gentleAppear {
-            from { opacity: 0; transform: translateY(8px); }
+        @keyframes editorialEnter {
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .nav-link {
             position: relative;
-            transition: color 0.25s ease;
+            transition: color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .nav-link::after {
             content: '';
             position: absolute;
             left: 0;
             right: 0;
-            bottom: -3px;
-            height: 1px;
-            background: var(--text-ink);
+            bottom: -4px;
+            height: 1.5px;
+            background: var(--accent);
             transform: scaleX(0);
             transform-origin: left;
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
@@ -196,11 +188,14 @@
         .nav-link.is-active::after {
             transform: scaleX(1);
         }
+        .nav-link:hover {
+            transform: translateY(-1px);
+        }
 
         /* =========================================================
            INTERNAL EDITORIAL PHOTOGRAPHS (Strictly Borderless)
            ========================================================= */
-        .gallery-photo {
+        .editorial-photo {
             position: relative;
             overflow: hidden;
             cursor: pointer;
@@ -208,7 +203,7 @@
             padding: 0;
             background: transparent;
         }
-        .gallery-photo img {
+        .editorial-photo img {
             display: block;
             width: 100%;
             height: auto;
@@ -217,16 +212,16 @@
             opacity: 0;
             transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
         }
-        .gallery-photo img.is-loaded {
+        .editorial-photo img.is-loaded {
             opacity: 1;
         }
-        .gallery-photo:hover img.is-loaded {
-            transform: scale(1.02);
+        .editorial-photo:hover img.is-loaded {
+            transform: scale(1.022);
         }
 
         .reveal-item {
             opacity: 0;
-            transform: translateY(14px);
+            transform: translateY(16px);
             transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .reveal-item.is-visible {
@@ -252,84 +247,79 @@
         }
     </style>
 </head>
-<body class="font-sans antialiased selection:bg-ink selection:text-paper relative">
+<body class="font-sans antialiased bg-purewhite text-ink selection:bg-ink selection:text-purewhite relative">
 
-    <!-- Wallpaper & Soft Wash -->
+    <!-- Wallpaper & Crisp White Editorial Wash -->
     <div class="wallpaper-layer" aria-hidden="true"></div>
-    <div class="wallpaper-veil" aria-hidden="true"></div>
+    <div class="white-wash" aria-hidden="true"></div>
 
     <!-- Animated Moving Element (elements/moving element.jpg) -->
     <div class="moving-element-layer" aria-hidden="true">
         <img id="floatingArtwork" src="elements/moving element.jpg" alt="">
     </div>
 
-    <!-- Top Navigation -->
-    <header class="fixed top-0 inset-x-0 z-40 bg-paper/75 backdrop-blur-md border-b border-ink/10">
+    <!-- Navigation (Strictly Home, Photography, Motion & Edits) -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-purewhite/85 backdrop-blur-md border-b border-ink/10">
         <div class="max-w-7xl mx-auto px-5 md:px-10 h-16 flex items-center justify-between gap-4">
-            <button onclick="navigateTo('home')" class="font-serif text-xl md:text-2xl tracking-tight text-ink hover:text-rust transition-colors">
-                Akanksha Priya
+            <button onclick="navigateTo('home')" class="font-serif text-xl md:text-2xl tracking-tight text-ink hover:text-terracotta transition-colors">
+                Akanksha <span class="italic">Priya</span>
             </button>
 
             <!-- Desktop Navigation -->
-            <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-xs tracking-[0.12em] uppercase text-sepia">
+            <nav aria-label="Primary" class="hidden md:flex items-center gap-9 text-xs tracking-[0.14em] uppercase text-mutedink">
                 <button onclick="navigateTo('home')" data-nav="home" class="nav-link is-active hover:text-ink py-1">
                     Home
                 </button>
 
                 <div class="relative group py-2">
-                    <button onclick="navigateTo('portfolio')" data-nav="portfolio" class="nav-link hover:text-ink py-1 inline-flex items-center gap-1.5">
-                        <span>Portfolio</span>
+                    <button onclick="openPhotography('all')" data-nav="photography" class="nav-link hover:text-ink py-1 inline-flex items-center gap-1.5">
+                        <span>Photography</span>
                         <i class="fa-solid fa-chevron-down text-[9px] opacity-60 group-hover:rotate-180 transition-transform duration-200"></i>
                     </button>
                     <div class="invisible opacity-0 translate-y-1.5 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2 w-52">
-                        <div class="bg-paper/95 backdrop-blur-lg border border-ink/15 p-2 shadow-lg flex flex-col gap-0.5 text-[11px] tracking-[0.1em]">
-                            <button onclick="openCategory('street')" class="text-left px-3 py-2 text-ink/80 hover:bg-ink/5 hover:text-rust transition-colors">Street &amp; People</button>
-                            <button onclick="openCategory('wildlife')" class="text-left px-3 py-2 text-ink/80 hover:bg-ink/5 hover:text-rust transition-colors">Wildlife &amp; Nature</button>
-                            <button onclick="openCategory('mobile')" class="text-left px-3 py-2 text-ink/80 hover:bg-ink/5 hover:text-rust transition-colors">Mobile Photography</button>
-                            <button onclick="openCategory('motion')" class="text-left px-3 py-2 text-ink/80 hover:bg-ink/5 hover:text-rust transition-colors">Motion &amp; Edit</button>
+                        <div class="bg-purewhite/95 backdrop-blur-lg border border-ink/10 p-2 shadow-xl flex flex-col gap-0.5 text-[11px] tracking-[0.1em]">
+                            <button onclick="openPhotography('all')" class="text-left px-3 py-2 text-ink/80 hover:bg-ink/5 hover:text-terracotta transition-colors">All Photography</button>
+                            <button onclick="openPhotography('street')" class="text-left px-3 py-2 text-ink/80 hover:bg-ink/5 hover:text-terracotta transition-colors">Street &amp; People</button>
+                            <button onclick="openPhotography('wildlife')" class="text-left px-3 py-2 text-ink/80 hover:bg-ink/5 hover:text-terracotta transition-colors">Wildlife &amp; Nature</button>
+                            <button onclick="openPhotography('mobile')" class="text-left px-3 py-2 text-ink/80 hover:bg-ink/5 hover:text-terracotta transition-colors">Mobile Photography</button>
                         </div>
                     </div>
                 </div>
 
-                <button onclick="navigateTo('about')" data-nav="about" class="nav-link hover:text-ink py-1">
-                    About
-                </button>
-                <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link hover:text-ink py-1">
-                    Contact
+                <button onclick="navigateTo('motion')" data-nav="motion" class="nav-link hover:text-ink py-1">
+                    Motion &amp; Edits
                 </button>
             </nav>
 
             <!-- Mobile Menu Button -->
-            <button onclick="toggleMobileDrawer()" aria-label="Menu" class="md:hidden text-xs uppercase tracking-[0.15em] text-ink flex items-center gap-2 py-1.5 px-3 border border-ink/20 bg-paper/70">
+            <button onclick="toggleMobileDrawer()" aria-label="Menu" class="md:hidden text-xs uppercase tracking-[0.15em] text-ink flex items-center gap-2 py-1.5 px-3 border border-ink/15 bg-purewhite/85">
                 <span id="mobilePageLabel">Home</span>
                 <i class="fa-solid fa-bars text-[10px]"></i>
             </button>
         </div>
 
         <!-- Mobile Drawer -->
-        <div id="mobileDrawer" class="hidden md:hidden border-t border-ink/10 bg-paper/95 px-5 py-4 space-y-2.5 text-xs uppercase tracking-[0.14em]">
-            <button onclick="navigateTo('home'); toggleMobileDrawer(false)" class="block w-full text-left py-1 text-ink hover:text-rust">Home</button>
+        <div id="mobileDrawer" class="hidden md:hidden border-t border-ink/10 bg-purewhite/95 px-5 py-4 space-y-2.5 text-xs uppercase tracking-[0.14em]">
+            <button onclick="navigateTo('home'); toggleMobileDrawer(false)" class="block w-full text-left py-1 text-ink hover:text-terracotta">Home</button>
             <div class="space-y-1">
-                <button onclick="navigateTo('portfolio'); toggleMobileDrawer(false)" class="block w-full text-left py-1 text-ink hover:text-rust">Portfolio</button>
-                <div class="pl-4 border-l border-ink/15 space-y-1 text-[11px] text-sepia">
-                    <button onclick="openCategory('street'); toggleMobileDrawer(false)" class="block w-full text-left py-1 hover:text-rust">Street &amp; People</button>
-                    <button onclick="openCategory('wildlife'); toggleMobileDrawer(false)" class="block w-full text-left py-1 hover:text-rust">Wildlife &amp; Nature</button>
-                    <button onclick="openCategory('mobile'); toggleMobileDrawer(false)" class="block w-full text-left py-1 hover:text-rust">Mobile Photography</button>
-                    <button onclick="openCategory('motion'); toggleMobileDrawer(false)" class="block w-full text-left py-1 hover:text-rust">Motion &amp; Edit</button>
+                <button onclick="openPhotography('all'); toggleMobileDrawer(false)" class="block w-full text-left py-1 text-ink hover:text-terracotta">Photography</button>
+                <div class="pl-4 border-l border-ink/15 space-y-1 text-[11px] text-mutedink">
+                    <button onclick="openPhotography('street'); toggleMobileDrawer(false)" class="block w-full text-left py-1 hover:text-terracotta">Street &amp; People</button>
+                    <button onclick="openPhotography('wildlife'); toggleMobileDrawer(false)" class="block w-full text-left py-1 hover:text-terracotta">Wildlife &amp; Nature</button>
+                    <button onclick="openPhotography('mobile'); toggleMobileDrawer(false)" class="block w-full text-left py-1 hover:text-terracotta">Mobile Photography</button>
                 </div>
             </div>
-            <button onclick="navigateTo('about'); toggleMobileDrawer(false)" class="block w-full text-left py-1 text-ink hover:text-rust">About</button>
-            <button onclick="navigateTo('contact'); toggleMobileDrawer(false)" class="block w-full text-left py-1 text-ink hover:text-rust">Contact</button>
+            <button onclick="navigateTo('motion'); toggleMobileDrawer(false)" class="block w-full text-left py-1 text-ink hover:text-terracotta">Motion &amp; Edits</button>
         </div>
     </header>
 
     <!-- =========================================================
-         MAIN CONTENT VIEWS
+         MAIN VIEWS
          ========================================================= -->
     <main class="relative z-10 pt-16">
 
         <!-- =====================================================
-             VIEW 1: HOMEPAGE (Clean, Spacious, Borderless Cursor Trail)
+             VIEW 1: HOME (Playful Editorial Playground, Borderless)
              ===================================================== -->
         <section id="view-home" class="page-view is-active">
             <div id="homeStage" class="relative w-full min-h-[calc(100svh-4rem)] overflow-hidden flex flex-col justify-between px-5 md:px-10 py-10">
@@ -337,31 +327,31 @@
                 <!-- Borderless Photographs Trail Layer (Strict safe zone keeps name unobstructed) -->
                 <div id="trailLayer" class="absolute inset-0 z-10 overflow-hidden"></div>
 
-                <!-- Clean, Protected Centerpiece (Never Covered by Spawned Photos) -->
+                <!-- Clean, Protected Editorial Centerpiece -->
                 <div class="relative z-20 my-auto flex justify-center pointer-events-none select-none">
                     <div id="homeNameSafeZone" class="text-center px-8 py-6">
-                        <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-normal tracking-tight leading-[0.98] text-ink">
-                            Akanksha <span class="italic">Priya</span>
+                        <h1 class="font-serif text-5xl sm:text-7xl md:text-[6.2rem] font-normal tracking-tight leading-[0.94] text-ink">
+                            Akanksha <span class="italic font-light text-terracotta">Priya</span>
                         </h1>
-                        <p class="mt-3 text-[11px] sm:text-xs uppercase tracking-[0.22em] text-sepia hidden md:block">
+                        <p class="mt-4 text-[11px] sm:text-xs uppercase tracking-[0.24em] text-mutedink hidden md:block">
                             Move cursor to view frames
                         </p>
-                        <p class="mt-3 text-[11px] uppercase tracking-[0.18em] text-sepia md:hidden">
+                        <p class="mt-4 text-[11px] uppercase tracking-[0.2em] text-mutedink md:hidden">
                             Tap anywhere to view frames
                         </p>
                     </div>
                 </div>
 
-                <!-- Minimal Bottom Bar -->
-                <div id="homeBottomBar" class="relative z-20 flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-ink/10 text-[11px] uppercase tracking-[0.15em]">
+                <!-- Minimal Editorial Bottom Strip -->
+                <div id="homeBottomBar" class="relative z-20 flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-ink/10 text-[11px] uppercase tracking-[0.16em]">
                     <div class="flex flex-wrap gap-x-6 gap-y-2 text-ink/80">
-                        <button onclick="openCategory('street')" class="hover:text-rust transition-colors">Street &amp; People</button>
-                        <button onclick="openCategory('wildlife')" class="hover:text-rust transition-colors">Wildlife &amp; Nature</button>
-                        <button onclick="openCategory('mobile')" class="hover:text-rust transition-colors">Mobile Photography</button>
-                        <button onclick="openCategory('motion')" class="hover:text-rust transition-colors">Motion &amp; Edit</button>
+                        <button onclick="openPhotography('street')" class="hover:text-terracotta transition-colors">Street &amp; People</button>
+                        <button onclick="openPhotography('wildlife')" class="hover:text-terracotta transition-colors">Wildlife &amp; Nature</button>
+                        <button onclick="openPhotography('mobile')" class="hover:text-terracotta transition-colors">Mobile Photography</button>
+                        <button onclick="navigateTo('motion')" class="hover:text-cobalt transition-colors">Motion &amp; Edits</button>
                     </div>
 
-                    <button onclick="clearTrail()" class="text-sepia hover:text-ink transition-colors">
+                    <button onclick="clearTrail()" class="text-mutedink hover:text-ink transition-colors">
                         Clear
                     </button>
                 </div>
@@ -369,124 +359,96 @@
         </section>
 
         <!-- =====================================================
-             VIEW 2: PORTFOLIO (Borderless Editorial Layouts)
+             VIEW 2: PHOTOGRAPHY (Playful Asymmetric Editorial Layout)
              ===================================================== -->
-        <section id="view-portfolio" class="page-view">
+        <section id="view-photography" class="page-view">
             <div class="max-w-7xl mx-auto px-5 md:px-10 py-12 md:py-16">
-                <div class="flex flex-wrap items-baseline justify-between gap-4 pb-8 mb-14 border-b border-ink/15">
-                    <h2 id="portfolioTitle" class="font-serif text-4xl md:text-6xl text-ink tracking-tight">
-                        Street &amp; <span class="italic">People</span>
+                <div class="flex flex-wrap items-baseline justify-between gap-6 pb-8 mb-14 border-b border-ink/10">
+                    <h2 id="photographyHeading" class="font-serif text-4xl md:text-6xl text-ink tracking-tight">
+                        Photography
                     </h2>
 
-                    <div class="flex flex-wrap gap-4 md:gap-6 text-xs uppercase tracking-[0.14em]">
-                        <button onclick="openCategory('street')" data-cat-btn="street" class="cat-tab pb-1 transition-colors">
+                    <div class="flex flex-wrap gap-5 md:gap-7 text-xs uppercase tracking-[0.14em]">
+                        <button onclick="openPhotography('all')" data-cat-btn="all" class="cat-tab pb-1 transition-colors">
+                            All
+                        </button>
+                        <button onclick="openPhotography('street')" data-cat-btn="street" class="cat-tab pb-1 transition-colors">
                             Street &amp; People
                         </button>
-                        <button onclick="openCategory('wildlife')" data-cat-btn="wildlife" class="cat-tab pb-1 transition-colors">
+                        <button onclick="openPhotography('wildlife')" data-cat-btn="wildlife" class="cat-tab pb-1 transition-colors">
                             Wildlife &amp; Nature
                         </button>
-                        <button onclick="openCategory('mobile')" data-cat-btn="mobile" class="cat-tab pb-1 transition-colors">
+                        <button onclick="openPhotography('mobile')" data-cat-btn="mobile" class="cat-tab pb-1 transition-colors">
                             Mobile Photography
                         </button>
-                        <button onclick="openCategory('motion')" data-cat-btn="motion" class="cat-tab pb-1 transition-colors">
-                            Motion &amp; Edit
-                        </button>
                     </div>
                 </div>
 
-                <div id="portfolioCanvas"></div>
+                <div id="photographyCanvas" class="space-y-24"></div>
             </div>
         </section>
 
         <!-- =====================================================
-             VIEW 3: ABOUT (Minimal, Honest, Borderless Image)
+             VIEW 3: MOTION & EDITS
              ===================================================== -->
-        <section id="view-about" class="page-view">
-            <div class="max-w-5xl mx-auto px-5 md:px-10 py-14 md:py-24">
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-start">
-                    <div class="md:col-span-5 reveal-item">
-                        <div class="gallery-photo">
-                            <img src="photography/mobile photography/108 moon-20.png" alt="Akanksha Priya photograph" class="is-loaded">
-                        </div>
-                    </div>
-
-                    <div class="md:col-span-7 space-y-6 reveal-item">
-                        <h2 class="font-serif text-4xl md:text-6xl text-ink leading-tight">
-                            Akanksha <span class="italic">Priya</span>
-                        </h2>
-
-                        <p class="text-base md:text-lg text-ink/85 font-light leading-relaxed">
-                            Photography and moving-image work spanning Street &amp; People, Wildlife &amp; Nature, Mobile Photography, and Motion &amp; Edit.
-                        </p>
-
-                        <!-- REPLACEABLE PLACEHOLDER: Replace with your personal statement -->
-                        <div class="border-l border-ink/30 pl-5 py-1 text-sm md:text-base text-sepia italic leading-relaxed">
-                            [Placeholder: Add your personal artist note here.]
-                        </div>
-
-                        <div class="pt-4 flex flex-wrap gap-5 text-xs uppercase tracking-[0.14em] text-ink/80">
-                            <button onclick="openCategory('street')" class="hover:text-rust transition-colors">Street &amp; People</button>
-                            <button onclick="openCategory('wildlife')" class="hover:text-rust transition-colors">Wildlife &amp; Nature</button>
-                            <button onclick="openCategory('mobile')" class="hover:text-rust transition-colors">Mobile Photography</button>
-                            <button onclick="openCategory('motion')" class="hover:text-rust transition-colors">Motion &amp; Edit</button>
-                        </div>
-                    </div>
+        <section id="view-motion" class="page-view">
+            <div class="max-w-7xl mx-auto px-5 md:px-10 py-12 md:py-16">
+                <div class="pb-8 mb-14 border-b border-ink/10">
+                    <h2 class="font-serif text-4xl md:text-6xl text-ink tracking-tight">
+                        Motion &amp; <span class="italic text-terracotta">Edits</span>
+                    </h2>
                 </div>
-            </div>
-        </section>
 
-        <!-- =====================================================
-             VIEW 4: CONTACT (Clean Interactive Correspondence)
-             ===================================================== -->
-        <section id="view-contact" class="page-view">
-            <div class="max-w-5xl mx-auto px-5 md:px-10 py-14 md:py-24">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                    <div class="lg:col-span-5 space-y-6 reveal-item">
-                        <h2 class="font-serif text-4xl md:text-6xl text-ink">
-                            Get in <span class="italic">Touch</span>
-                        </h2>
-
-                        <div class="space-y-4 pt-2 text-sm text-ink">
-                            <div class="flex flex-wrap items-center gap-3">
-                                <a href="mailto:akanshap033@gmail.com" class="hover:text-rust transition-colors break-all">
-                                    akanshap033@gmail.com
-                                </a>
-                                <button id="copyEmailBtn" onclick="copyEmail()" class="text-[11px] uppercase tracking-[0.14em] text-sepia hover:text-ink underline underline-offset-4 transition-colors">
-                                    Copy
-                                </button>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
+                    <!-- India in Motion (Local Video) -->
+                    <div class="md:col-span-12 reveal-item space-y-3">
+                        <div onclick="openVideoModal('local', 'video/India in motion.mp4')" class="relative aspect-video overflow-hidden bg-ink/5 cursor-pointer group">
+                            <video src="video/India in motion.mp4#t=2" preload="metadata" muted loop playsinline class="local-preview absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"></video>
+                            <div class="absolute inset-0 bg-black/15 group-hover:bg-black/5 transition-colors"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-16 h-16 rounded-full bg-purewhite/90 text-ink flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-play ml-1"></i>
+                                </div>
                             </div>
-
-                            <div>
-                                <a href="tel:+918540916141" class="text-sepia hover:text-ink transition-colors">
-                                    +91 8540916141
-                                </a>
-                            </div>
-
-                            <div class="flex gap-6 pt-2 text-xs uppercase tracking-[0.14em] text-sepia">
-                                <a href="https://www.linkedin.com/in/akanksha-priya-46048a3b3/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">LinkedIn</a>
-                                <a href="https://github.com/akp2305" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub</a>
-                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-baseline justify-between gap-4 pt-1">
+                            <h3 class="font-serif text-2xl md:text-3xl text-ink">India in Motion</h3>
+                            <span class="text-[11px] uppercase tracking-[0.16em] text-mutedink">Filming &amp; Edit</span>
                         </div>
                     </div>
 
-                    <div class="lg:col-span-7 reveal-item">
-                        <form onsubmit="sendNote(event)" class="bg-paper/85 backdrop-blur-md p-6 md:p-8 border border-ink/15 space-y-5">
-                            <div class="flex flex-wrap gap-3 text-[11px] uppercase tracking-[0.14em]">
-                                <button type="button" onclick="setSubject(this, 'Photography')" class="topic-btn text-ink underline underline-offset-4">Photography</button>
-                                <button type="button" onclick="setSubject(this, 'Motion & Edit')" class="topic-btn text-sepia hover:text-ink">Motion &amp; Edit</button>
-                                <button type="button" onclick="setSubject(this, 'Collaboration')" class="topic-btn text-sepia hover:text-ink">Collaboration</button>
+                    <!-- PROMO LCA 2025 -->
+                    <div class="md:col-span-6 reveal-item space-y-3">
+                        <div onclick="openVideoModal('youtube', 'ROGhgz8qKb0')" class="relative aspect-video overflow-hidden bg-ink/5 cursor-pointer group">
+                            <img src="https://img.youtube.com/vi/ROGhgz8qKb0/hqdefault.jpg" alt="PROMO LCA 2025" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-black/5 transition-colors"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-14 h-14 rounded-full bg-purewhite/90 text-ink flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-play ml-0.5"></i>
+                                </div>
                             </div>
+                        </div>
+                        <div class="flex flex-wrap items-baseline justify-between gap-4 pt-1">
+                            <h3 class="font-serif text-xl md:text-2xl text-ink">PROMO LCA 2025</h3>
+                            <span class="text-[11px] uppercase tracking-[0.16em] text-mutedink">Promotional Media</span>
+                        </div>
+                    </div>
 
-                            <input id="noteName" type="text" required placeholder="Your name" class="w-full bg-transparent border-b border-ink/25 focus:border-ink py-2.5 text-sm text-ink placeholder:text-sepia/60 focus:outline-none">
-                            <textarea id="noteBody" rows="4" required placeholder="Message" class="w-full bg-transparent border-b border-ink/25 focus:border-ink py-2.5 text-sm text-ink placeholder:text-sepia/60 focus:outline-none resize-none"></textarea>
-
-                            <div class="flex items-center justify-between pt-2">
-                                <span id="noteStatus" class="text-xs text-sepia"></span>
-                                <button type="submit" class="px-6 py-2.5 bg-ink text-paper text-xs uppercase tracking-[0.16em] hover:bg-rust transition-colors">
-                                    Open in Mail
-                                </button>
+                    <!-- KHEL Short Film -->
+                    <div class="md:col-span-6 md:mt-10 reveal-item space-y-3">
+                        <div onclick="openVideoModal('youtube', 'i1T090PPQ9Q')" class="relative aspect-video overflow-hidden bg-ink/5 cursor-pointer group">
+                            <img src="https://img.youtube.com/vi/i1T090PPQ9Q/hqdefault.jpg" alt="KHEL — Short Film" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-black/5 transition-colors"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-14 h-14 rounded-full bg-purewhite/90 text-ink flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-play ml-0.5"></i>
+                                </div>
                             </div>
-                        </form>
+                        </div>
+                        <div class="flex flex-wrap items-baseline justify-between gap-4 pt-1">
+                            <h3 class="font-serif text-xl md:text-2xl text-ink">KHEL — Short Film</h3>
+                            <span class="text-[11px] uppercase tracking-[0.16em] text-mutedink">Director, Cinematographer, Editor</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -494,12 +456,13 @@
 
     </main>
 
-    <!-- Minimal Footer -->
-    <footer class="relative z-10 border-t border-ink/10 py-8 px-5 md:px-10 mt-10 bg-paper/55 backdrop-blur-sm">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sepia">
+    <!-- Minimal Editorial Footer -->
+    <footer class="relative z-10 border-t border-ink/10 py-8 px-5 md:px-10 mt-10 bg-purewhite/75 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mutedink">
             <span class="font-serif text-sm text-ink">Akanksha Priya</span>
             <div class="flex flex-wrap justify-center gap-6">
                 <a href="mailto:akanshap033@gmail.com" class="hover:text-ink transition-colors">akanshap033@gmail.com</a>
+                <a href="tel:+918540916141" class="hover:text-ink transition-colors">+91 8540916141</a>
                 <a href="https://www.linkedin.com/in/akanksha-priya-46048a3b3/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">LinkedIn</a>
                 <a href="https://github.com/akp2305" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub</a>
             </div>
@@ -507,7 +470,7 @@
     </footer>
 
     <!-- BORDERLESS IMAGE LIGHTBOX -->
-    <div id="imageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 md:p-10 bg-paper/95 backdrop-blur-md">
+    <div id="imageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 md:p-10 bg-purewhite/95 backdrop-blur-md">
         <button onclick="closeImageModal()" aria-label="Close" class="absolute top-4 right-5 text-ink/70 hover:text-ink text-xl p-2 z-50">
             <i class="fa-solid fa-xmark"></i>
         </button>
@@ -518,7 +481,7 @@
 
         <div class="flex flex-col items-center gap-4 max-w-full max-h-[calc(100svh-3rem)]">
             <img id="modalImg" src="" alt="Portfolio photograph" class="max-w-full max-h-[calc(100svh-8rem)] w-auto h-auto object-contain">
-            <button id="modalCatJump" onclick="" class="hidden text-[11px] uppercase tracking-[0.16em] text-sepia hover:text-rust underline underline-offset-4 transition-colors"></button>
+            <button id="modalCatJump" onclick="" class="hidden text-[11px] uppercase tracking-[0.16em] text-mutedink hover:text-terracotta underline underline-offset-4 transition-colors"></button>
         </div>
 
         <button onclick="stepImageModal(1)" aria-label="Next" class="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 text-ink/70 hover:text-ink text-lg p-3 z-50">
@@ -528,7 +491,7 @@
 
     <!-- VIDEO THEATER MODAL -->
     <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/90 backdrop-blur-md">
-        <button onclick="closeVideoModal()" aria-label="Close video" class="absolute top-4 right-5 text-paper/80 hover:text-paper text-xl p-2 z-50">
+        <button onclick="closeVideoModal()" aria-label="Close video" class="absolute top-4 right-5 text-purewhite/80 hover:text-purewhite text-xl p-2 z-50">
             <i class="fa-solid fa-xmark"></i>
         </button>
         <div class="w-full max-w-5xl aspect-video bg-black overflow-hidden relative">
@@ -539,12 +502,12 @@
 
     <script>
         // =========================================================
-        // PORTFOLIO DATA (All 32 Photographs & 3 Videos Preserved)
+        // PHOTOGRAPHY DATA (3 Categories, Uncropped Playful Editorial Spans)
         // =========================================================
-        const CATEGORIES = {
+        const PHOTO_CATEGORIES = {
             street: {
                 label: 'Street & People',
-                titleHtml: 'Street &amp; <span class="italic">People</span>',
+                titleHtml: 'Street &amp; <span class="italic text-terracotta">People</span>',
                 photos: [
                     { src: 'photography/street/Street 1-2.png', span: 'md:col-span-8' },
                     { src: 'photography/street/108 moon-25.png', span: 'md:col-span-4 md:mt-16' },
@@ -556,7 +519,7 @@
             },
             wildlife: {
                 label: 'Wildlife & Nature',
-                titleHtml: 'Wildlife &amp; <span class="italic">Nature</span>',
+                titleHtml: 'Wildlife &amp; <span class="italic text-cobalt">Nature</span>',
                 photos: [
                     { src: 'photography/wildlife/108 moon-24.png', span: 'md:col-span-5' },
                     { src: 'photography/wildlife/108 moon-3.png', span: 'md:col-span-7 md:mt-14' },
@@ -580,7 +543,7 @@
             },
             mobile: {
                 label: 'Mobile Photography',
-                titleHtml: 'Mobile <span class="italic">Photography</span>',
+                titleHtml: 'Mobile <span class="italic text-terracotta">Photography</span>',
                 photos: [
                     { src: 'photography/mobile photography/108 moon-8.png', span: 'md:col-span-8' },
                     { src: 'photography/mobile photography/108 moon-20.png', span: 'md:col-span-4 md:mt-12' },
@@ -590,15 +553,6 @@
                     { src: 'photography/mobile photography/108 moon-7.png', span: 'md:col-span-7' },
                     { src: 'photography/mobile photography/108 moon-16.png', span: 'md:col-span-5 md:mt-12' },
                     { src: 'photography/mobile photography/108 moon-6.png', span: 'md:col-span-9 md:col-start-3' }
-                ]
-            },
-            motion: {
-                label: 'Motion & Edit',
-                titleHtml: 'Motion &amp; <span class="italic">Edit</span>',
-                videos: [
-                    { type: 'local', src: 'video/India in motion.mp4', title: 'India in Motion', meta: 'Filming &amp; Edit' },
-                    { type: 'youtube', id: 'ROGhgz8qKb0', title: 'PROMO LCA 2025', meta: 'Promotional Media' },
-                    { type: 'youtube', id: 'i1T090PPQ9Q', title: 'KHEL — Short Film', meta: 'Director, Cinematographer, Editor' }
                 ]
             }
         };
@@ -623,11 +577,11 @@
         ];
 
         // =========================================================
-        // VIEW & CATEGORY ROUTING
+        // NAVIGATION (Home, Photography, Motion & Edits)
         // =========================================================
         let currentView = 'home';
-        let currentCategory = 'street';
-        const VIEW_LABELS = { home: 'Home', portfolio: 'Portfolio', about: 'About', contact: 'Contact' };
+        let currentPhotoCat = 'all';
+        const VIEW_LABELS = { home: 'Home', photography: 'Photography', motion: 'Motion & Edits' };
 
         function navigateTo(view, updateHash = true) {
             if (!VIEW_LABELS[view]) view = 'home';
@@ -642,12 +596,14 @@
             });
             document.getElementById('mobilePageLabel').textContent = VIEW_LABELS[view];
 
-            if (view === 'portfolio') {
-                renderCategory(currentCategory);
+            if (view === 'photography') {
+                renderPhotography(currentPhotoCat);
             }
 
             if (updateHash) {
-                const targetHash = view === 'portfolio' ? `#portfolio/${currentCategory}` : `#${view}`;
+                const targetHash = view === 'photography' && currentPhotoCat !== 'all'
+                    ? `#photography/${currentPhotoCat}`
+                    : `#${view}`;
                 history.replaceState(null, '', targetHash);
             }
 
@@ -655,12 +611,12 @@
             setTimeout(observeReveals, 50);
         }
 
-        function openCategory(catKey) {
-            if (!CATEGORIES[catKey]) catKey = 'street';
-            currentCategory = catKey;
-            navigateTo('portfolio', false);
-            history.replaceState(null, '', `#portfolio/${catKey}`);
-            renderCategory(catKey);
+        function openPhotography(catKey = 'all') {
+            if (catKey !== 'all' && !PHOTO_CATEGORIES[catKey]) catKey = 'all';
+            currentPhotoCat = catKey;
+            navigateTo('photography', false);
+            history.replaceState(null, '', catKey === 'all' ? '#photography' : `#photography/${catKey}`);
+            renderPhotography(catKey);
         }
 
         function toggleMobileDrawer(force) {
@@ -673,90 +629,55 @@
         }
 
         // =========================================================
-        // RENDER INTERNAL EDITORIAL PORTFOLIO (BORDERLESS)
+        // RENDER PLAYFUL EDITORIAL PHOTOGRAPHY GALLERY (BORDERLESS)
         // =========================================================
-        function renderCategory(catKey) {
-            const cat = CATEGORIES[catKey];
-            if (!cat) return;
+        function renderPhotography(filterKey = 'all') {
+            const heading = document.getElementById('photographyHeading');
+            if (filterKey === 'all') {
+                heading.innerHTML = 'Photo<span class="italic text-terracotta">graphy</span>';
+            } else {
+                heading.innerHTML = PHOTO_CATEGORIES[filterKey].titleHtml;
+            }
 
-            document.getElementById('portfolioTitle').innerHTML = cat.titleHtml;
             document.querySelectorAll('[data-cat-btn]').forEach(btn => {
-                const active = btn.getAttribute('data-cat-btn') === catKey;
+                const active = btn.getAttribute('data-cat-btn') === filterKey;
                 btn.className = active
-                    ? 'cat-tab pb-1 text-ink border-b border-ink transition-colors'
-                    : 'cat-tab pb-1 text-sepia hover:text-ink transition-colors';
+                    ? 'cat-tab pb-1 text-ink border-b border-terracotta transition-colors'
+                    : 'cat-tab pb-1 text-mutedink hover:text-ink transition-colors';
             });
 
-            const canvas = document.getElementById('portfolioCanvas');
+            const canvas = document.getElementById('photographyCanvas');
             canvas.innerHTML = '';
 
-            if (catKey === 'motion') {
-                const grid = document.createElement('div');
-                grid.className = 'grid grid-cols-1 md:grid-cols-12 gap-10';
+            const keysToShow = filterKey === 'all' ? ['street', 'wildlife', 'mobile'] : [filterKey];
+            const combinedPhotos = keysToShow.flatMap(k =>
+                PHOTO_CATEGORIES[k].photos.map(p => ({ src: p.src, cat: k }))
+            );
 
-                cat.videos.forEach((vid, i) => {
-                    const card = document.createElement('div');
-                    card.className = (i === 0 ? 'md:col-span-12' : 'md:col-span-6') + ' reveal-item space-y-3';
+            let globalIdx = 0;
 
-                    const frame = document.createElement('div');
-                    frame.className = 'relative aspect-video overflow-hidden bg-ink/10 cursor-pointer group';
+            keysToShow.forEach(k => {
+                const cat = PHOTO_CATEGORIES[k];
+                const section = document.createElement('div');
+                section.className = 'space-y-10';
 
-                    if (vid.type === 'local') {
-                        frame.innerHTML = `
-                            <video src="${vid.src}#t=2" preload="metadata" muted loop playsinline class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"></video>
-                            <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
-                            <div class="absolute inset-0 flex items-center justify-center">
-                                <div class="w-16 h-16 rounded-full bg-paper/90 text-ink flex items-center justify-center group-hover:scale-110 transition-transform">
-                                    <i class="fa-solid fa-play ml-1"></i>
-                                </div>
-                            </div>
-                        `;
-                        frame.addEventListener('mouseenter', () => {
-                            const v = frame.querySelector('video');
-                            if (v) v.play().catch(() => {});
-                        });
-                        frame.addEventListener('mouseleave', () => {
-                            const v = frame.querySelector('video');
-                            if (v) v.pause();
-                        });
-                        frame.addEventListener('click', () => openVideoModal('local', vid.src));
-                    } else {
-                        frame.innerHTML = `
-                            <img src="https://img.youtube.com/vi/${vid.id}/hqdefault.jpg" alt="${vid.title}" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                            <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors"></div>
-                            <div class="absolute inset-0 flex items-center justify-center">
-                                <div class="w-14 h-14 rounded-full bg-paper/90 text-ink flex items-center justify-center group-hover:scale-110 transition-transform">
-                                    <i class="fa-solid fa-play ml-0.5"></i>
-                                </div>
-                            </div>
-                        `;
-                        frame.addEventListener('click', () => openVideoModal('youtube', vid.id));
-                    }
+                if (filterKey === 'all') {
+                    const subHead = document.createElement('h3');
+                    subHead.className = 'font-serif text-2xl md:text-4xl text-ink reveal-item';
+                    subHead.innerHTML = cat.titleHtml;
+                    section.appendChild(subHead);
+                }
 
-                    const caption = document.createElement('div');
-                    caption.className = 'flex items-baseline justify-between gap-4 pt-1';
-                    caption.innerHTML = `
-                        <h3 class="font-serif text-xl md:text-2xl text-ink">${vid.title}</h3>
-                        <span class="text-[11px] uppercase tracking-[0.14em] text-sepia">${vid.meta}</span>
-                    `;
-
-                    card.appendChild(frame);
-                    card.appendChild(caption);
-                    grid.appendChild(card);
-                });
-
-                canvas.appendChild(grid);
-            } else {
                 const grid = document.createElement('div');
                 grid.className = 'grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start';
-                const photoList = cat.photos.map(p => ({ src: p.src, cat: catKey }));
 
-                cat.photos.forEach((item, idx) => {
+                cat.photos.forEach(item => {
+                    const idx = globalIdx++;
                     const wrap = document.createElement('div');
                     wrap.className = `${item.span} reveal-item`;
 
                     const frame = document.createElement('div');
-                    frame.className = 'gallery-photo';
+                    frame.className = 'editorial-photo';
 
                     const img = document.createElement('img');
                     img.src = item.src;
@@ -769,20 +690,27 @@
                     }
 
                     frame.appendChild(img);
-                    frame.addEventListener('click', () => openImageModal(photoList, idx, false));
+                    frame.addEventListener('click', () => openImageModal(combinedPhotos, idx, false));
                     wrap.appendChild(frame);
                     grid.appendChild(wrap);
                 });
 
-                canvas.appendChild(grid);
-            }
+                section.appendChild(grid);
+                canvas.appendChild(section);
+            });
 
             setTimeout(observeReveals, 40);
         }
 
+        // Local video hover preview
+        document.querySelectorAll('.local-preview').forEach(vid => {
+            const box = vid.parentElement;
+            box.addEventListener('mouseenter', () => vid.play().catch(() => {}));
+            box.addEventListener('mouseleave', () => vid.pause());
+        });
+
         // =========================================================
         // HOMEPAGE CLEAN BORDERLESS TRAIL (Bridget Baker inspired)
-        // Strict Safe-Zone: Photos NEVER cover the name or bottom bar
         // =========================================================
         const homeStage = document.getElementById('homeStage');
         const trailLayer = document.getElementById('trailLayer');
@@ -817,7 +745,6 @@
             const nameRect = nameSafeZone.getBoundingClientRect();
             const barRect = bottomBar.getBoundingClientRect();
 
-            // Convert candidate box to viewport coordinates with generous breathing margin
             const candLeft = stageRect.left + left;
             const candTop = stageRect.top + top;
             const candRight = candLeft + width;
@@ -847,11 +774,9 @@
             let left = cursorX - width / 2;
             let top = cursorY - estHeight / 2;
 
-            // Clamp inside stage
             left = Math.max(16, Math.min(stageRect.width - width - 16, left));
             top = Math.max(24, Math.min(stageRect.height - estHeight - 74, top));
 
-            // Keep the name completely unobstructed and clean
             if (overlapsProtectedZone(left, top, width, estHeight, stageRect)) {
                 return;
             }
@@ -867,12 +792,12 @@
 
             const img = document.createElement('img');
             img.src = item.src;
-            img.alt = CATEGORIES[item.cat].label;
+            img.alt = PHOTO_CATEGORIES[item.cat].label;
             el.appendChild(img);
 
             el.addEventListener('click', (e) => {
                 e.stopPropagation();
-                const catPhotos = CATEGORIES[item.cat].photos.map(p => ({ src: p.src, cat: item.cat }));
+                const catPhotos = PHOTO_CATEGORIES[item.cat].photos.map(p => ({ src: p.src, cat: item.cat }));
                 const idx = Math.max(0, catPhotos.findIndex(p => p.src === item.src));
                 openImageModal(catPhotos, idx, true);
             });
@@ -886,7 +811,6 @@
                 });
             });
 
-            // Keep screen sparse and airy (max 5 active visible photos)
             const active = Array.from(trailLayer.children).filter(c => !c.dataset.removing);
             while (active.length > MAX_VISIBLE) {
                 const oldest = active.shift();
@@ -926,7 +850,6 @@
             });
         }
 
-        // Touch / Click fallback on Homepage
         homeStage.addEventListener('click', (e) => {
             if (currentView !== 'home') return;
             if (e.target.closest('button, a, .trail-photo')) return;
@@ -936,7 +859,6 @@
 
         // =========================================================
         // ANIMATED MOVING ELEMENT ACROSS WEBSITE (elements/moving element.jpg)
-        // Smooth organic flight loop inspired by Milkink Studio
         // =========================================================
         (function initMovingElement() {
             const el = document.getElementById('floatingArtwork');
@@ -968,7 +890,6 @@
                 const vh = window.innerHeight;
                 const elW = el.offsetWidth || 150;
 
-                // Continuous organic Lissajous glide across the canvas
                 const baseX = (0.5 + 0.38 * Math.sin(t * 0.72)) * (vw - elW);
                 const baseY = (0.42 + 0.28 * Math.sin(t * 1.15 + 0.8)) * (vh - elW);
 
@@ -1008,11 +929,11 @@
             const current = modalItems[modalIdx];
             if (!current) return;
             modalImg.src = current.src;
-            if (showCollectionJump && current.cat && CATEGORIES[current.cat]) {
-                modalCatJump.textContent = `${CATEGORIES[current.cat].label} →`;
+            if (showCollectionJump && current.cat && PHOTO_CATEGORIES[current.cat]) {
+                modalCatJump.textContent = `${PHOTO_CATEGORIES[current.cat].label} →`;
                 modalCatJump.onclick = () => {
                     closeImageModal();
-                    openCategory(current.cat);
+                    openPhotography(current.cat);
                 };
                 modalCatJump.classList.remove('hidden');
             } else {
@@ -1082,38 +1003,7 @@
         });
 
         // =========================================================
-        // CONTACT INTERACTIONS
-        // =========================================================
-        let currentTopic = 'Photography';
-
-        function setSubject(btn, topic) {
-            currentTopic = topic;
-            document.querySelectorAll('.topic-btn').forEach(b => {
-                b.className = 'topic-btn text-sepia hover:text-ink';
-            });
-            btn.className = 'topic-btn text-ink underline underline-offset-4';
-        }
-
-        function copyEmail() {
-            navigator.clipboard?.writeText('akanshap033@gmail.com').then(() => {
-                const btn = document.getElementById('copyEmailBtn');
-                btn.textContent = 'Copied';
-                setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
-            });
-        }
-
-        function sendNote(e) {
-            e.preventDefault();
-            const name = document.getElementById('noteName').value.trim();
-            const body = document.getElementById('noteBody').value.trim();
-            const subject = encodeURIComponent(`[${currentTopic}] ${name}`);
-            const text = encodeURIComponent(`${body}\n\n— ${name}`);
-            document.getElementById('noteStatus').textContent = 'Opening mail client...';
-            window.location.href = `mailto:akanshap033@gmail.com?subject=${subject}&body=${text}`;
-        }
-
-        // =========================================================
-        // SCROLL REVEALS & INITIAL ROUTE
+        // SCROLL REVEALS & ROUTE INIT
         // =========================================================
         let revealObs;
         function observeReveals() {
@@ -1138,11 +1028,13 @@
 
         (function initRoute() {
             const raw = window.location.hash.replace('#', '');
-            if (raw.startsWith('portfolio/')) {
+            if (raw === 'photography') {
+                openPhotography('all');
+            } else if (raw.startsWith('photography/')) {
                 const sub = raw.split('/')[1];
-                openCategory(CATEGORIES[sub] ? sub : 'street');
-            } else if (VIEW_LABELS[raw]) {
-                navigateTo(raw, false);
+                openPhotography(PHOTO_CATEGORIES[sub] ? sub : 'all');
+            } else if (raw === 'motion') {
+                navigateTo('motion', false);
             } else {
                 observeReveals();
             }
