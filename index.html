@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Akanksha Priya — Photography &amp; Motion</title>
+    <title>Akanksha Priya</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Expressive Display Serif + Crisp Editorial Sans -->
+    <!-- Editorial Serif + Clean Grotesk Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,50,1,300..600;1,9..144,100,1,300..600&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -21,19 +21,15 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Space Grotesk', 'sans-serif'],
-                        serif: ['Fraunces', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
                     },
                     colors: {
-                        ink: {
-                            950: '#100f0d',
-                            900: '#171612',
-                            800: '#211f1a',
-                        },
-                        vellum: '#f2ece1',
-                        sage: '#9ab596',
-                        ochre: '#e0a96d',
-                        vermilion: '#df6c52',
+                        paper: '#f5efe6',
+                        ink: '#1e1a16',
+                        sepia: '#665c50',
+                        rust: '#9e4733',
+                        indigoink: '#2d445c',
                     }
                 }
             }
@@ -42,347 +38,198 @@
 
     <style>
         :root {
-            --bg-ink: #100f0d;
-            --bg-paper: #171612;
-            --text-vellum: #f2ece1;
-            --text-muted: #a69f92;
-            --accent-sage: #9ab596;
-            --accent-ochre: #e0a96d;
-            --accent-vermilion: #df6c52;
+            --bg-paper: #f5efe6;
+            --text-ink: #1e1a16;
+            --text-muted: #665c50;
+            --accent-rust: #9e4733;
         }
 
         html, body {
-            background-color: var(--bg-ink);
-            color: var(--text-vellum);
+            background-color: var(--bg-paper);
+            color: var(--text-ink);
             overflow-x: hidden;
             max-width: 100%;
             min-height: 100vh;
         }
 
-        /* Subtle Darkroom Mood Toggle (Easter Egg) */
-        body.mood-amber {
-            --bg-ink: #16110c;
-            --bg-paper: #1f1710;
-            --accent-sage: #e0a96d;
-        }
-
-        /* Custom Scrollbar */
+        /* Subtle light scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #100f0d;
+            background: #f5efe6;
         }
         ::-webkit-scrollbar-thumb {
-            background: #2f2c24;
+            background: #cfc4b4;
             border-radius: 3px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #4b4538;
+            background: #b5a793;
         }
 
         /* =========================================================
-           LAYERED PAPER TEXTURE, TOPOGRAPHIC FIELD & FLOATING MOTIFS
+           USER WALLPAPER (elements/background.png)
            ========================================================= */
-        .paper-texture {
+        .wallpaper-layer {
             position: fixed;
             inset: 0;
             z-index: 0;
             pointer-events: none;
-            background:
-                radial-gradient(circle at 18% 22%, rgba(154, 181, 150, 0.11) 0%, transparent 42%),
-                radial-gradient(circle at 82% 76%, rgba(224, 169, 109, 0.1) 0%, transparent 44%),
-                radial-gradient(circle at 52% 48%, rgba(223, 108, 82, 0.05) 0%, transparent 50%),
-                repeating-linear-gradient(
-                    0deg,
-                    rgba(242, 236, 225, 0.015) 0px,
-                    rgba(242, 236, 225, 0.015) 1px,
-                    transparent 1px,
-                    transparent 36px
-                ),
-                repeating-linear-gradient(
-                    90deg,
-                    rgba(242, 236, 225, 0.012) 0px,
-                    rgba(242, 236, 225, 0.012) 1px,
-                    transparent 1px,
-                    transparent 36px
-                );
+            background-image: url('elements/background.png');
+            background-size: cover;
+            background-position: center 42%;
+            background-repeat: no-repeat;
         }
 
-        .grain-overlay {
+        /* Soft warm-paper wash so typography and borderless photos always read effortlessly */
+        .wallpaper-veil {
             position: fixed;
             inset: 0;
             z-index: 1;
             pointer-events: none;
-            opacity: 0.05;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background: rgba(247, 242, 234, 0.42);
+            transition: background 0.45s ease;
+        }
+        body.is-internal-view .wallpaper-veil {
+            background: rgba(247, 242, 234, 0.72);
         }
 
-        .world-stage {
+        /* =========================================================
+           MOVING ELEMENT ACROSS WEBSITE (elements/moving element.jpg)
+           ========================================================= */
+        .moving-element-layer {
             position: fixed;
             inset: 0;
-            z-index: 2;
+            z-index: 5;
             pointer-events: none;
             overflow: hidden;
         }
 
-        .motif {
+        #floatingArtwork {
             position: absolute;
-            pointer-events: auto;
-            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+            top: 0;
+            left: 0;
+            width: clamp(110px, 13vw, 190px);
+            height: auto;
+            /* Pure white background of moving element.jpg blends seamlessly into the light paper */
+            mix-blend-mode: multiply;
+            opacity: 0.88;
             will-change: transform;
-        }
-
-        .motif-spin {
-            animation: slowSpin 38s linear infinite;
-        }
-        .motif-float {
-            animation: slowFloat 11s ease-in-out infinite alternate;
-        }
-        .motif-sway {
-            animation: slowSway 9s ease-in-out infinite alternate;
-        }
-
-        @keyframes slowSpin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        @keyframes slowFloat {
-            from { transform: translateY(-10px) rotate(-3deg); }
-            to { transform: translateY(14px) rotate(4deg); }
-        }
-        @keyframes slowSway {
-            from { transform: translateX(-8px) rotate(-4deg); }
-            to { transform: translateX(10px) rotate(5deg); }
-        }
-
-        .motif:hover svg {
-            filter: drop-shadow(0 0 12px rgba(224, 169, 109, 0.45));
-            transform: scale(1.12) rotate(8deg);
-        }
-        .motif svg {
-            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
-        }
-
-        /* =========================================================
-           PLAYFUL OPTICAL INTRO CURTAIN
-           ========================================================= */
-        #introCurtain {
-            position: fixed;
-            inset: 0;
-            z-index: 9998;
-            background: #100f0d;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
-        }
-        #introCurtain.is-done {
-            opacity: 0;
-            visibility: hidden;
+            transform-origin: center center;
             pointer-events: none;
-        }
-        .iris-loader {
-            width: 78px;
-            height: 78px;
-            border-radius: 9999px;
-            border: 1.5px solid rgba(242, 236, 225, 0.35);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: irisPulse 0.85s ease-in-out infinite alternate;
-        }
-        @keyframes irisPulse {
-            from { transform: scale(0.86) rotate(0deg); border-color: rgba(154, 181, 150, 0.45); }
-            to { transform: scale(1.06) rotate(90deg); border-color: rgba(224, 169, 109, 0.9); }
+            user-select: none;
         }
 
         /* =========================================================
-           CUSTOM PURPOSEFUL CURSOR (Desktop fine pointer only)
+           SUBTLE MINIMAL CURSOR (Desktop fine pointer only)
            ========================================================= */
         @media (pointer: fine) {
-            body.custom-cursor-on,
-            body.custom-cursor-on a,
-            body.custom-cursor-on button,
-            body.custom-cursor-on [data-cursor] {
-                cursor: none !important;
+            body.has-minimal-cursor a,
+            body.has-minimal-cursor button,
+            body.has-minimal-cursor [data-interactive] {
+                cursor: pointer;
             }
         }
 
-        #customCursor {
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: 9999;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.25s ease;
-            transform: translate3d(-100px, -100px, 0);
-        }
-
-        .cursor-ring {
-            position: absolute;
-            width: 32px;
-            height: 32px;
-            margin: -16px 0 0 -16px;
-            border-radius: 9999px;
-            border: 1.25px solid rgba(242, 236, 225, 0.65);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                        height 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                        margin 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                        border-color 0.25s ease,
-                        background-color 0.25s ease,
-                        transform 0.2s ease;
-        }
-        .cursor-dot {
-            position: absolute;
-            width: 5px;
-            height: 5px;
-            margin: -2.5px 0 0 -2.5px;
-            border-radius: 9999px;
-            background: var(--accent-ochre);
-            transition: transform 0.2s ease, opacity 0.2s ease;
-        }
-        .cursor-tag {
-            font-size: 9px;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: #100f0d;
-            font-weight: 500;
-            opacity: 0;
-            transition: opacity 0.2s ease;
-        }
-
-        #customCursor.is-link .cursor-ring {
-            width: 46px;
-            height: 46px;
-            margin: -23px 0 0 -23px;
-            border-color: var(--accent-sage);
-            background: rgba(154, 181, 150, 0.12);
-        }
-        #customCursor.is-photo .cursor-ring,
-        #customCursor.is-video .cursor-ring {
-            width: 62px;
-            height: 62px;
-            margin: -31px 0 0 -31px;
-            border-color: var(--accent-ochre);
-            background: rgba(224, 169, 109, 0.92);
-        }
-        #customCursor.is-photo .cursor-dot,
-        #customCursor.is-video .cursor-dot {
-            opacity: 0;
-        }
-        #customCursor.is-photo .cursor-tag,
-        #customCursor.is-video .cursor-tag {
-            opacity: 1;
-        }
-        #customCursor.is-pressed .cursor-ring {
-            transform: scale(0.76);
-        }
-
         /* =========================================================
-           HOMEPAGE CURSOR-SPAWNED PHOTOGRAPHY CARDS (HOME ONLY)
+           HOMEPAGE BORDERLESS CURSOR TRAIL (Bridget Baker inspired)
            ========================================================= */
-        .trail-print {
+        .trail-photo {
             position: absolute;
-            padding: 6px;
-            background: #1b1915;
-            border: 1px solid rgba(242, 236, 225, 0.16);
-            border-radius: 3px;
-            box-shadow: 0 24px 48px -14px rgba(0, 0, 0, 0.78);
+            display: block;
+            padding: 0;
+            margin: 0;
+            border: none;
+            background: transparent;
+            box-shadow: none;
             pointer-events: auto;
             user-select: none;
             will-change: transform, opacity;
-            transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .trail-print:hover {
-            border-color: rgba(224, 169, 109, 0.85);
-            z-index: 80 !important;
-        }
-        .trail-print img {
+
+        .trail-photo img {
             display: block;
             width: 100%;
             height: auto;
-            border-radius: 1px;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
             pointer-events: none;
         }
 
         /* =========================================================
-           PAGE VIEWS & INTERNAL EDITORIAL GALLERY
+           PAGE VIEWS & NAVIGATION
            ========================================================= */
         .page-view {
             display: none;
-            animation: viewEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: gentleAppear 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         .page-view.is-active {
             display: block;
         }
-        @keyframes viewEnter {
-            from { opacity: 0; transform: translateY(10px); }
+        @keyframes gentleAppear {
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .nav-pill {
+        .nav-link {
             position: relative;
-            transition: color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: color 0.25s ease;
         }
-        .nav-pill::after {
+        .nav-link::after {
             content: '';
             position: absolute;
             left: 0;
             right: 0;
-            bottom: -4px;
-            height: 1.5px;
-            background: var(--accent-ochre);
+            bottom: -3px;
+            height: 1px;
+            background: var(--text-ink);
             transform: scaleX(0);
-            transform-origin: center;
+            transform-origin: left;
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .nav-pill.is-active {
-            color: var(--text-vellum);
+        .nav-link.is-active {
+            color: var(--text-ink);
         }
-        .nav-pill.is-active::after {
+        .nav-link.is-active::after {
             transform: scaleX(1);
         }
 
-        /* Internal Editorial Photo Frames */
-        .editorial-frame {
+        /* =========================================================
+           INTERNAL EDITORIAL PHOTOGRAPHS (Strictly Borderless)
+           ========================================================= */
+        .gallery-photo {
             position: relative;
-            background: #171612;
-            border: 1px solid rgba(242, 236, 225, 0.08);
-            border-radius: 3px;
             overflow: hidden;
-            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.55s ease;
+            cursor: pointer;
+            border: none;
+            padding: 0;
+            background: transparent;
         }
-        .editorial-frame:hover {
-            border-color: rgba(224, 169, 109, 0.45);
-            box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.78);
-        }
-        .editorial-frame img {
+        .gallery-photo img {
+            display: block;
             width: 100%;
             height: auto;
-            display: block;
+            border: none;
+            border-radius: 0;
             opacity: 0;
-            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
         }
-        .editorial-frame img.is-loaded {
+        .gallery-photo img.is-loaded {
             opacity: 1;
         }
-        .editorial-frame:hover img.is-loaded {
-            transform: scale(1.025);
+        .gallery-photo:hover img.is-loaded {
+            transform: scale(1.02);
         }
 
-        /* Scroll Reveal */
-        .reveal-node {
+        .reveal-item {
             opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(14px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .reveal-node.is-visible {
+        .reveal-item.is-visible {
             opacity: 1;
             transform: translateY(0);
         }
@@ -391,7 +238,6 @@
             overflow: hidden !important;
         }
 
-        /* Respect Reduced Motion */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
@@ -399,279 +245,190 @@
                 transition-duration: 0.01ms !important;
                 scroll-behavior: auto !important;
             }
-            .reveal-node {
+            .reveal-item {
                 opacity: 1 !important;
                 transform: none !important;
             }
         }
     </style>
 </head>
-<body class="font-sans antialiased selection:bg-ochre selection:text-ink-950 relative">
+<body class="font-sans antialiased selection:bg-ink selection:text-paper relative">
 
-    <!-- Playful Loading Curtain -->
-    <div id="introCurtain" aria-hidden="true">
-        <div class="flex flex-col items-center gap-4">
-            <div class="iris-loader">
-                <svg viewBox="0 0 40 40" class="w-6 h-6 text-ochre" fill="none" stroke="currentColor" stroke-width="1.3">
-                    <circle cx="20" cy="20" r="10"/>
-                    <path d="M20 4V10 M20 30V36 M4 20H10 M30 20H36"/>
-                </svg>
-            </div>
-            <span class="font-serif italic text-sm text-vellum/75 tracking-wide">Akanksha Priya</span>
-        </div>
+    <!-- Wallpaper & Soft Wash -->
+    <div class="wallpaper-layer" aria-hidden="true"></div>
+    <div class="wallpaper-veil" aria-hidden="true"></div>
+
+    <!-- Animated Moving Element (elements/moving element.jpg) -->
+    <div class="moving-element-layer" aria-hidden="true">
+        <img id="floatingArtwork" src="elements/moving element.jpg" alt="">
     </div>
 
-    <!-- Multi-Layered Tactile Background -->
-    <div class="paper-texture" aria-hidden="true"></div>
-    <div class="grain-overlay" aria-hidden="true"></div>
-
-    <!-- Floating Organic / Whimsical Illustrated World Layer -->
-    <div class="world-stage" aria-hidden="true">
-        <!-- Top Left: Celestial Moon & Botanical Stem -->
-        <div class="motif motif-float top-24 left-[5%] w-24 md:w-32 opacity-30 text-sage" data-depth="0.03">
-            <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.1">
-                <path d="M46 20 C24 32, 22 68, 48 84 C32 66, 36 38, 56 26 C52 22, 49 20, 46 20 Z"/>
-                <path d="M58 98 C62 72, 74 52, 92 38" stroke-dasharray="3 4"/>
-                <path d="M74 60 C84 54, 92 56, 94 64 C84 68, 76 66, 74 60 Z"/>
-                <circle cx="88" cy="28" r="2.2" fill="currentColor"/>
-            </svg>
-        </div>
-
-        <!-- Top Right: Hand-drawn Aperture Ring & Compass Arc -->
-        <div class="motif motif-spin top-28 right-[7%] w-28 md:w-40 opacity-25 text-ochre" data-depth="-0.04">
-            <svg viewBox="0 0 140 140" fill="none" stroke="currentColor" stroke-width="0.9">
-                <circle cx="70" cy="70" r="56" stroke-dasharray="6 7"/>
-                <circle cx="70" cy="70" r="38" stroke-opacity="0.6"/>
-                <path d="M70 6 L70 20 M70 120 L70 134 M6 70 L20 70 M120 70 L134 70"/>
-                <polygon points="70,28 74,40 70,36 66,40" fill="currentColor"/>
-            </svg>
-        </div>
-
-        <!-- Bottom Left: Paper-cut Organic Pebble & Fern Curve -->
-        <div class="motif motif-sway bottom-20 left-[8%] w-32 md:w-44 opacity-20 text-vermilion" data-depth="0.025">
-            <svg viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="1.1">
-                <path d="M22 76 C14 44, 48 16, 92 24 C132 32, 148 64, 124 90 C100 112, 32 108, 22 76 Z"/>
-                <path d="M48 84 C68 58, 92 48, 120 44" stroke-opacity="0.7"/>
-            </svg>
-        </div>
-
-        <!-- Bottom Right: Tiny Moth / Travel Stamp Outline -->
-        <div class="motif motif-float bottom-24 right-[9%] w-24 md:w-32 opacity-25 text-vellum" data-depth="-0.03">
-            <svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="1">
-                <path d="M60 32 L60 72"/>
-                <path d="M60 40 C38 18, 14 26, 22 48 C28 62, 48 58, 60 50"/>
-                <path d="M60 40 C82 18, 106 26, 98 48 C92 62, 72 58, 60 50"/>
-                <path d="M60 54 C44 64, 34 78, 44 82 C52 84, 58 72, 60 64"/>
-                <path d="M60 54 C76 64, 86 78, 76 82 C68 84, 62 72, 60 64"/>
-                <circle cx="38" cy="40" r="3" stroke-opacity="0.7"/>
-                <circle cx="82" cy="40" r="3" stroke-opacity="0.7"/>
-            </svg>
-        </div>
-    </div>
-
-    <!-- Custom Purposeful Cursor -->
-    <div id="customCursor" aria-hidden="true">
-        <div class="cursor-ring">
-            <span id="cursorTag" class="cursor-tag">View</span>
-        </div>
-        <div class="cursor-dot"></div>
-    </div>
-
-    <!-- Header Navigation -->
-    <header class="fixed top-0 inset-x-0 z-40 backdrop-blur-md bg-ink-950/75 border-b border-vellum/10">
-        <div class="max-w-7xl mx-auto px-4 md:px-10 h-16 md:h-20 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <!-- Easter Egg Trigger: Tiny Moon / Darkroom Switch -->
-                <button id="moodEggBtn" onclick="toggleMoodEgg()" data-cursor="link" title="108 moon" aria-label="Toggle darkroom tint" class="w-7 h-7 rounded-full border border-vellum/20 flex items-center justify-center text-ochre hover:border-ochre hover:rotate-45 transition-all duration-300">
-                    <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6">
-                        <path d="M14.5 3.5a8.5 8.5 0 1 0 6 14.5A7 7 0 0 1 14.5 3.5Z"/>
-                    </svg>
-                </button>
-                <button onclick="navigateTo('home')" data-cursor="link" class="font-serif text-lg md:text-xl tracking-wide text-vellum hover:text-ochre transition-colors">
-                    Akanksha Priya
-                </button>
-            </div>
+    <!-- Top Navigation -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-paper/75 backdrop-blur-md border-b border-ink/10">
+        <div class="max-w-7xl mx-auto px-5 md:px-10 h-16 flex items-center justify-between gap-4">
+            <button onclick="navigateTo('home')" class="font-serif text-xl md:text-2xl tracking-tight text-ink hover:text-rust transition-colors">
+                Akanksha Priya
+            </button>
 
             <!-- Desktop Navigation -->
-            <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.2em] text-vellum/65">
-                <button onclick="navigateTo('home')" data-nav="home" data-cursor="link" class="nav-pill is-active magnetic-btn py-1">
+            <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-xs tracking-[0.12em] uppercase text-sepia">
+                <button onclick="navigateTo('home')" data-nav="home" class="nav-link is-active hover:text-ink py-1">
                     Home
                 </button>
 
-                <!-- Portfolio Dropdown + Direct Access -->
                 <div class="relative group py-2">
-                    <button onclick="navigateTo('portfolio')" data-nav="portfolio" data-cursor="link" class="nav-pill magnetic-btn py-1 inline-flex items-center gap-1.5">
+                    <button onclick="navigateTo('portfolio')" data-nav="portfolio" class="nav-link hover:text-ink py-1 inline-flex items-center gap-1.5">
                         <span>Portfolio</span>
-                        <i class="fa-solid fa-chevron-down text-[9px] opacity-60 group-hover:rotate-180 transition-transform duration-300"></i>
+                        <i class="fa-solid fa-chevron-down text-[9px] opacity-60 group-hover:rotate-180 transition-transform duration-200"></i>
                     </button>
-                    <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2 w-56">
-                        <div class="bg-ink-900/95 backdrop-blur-xl border border-vellum/15 rounded-sm p-2 shadow-2xl flex flex-col gap-1 text-[11px] tracking-[0.16em]">
-                            <button onclick="openCategory('street')" data-cursor="link" class="text-left px-3 py-2 rounded-sm text-vellum/80 hover:bg-vellum/10 hover:text-ochre transition-colors">Street &amp; People</button>
-                            <button onclick="openCategory('wildlife')" data-cursor="link" class="text-left px-3 py-2 rounded-sm text-vellum/80 hover:bg-vellum/10 hover:text-ochre transition-colors">Wildlife &amp; Nature</button>
-                            <button onclick="openCategory('mobile')" data-cursor="link" class="text-left px-3 py-2 rounded-sm text-vellum/80 hover:bg-vellum/10 hover:text-ochre transition-colors">Mobile Photography</button>
-                            <button onclick="openCategory('motion')" data-cursor="link" class="text-left px-3 py-2 rounded-sm text-vellum/80 hover:bg-vellum/10 hover:text-ochre transition-colors">Motion &amp; Edit</button>
+                    <div class="invisible opacity-0 translate-y-1.5 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2 w-52">
+                        <div class="bg-paper/95 backdrop-blur-lg border border-ink/15 p-2 shadow-lg flex flex-col gap-0.5 text-[11px] tracking-[0.1em]">
+                            <button onclick="openCategory('street')" class="text-left px-3 py-2 text-ink/80 hover:bg-ink/5 hover:text-rust transition-colors">Street &amp; People</button>
+                            <button onclick="openCategory('wildlife')" class="text-left px-3 py-2 text-ink/80 hover:bg-ink/5 hover:text-rust transition-colors">Wildlife &amp; Nature</button>
+                            <button onclick="openCategory('mobile')" class="text-left px-3 py-2 text-ink/80 hover:bg-ink/5 hover:text-rust transition-colors">Mobile Photography</button>
+                            <button onclick="openCategory('motion')" class="text-left px-3 py-2 text-ink/80 hover:bg-ink/5 hover:text-rust transition-colors">Motion &amp; Edit</button>
                         </div>
                     </div>
                 </div>
 
-                <button onclick="navigateTo('about')" data-nav="about" data-cursor="link" class="nav-pill magnetic-btn py-1">
+                <button onclick="navigateTo('about')" data-nav="about" class="nav-link hover:text-ink py-1">
                     About
                 </button>
-                <button onclick="navigateTo('contact')" data-nav="contact" data-cursor="link" class="nav-pill magnetic-btn py-1">
+                <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link hover:text-ink py-1">
                     Contact
                 </button>
             </nav>
 
-            <!-- Mobile Menu Toggle -->
-            <button onclick="toggleMobileDrawer()" aria-label="Open menu" class="md:hidden px-3.5 py-1.5 rounded-full border border-vellum/20 text-[11px] uppercase tracking-[0.18em] text-vellum flex items-center gap-2">
+            <!-- Mobile Menu Button -->
+            <button onclick="toggleMobileDrawer()" aria-label="Menu" class="md:hidden text-xs uppercase tracking-[0.15em] text-ink flex items-center gap-2 py-1.5 px-3 border border-ink/20 bg-paper/70">
                 <span id="mobilePageLabel">Home</span>
-                <i class="fa-solid fa-bars text-ochre text-[10px]"></i>
+                <i class="fa-solid fa-bars text-[10px]"></i>
             </button>
         </div>
 
         <!-- Mobile Drawer -->
-        <div id="mobileDrawer" class="hidden md:hidden border-t border-vellum/10 bg-ink-950/95 px-5 py-4 space-y-3 text-xs uppercase tracking-[0.18em]">
-            <button onclick="navigateTo('home'); toggleMobileDrawer(false)" class="block w-full text-left py-1.5 text-vellum/85 hover:text-ochre">Home</button>
-            <div class="space-y-1.5">
-                <button onclick="navigateTo('portfolio'); toggleMobileDrawer(false)" class="block w-full text-left py-1.5 text-vellum/85 hover:text-ochre">Portfolio</button>
-                <div class="pl-4 border-l border-vellum/15 space-y-1.5 text-[11px] text-vellum/65">
-                    <button onclick="openCategory('street'); toggleMobileDrawer(false)" class="block w-full text-left py-1 hover:text-ochre">Street &amp; People</button>
-                    <button onclick="openCategory('wildlife'); toggleMobileDrawer(false)" class="block w-full text-left py-1 hover:text-ochre">Wildlife &amp; Nature</button>
-                    <button onclick="openCategory('mobile'); toggleMobileDrawer(false)" class="block w-full text-left py-1 hover:text-ochre">Mobile Photography</button>
-                    <button onclick="openCategory('motion'); toggleMobileDrawer(false)" class="block w-full text-left py-1 hover:text-ochre">Motion &amp; Edit</button>
+        <div id="mobileDrawer" class="hidden md:hidden border-t border-ink/10 bg-paper/95 px-5 py-4 space-y-2.5 text-xs uppercase tracking-[0.14em]">
+            <button onclick="navigateTo('home'); toggleMobileDrawer(false)" class="block w-full text-left py-1 text-ink hover:text-rust">Home</button>
+            <div class="space-y-1">
+                <button onclick="navigateTo('portfolio'); toggleMobileDrawer(false)" class="block w-full text-left py-1 text-ink hover:text-rust">Portfolio</button>
+                <div class="pl-4 border-l border-ink/15 space-y-1 text-[11px] text-sepia">
+                    <button onclick="openCategory('street'); toggleMobileDrawer(false)" class="block w-full text-left py-1 hover:text-rust">Street &amp; People</button>
+                    <button onclick="openCategory('wildlife'); toggleMobileDrawer(false)" class="block w-full text-left py-1 hover:text-rust">Wildlife &amp; Nature</button>
+                    <button onclick="openCategory('mobile'); toggleMobileDrawer(false)" class="block w-full text-left py-1 hover:text-rust">Mobile Photography</button>
+                    <button onclick="openCategory('motion'); toggleMobileDrawer(false)" class="block w-full text-left py-1 hover:text-rust">Motion &amp; Edit</button>
                 </div>
             </div>
-            <button onclick="navigateTo('about'); toggleMobileDrawer(false)" class="block w-full text-left py-1.5 text-vellum/85 hover:text-ochre">About</button>
-            <button onclick="navigateTo('contact'); toggleMobileDrawer(false)" class="block w-full text-left py-1.5 text-vellum/85 hover:text-ochre">Contact</button>
+            <button onclick="navigateTo('about'); toggleMobileDrawer(false)" class="block w-full text-left py-1 text-ink hover:text-rust">About</button>
+            <button onclick="navigateTo('contact'); toggleMobileDrawer(false)" class="block w-full text-left py-1 text-ink hover:text-rust">Contact</button>
         </div>
     </header>
 
     <!-- =========================================================
          MAIN CONTENT VIEWS
          ========================================================= -->
-    <main class="relative z-10 pt-16 md:pt-20">
+    <main class="relative z-10 pt-16">
 
         <!-- =====================================================
-             VIEW 1: HOMEPAGE (Cursor-Following Photo Playground)
+             VIEW 1: HOMEPAGE (Clean, Spacious, Borderless Cursor Trail)
              ===================================================== -->
         <section id="view-home" class="page-view is-active">
-            <div id="homeStage" class="relative w-full min-h-[calc(100svh-4rem)] md:min-h-[calc(100vh-5rem)] overflow-hidden flex flex-col justify-between px-4 md:px-10 py-10">
+            <div id="homeStage" class="relative w-full min-h-[calc(100svh-4rem)] overflow-hidden flex flex-col justify-between px-5 md:px-10 py-10">
 
-                <!-- Spawned Photographs Layer (Desktop Cursor Trail + Mobile Tap Scatter) -->
-                <div id="trailLayer" class="absolute inset-0 z-20 overflow-hidden"></div>
+                <!-- Borderless Photographs Trail Layer (Strict safe zone keeps name unobstructed) -->
+                <div id="trailLayer" class="absolute inset-0 z-10 overflow-hidden"></div>
 
-                <!-- Minimal Centerpiece Title (Stays Crisp & Readable) -->
-                <div class="relative z-30 my-auto max-w-3xl mx-auto text-center pointer-events-none select-none px-4 py-8">
-                    <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-normal tracking-tight leading-[0.95] text-vellum drop-shadow-[0_10px_30px_rgba(0,0,0,0.65)]">
-                        Akanksha <span class="italic text-ochre">Priya</span>
-                    </h1>
-                    <p class="mt-4 text-xs sm:text-sm uppercase tracking-[0.26em] text-vellum/65 hidden md:block">
-                        Move cursor to uncover frames &bull; Click any print to view
-                    </p>
-                    <p class="mt-4 text-xs uppercase tracking-[0.22em] text-vellum/65 md:hidden">
-                        Tap anywhere to scatter frames
-                    </p>
+                <!-- Clean, Protected Centerpiece (Never Covered by Spawned Photos) -->
+                <div class="relative z-20 my-auto flex justify-center pointer-events-none select-none">
+                    <div id="homeNameSafeZone" class="text-center px-8 py-6">
+                        <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-normal tracking-tight leading-[0.98] text-ink">
+                            Akanksha <span class="italic">Priya</span>
+                        </h1>
+                        <p class="mt-3 text-[11px] sm:text-xs uppercase tracking-[0.22em] text-sepia hidden md:block">
+                            Move cursor to view frames
+                        </p>
+                        <p class="mt-3 text-[11px] uppercase tracking-[0.18em] text-sepia md:hidden">
+                            Tap anywhere to view frames
+                        </p>
+                    </div>
                 </div>
 
-                <!-- Bottom Bar: Direct Collection Links & Playground Controls -->
-                <div class="relative z-30 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-vellum/10">
-                    <div class="flex flex-wrap justify-center gap-2 sm:gap-3 text-[11px] uppercase tracking-[0.16em]">
-                        <button onclick="openCategory('street')" data-cursor="link" class="px-3.5 py-1.5 rounded-full border border-vellum/20 bg-ink-900/75 backdrop-blur-md text-vellum/85 hover:border-ochre hover:text-ochre transition-colors">
-                            Street &amp; People
-                        </button>
-                        <button onclick="openCategory('wildlife')" data-cursor="link" class="px-3.5 py-1.5 rounded-full border border-vellum/20 bg-ink-900/75 backdrop-blur-md text-vellum/85 hover:border-ochre hover:text-ochre transition-colors">
-                            Wildlife &amp; Nature
-                        </button>
-                        <button onclick="openCategory('mobile')" data-cursor="link" class="px-3.5 py-1.5 rounded-full border border-vellum/20 bg-ink-900/75 backdrop-blur-md text-vellum/85 hover:border-ochre hover:text-ochre transition-colors">
-                            Mobile Photography
-                        </button>
-                        <button onclick="openCategory('motion')" data-cursor="link" class="px-3.5 py-1.5 rounded-full border border-vellum/20 bg-ink-900/75 backdrop-blur-md text-vellum/85 hover:border-sage hover:text-sage transition-colors">
-                            Motion &amp; Edit
-                        </button>
+                <!-- Minimal Bottom Bar -->
+                <div id="homeBottomBar" class="relative z-20 flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-ink/10 text-[11px] uppercase tracking-[0.15em]">
+                    <div class="flex flex-wrap gap-x-6 gap-y-2 text-ink/80">
+                        <button onclick="openCategory('street')" class="hover:text-rust transition-colors">Street &amp; People</button>
+                        <button onclick="openCategory('wildlife')" class="hover:text-rust transition-colors">Wildlife &amp; Nature</button>
+                        <button onclick="openCategory('mobile')" class="hover:text-rust transition-colors">Mobile Photography</button>
+                        <button onclick="openCategory('motion')" class="hover:text-rust transition-colors">Motion &amp; Edit</button>
                     </div>
 
-                    <div class="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em]">
-                        <button onclick="scatterRandomBurst()" data-cursor="link" class="px-3 py-1.5 rounded-full border border-vellum/15 bg-ink-900/70 text-vellum/75 hover:text-ochre hover:border-ochre transition-colors">
-                            Shuffle
-                        </button>
-                        <button id="trailToggleBtn" onclick="toggleTrailPause()" data-cursor="link" class="hidden md:inline-flex px-3 py-1.5 rounded-full border border-vellum/15 bg-ink-900/70 text-vellum/75 hover:text-sage hover:border-sage transition-colors">
-                            Freeze
-                        </button>
-                        <button onclick="clearTrail()" data-cursor="link" class="px-3 py-1.5 rounded-full border border-vellum/15 bg-ink-900/70 text-vellum/75 hover:text-vermilion hover:border-vermilion transition-colors">
-                            Clear
-                        </button>
-                    </div>
+                    <button onclick="clearTrail()" class="text-sepia hover:text-ink transition-colors">
+                        Clear
+                    </button>
                 </div>
             </div>
         </section>
 
         <!-- =====================================================
-             VIEW 2: PORTFOLIO (4 Sections, Editorial Uncropped Layouts)
+             VIEW 2: PORTFOLIO (Borderless Editorial Layouts)
              ===================================================== -->
         <section id="view-portfolio" class="page-view">
-            <div class="max-w-7xl mx-auto px-4 md:px-10 py-12 md:py-16">
-
-                <!-- Portfolio Section Switcher -->
-                <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-12 border-b border-vellum/10">
-                    <h2 id="portfolioTitle" class="font-serif text-4xl md:text-6xl text-vellum tracking-tight">
-                        Street &amp; <span class="italic text-ochre">People</span>
+            <div class="max-w-7xl mx-auto px-5 md:px-10 py-12 md:py-16">
+                <div class="flex flex-wrap items-baseline justify-between gap-4 pb-8 mb-14 border-b border-ink/15">
+                    <h2 id="portfolioTitle" class="font-serif text-4xl md:text-6xl text-ink tracking-tight">
+                        Street &amp; <span class="italic">People</span>
                     </h2>
 
-                    <div class="flex flex-wrap gap-2 text-[11px] uppercase tracking-[0.18em]">
-                        <button onclick="openCategory('street')" data-cat-btn="street" data-cursor="link" class="cat-tab px-4 py-2 rounded-full border transition-all">
+                    <div class="flex flex-wrap gap-4 md:gap-6 text-xs uppercase tracking-[0.14em]">
+                        <button onclick="openCategory('street')" data-cat-btn="street" class="cat-tab pb-1 transition-colors">
                             Street &amp; People
                         </button>
-                        <button onclick="openCategory('wildlife')" data-cat-btn="wildlife" data-cursor="link" class="cat-tab px-4 py-2 rounded-full border transition-all">
+                        <button onclick="openCategory('wildlife')" data-cat-btn="wildlife" class="cat-tab pb-1 transition-colors">
                             Wildlife &amp; Nature
                         </button>
-                        <button onclick="openCategory('mobile')" data-cat-btn="mobile" data-cursor="link" class="cat-tab px-4 py-2 rounded-full border transition-all">
+                        <button onclick="openCategory('mobile')" data-cat-btn="mobile" class="cat-tab pb-1 transition-colors">
                             Mobile Photography
                         </button>
-                        <button onclick="openCategory('motion')" data-cat-btn="motion" data-cursor="link" class="cat-tab px-4 py-2 rounded-full border transition-all">
+                        <button onclick="openCategory('motion')" data-cat-btn="motion" class="cat-tab pb-1 transition-colors">
                             Motion &amp; Edit
                         </button>
                     </div>
                 </div>
 
-                <!-- Dynamic Editorial Gallery / Motion Container -->
                 <div id="portfolioCanvas"></div>
             </div>
         </section>
 
         <!-- =====================================================
-             VIEW 3: ABOUT (Minimal, Honest, Placeholder Ready)
+             VIEW 3: ABOUT (Minimal, Honest, Borderless Image)
              ===================================================== -->
         <section id="view-about" class="page-view">
-            <div class="max-w-5xl mx-auto px-4 md:px-10 py-14 md:py-24">
+            <div class="max-w-5xl mx-auto px-5 md:px-10 py-14 md:py-24">
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-start">
-
-                    <!-- Asymmetric Tactile Portrait Frame from Real Portfolio -->
-                    <div class="md:col-span-5 reveal-node">
-                        <div class="editorial-frame p-2.5 bg-ink-900 -rotate-1 hover:rotate-0 transition-transform duration-500">
-                            <img src="photography/mobile photography/108 moon-20.png" alt="Field frame by Akanksha Priya" class="is-loaded">
+                    <div class="md:col-span-5 reveal-item">
+                        <div class="gallery-photo">
+                            <img src="photography/mobile photography/108 moon-20.png" alt="Akanksha Priya photograph" class="is-loaded">
                         </div>
                     </div>
 
-                    <!-- Minimal Bio + Clean Replaceable Placeholder -->
-                    <div class="md:col-span-7 space-y-6 reveal-node">
-                        <h2 class="font-serif text-4xl md:text-6xl text-vellum leading-tight">
-                            Akanksha <span class="italic text-sage">Priya</span>
+                    <div class="md:col-span-7 space-y-6 reveal-item">
+                        <h2 class="font-serif text-4xl md:text-6xl text-ink leading-tight">
+                            Akanksha <span class="italic">Priya</span>
                         </h2>
 
-                        <p class="text-base md:text-lg text-vellum/85 font-light leading-relaxed">
-                            Visual work across street, wildlife, nature, mobile photography, and moving image—filming, direction, and video editing.
+                        <p class="text-base md:text-lg text-ink/85 font-light leading-relaxed">
+                            Photography and moving-image work spanning Street &amp; People, Wildlife &amp; Nature, Mobile Photography, and Motion &amp; Edit.
                         </p>
 
-                        <!-- REPLACEABLE PLACEHOLDER: Edit the paragraph below with your own personal statement -->
-                        <div class="border-l-2 border-ochre/60 pl-5 py-1 text-sm md:text-base text-vellum/65 italic leading-relaxed">
-                            [Placeholder: Add a short personal note here about how you approach photography, the places or subjects you gravitate toward, and your filmmaking practice.]
+                        <!-- REPLACEABLE PLACEHOLDER: Replace with your personal statement -->
+                        <div class="border-l border-ink/30 pl-5 py-1 text-sm md:text-base text-sepia italic leading-relaxed">
+                            [Placeholder: Add your personal artist note here.]
                         </div>
 
-                        <div class="pt-4 flex flex-wrap gap-3 text-xs uppercase tracking-[0.18em]">
-                            <button onclick="openCategory('street')" data-cursor="link" class="px-4 py-2 rounded-full border border-vellum/20 hover:border-ochre hover:text-ochre transition-colors">Street &amp; People</button>
-                            <button onclick="openCategory('wildlife')" data-cursor="link" class="px-4 py-2 rounded-full border border-vellum/20 hover:border-ochre hover:text-ochre transition-colors">Wildlife &amp; Nature</button>
-                            <button onclick="openCategory('mobile')" data-cursor="link" class="px-4 py-2 rounded-full border border-vellum/20 hover:border-ochre hover:text-ochre transition-colors">Mobile Photography</button>
-                            <button onclick="openCategory('motion')" data-cursor="link" class="px-4 py-2 rounded-full border border-vellum/20 hover:border-sage hover:text-sage transition-colors">Motion &amp; Edit</button>
+                        <div class="pt-4 flex flex-wrap gap-5 text-xs uppercase tracking-[0.14em] text-ink/80">
+                            <button onclick="openCategory('street')" class="hover:text-rust transition-colors">Street &amp; People</button>
+                            <button onclick="openCategory('wildlife')" class="hover:text-rust transition-colors">Wildlife &amp; Nature</button>
+                            <button onclick="openCategory('mobile')" class="hover:text-rust transition-colors">Mobile Photography</button>
+                            <button onclick="openCategory('motion')" class="hover:text-rust transition-colors">Motion &amp; Edit</button>
                         </div>
                     </div>
                 </div>
@@ -679,77 +436,57 @@
         </section>
 
         <!-- =====================================================
-             VIEW 4: CONTACT (Playful Postcard Dispatch Interaction)
+             VIEW 4: CONTACT (Clean Interactive Correspondence)
              ===================================================== -->
         <section id="view-contact" class="page-view">
-            <div class="max-w-5xl mx-auto px-4 md:px-10 py-14 md:py-24">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-
-                    <!-- Left: Direct Signal & One-Click Copy Stamp -->
-                    <div class="lg:col-span-5 space-y-6 reveal-node">
-                        <h2 class="font-serif text-4xl md:text-6xl text-vellum">
-                            Send a <span class="italic text-ochre">Signal</span>
+            <div class="max-w-5xl mx-auto px-5 md:px-10 py-14 md:py-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    <div class="lg:col-span-5 space-y-6 reveal-item">
+                        <h2 class="font-serif text-4xl md:text-6xl text-ink">
+                            Get in <span class="italic">Touch</span>
                         </h2>
 
-                        <div class="space-y-4 pt-2 text-sm">
+                        <div class="space-y-4 pt-2 text-sm text-ink">
                             <div class="flex flex-wrap items-center gap-3">
-                                <a href="mailto:akanshap033@gmail.com" data-cursor="link" class="text-vellum hover:text-ochre transition-colors break-all">
+                                <a href="mailto:akanshap033@gmail.com" class="hover:text-rust transition-colors break-all">
                                     akanshap033@gmail.com
                                 </a>
-                                <button id="copyEmailBtn" onclick="copyEmail()" data-cursor="link" class="px-3 py-1 rounded-full border border-vellum/20 text-[10px] uppercase tracking-[0.18em] text-vellum/75 hover:border-sage hover:text-sage transition-colors">
+                                <button id="copyEmailBtn" onclick="copyEmail()" class="text-[11px] uppercase tracking-[0.14em] text-sepia hover:text-ink underline underline-offset-4 transition-colors">
                                     Copy
                                 </button>
                             </div>
 
                             <div>
-                                <a href="tel:+918540916141" data-cursor="link" class="text-vellum/80 hover:text-ochre transition-colors">
+                                <a href="tel:+918540916141" class="text-sepia hover:text-ink transition-colors">
                                     +91 8540916141
                                 </a>
                             </div>
 
-                            <div class="flex gap-5 pt-2 text-xs uppercase tracking-[0.18em] text-vellum/70">
-                                <a href="https://www.linkedin.com/in/akanksha-priya-46048a3b3/" target="_blank" rel="noopener noreferrer" data-cursor="link" class="hover:text-ochre transition-colors">LinkedIn</a>
-                                <a href="https://github.com/akp2305" target="_blank" rel="noopener noreferrer" data-cursor="link" class="hover:text-ochre transition-colors">GitHub</a>
+                            <div class="flex gap-6 pt-2 text-xs uppercase tracking-[0.14em] text-sepia">
+                                <a href="https://www.linkedin.com/in/akanksha-priya-46048a3b3/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">LinkedIn</a>
+                                <a href="https://github.com/akp2305" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub</a>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Right: Tactile Interactive Postcard Composer -->
-                    <div class="lg:col-span-7 reveal-node">
-                        <div class="bg-ink-900/90 border border-vellum/15 rounded-sm p-6 md:p-8 shadow-2xl relative overflow-hidden">
-                            <!-- Postage Stamp Visual -->
-                            <div class="flex items-start justify-between gap-4 pb-6 mb-6 border-b border-dashed border-vellum/15">
-                                <div class="flex flex-wrap gap-2">
-                                    <span class="text-[10px] uppercase tracking-[0.2em] text-vellum/50 w-full mb-1">Topic</span>
-                                    <button type="button" onclick="selectStamp(this, 'Photography')" data-cursor="link" class="stamp-btn px-3 py-1 rounded-sm border border-ochre bg-ochre/15 text-ochre text-[11px] uppercase tracking-[0.16em]">Photography</button>
-                                    <button type="button" onclick="selectStamp(this, 'Motion & Edit')" data-cursor="link" class="stamp-btn px-3 py-1 rounded-sm border border-vellum/20 text-vellum/70 text-[11px] uppercase tracking-[0.16em] hover:border-vellum/50">Motion &amp; Edit</button>
-                                    <button type="button" onclick="selectStamp(this, 'Collaboration')" data-cursor="link" class="stamp-btn px-3 py-1 rounded-sm border border-vellum/20 text-vellum/70 text-[11px] uppercase tracking-[0.16em] hover:border-vellum/50">Collaboration</button>
-                                </div>
-
-                                <div id="postageStamp" class="shrink-0 w-16 h-20 border border-dashed border-ochre/60 rounded-sm flex flex-col items-center justify-center text-ochre/85 rotate-3 select-none">
-                                    <svg viewBox="0 0 32 32" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.2">
-                                        <circle cx="16" cy="16" r="10"/>
-                                        <circle cx="16" cy="16" r="3"/>
-                                    </svg>
-                                    <span class="text-[8px] uppercase tracking-[0.2em] mt-1">Post</span>
-                                </div>
+                    <div class="lg:col-span-7 reveal-item">
+                        <form onsubmit="sendNote(event)" class="bg-paper/85 backdrop-blur-md p-6 md:p-8 border border-ink/15 space-y-5">
+                            <div class="flex flex-wrap gap-3 text-[11px] uppercase tracking-[0.14em]">
+                                <button type="button" onclick="setSubject(this, 'Photography')" class="topic-btn text-ink underline underline-offset-4">Photography</button>
+                                <button type="button" onclick="setSubject(this, 'Motion & Edit')" class="topic-btn text-sepia hover:text-ink">Motion &amp; Edit</button>
+                                <button type="button" onclick="setSubject(this, 'Collaboration')" class="topic-btn text-sepia hover:text-ink">Collaboration</button>
                             </div>
 
-                            <form onsubmit="dispatchPostcard(event)" class="space-y-4">
-                                <div>
-                                    <input id="postcardName" type="text" required placeholder="Your name" class="w-full bg-transparent border-b border-vellum/20 focus:border-ochre py-2.5 text-sm text-vellum placeholder:text-vellum/35 focus:outline-none transition-colors">
-                                </div>
-                                <div>
-                                    <textarea id="postcardNote" rows="4" required placeholder="Write a note..." class="w-full bg-transparent border-b border-vellum/20 focus:border-ochre py-2.5 text-sm text-vellum placeholder:text-vellum/35 focus:outline-none transition-colors resize-none"></textarea>
-                                </div>
-                                <div class="pt-3 flex items-center justify-between gap-4">
-                                    <span id="dispatchStatus" class="text-xs text-sage"></span>
-                                    <button type="submit" data-cursor="link" class="px-6 py-2.5 rounded-full bg-vellum text-ink-950 text-xs uppercase tracking-[0.2em] font-medium hover:bg-ochre transition-colors">
-                                        Open in Mail
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
+                            <input id="noteName" type="text" required placeholder="Your name" class="w-full bg-transparent border-b border-ink/25 focus:border-ink py-2.5 text-sm text-ink placeholder:text-sepia/60 focus:outline-none">
+                            <textarea id="noteBody" rows="4" required placeholder="Message" class="w-full bg-transparent border-b border-ink/25 focus:border-ink py-2.5 text-sm text-ink placeholder:text-sepia/60 focus:outline-none resize-none"></textarea>
+
+                            <div class="flex items-center justify-between pt-2">
+                                <span id="noteStatus" class="text-xs text-sepia"></span>
+                                <button type="submit" class="px-6 py-2.5 bg-ink text-paper text-xs uppercase tracking-[0.16em] hover:bg-rust transition-colors">
+                                    Open in Mail
+                                </button>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -758,43 +495,43 @@
     </main>
 
     <!-- Minimal Footer -->
-    <footer class="relative z-10 border-t border-vellum/10 py-10 px-4 md:px-10 mt-10">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-vellum/55">
-            <span class="font-serif text-sm text-vellum/80">Akanksha Priya</span>
+    <footer class="relative z-10 border-t border-ink/10 py-8 px-5 md:px-10 mt-10 bg-paper/55 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sepia">
+            <span class="font-serif text-sm text-ink">Akanksha Priya</span>
             <div class="flex flex-wrap justify-center gap-6">
-                <a href="mailto:akanshap033@gmail.com" data-cursor="link" class="hover:text-ochre transition-colors">akanshap033@gmail.com</a>
-                <a href="https://www.linkedin.com/in/akanksha-priya-46048a3b3/" target="_blank" rel="noopener noreferrer" data-cursor="link" class="hover:text-ochre transition-colors">LinkedIn</a>
-                <a href="https://github.com/akp2305" target="_blank" rel="noopener noreferrer" data-cursor="link" class="hover:text-ochre transition-colors">GitHub</a>
+                <a href="mailto:akanshap033@gmail.com" class="hover:text-ink transition-colors">akanshap033@gmail.com</a>
+                <a href="https://www.linkedin.com/in/akanksha-priya-46048a3b3/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">LinkedIn</a>
+                <a href="https://github.com/akp2305" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub</a>
             </div>
         </div>
     </footer>
 
-    <!-- IMAGE LIGHTBOX MODAL (Original Aspect Ratio, Prev/Next, Collection Jump) -->
-    <div id="imageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-950/95 backdrop-blur-xl">
-        <button onclick="closeImageModal()" data-cursor="link" aria-label="Close" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-ink-900 border border-vellum/20 text-vellum/80 hover:text-ochre flex items-center justify-center transition-colors z-50">
+    <!-- BORDERLESS IMAGE LIGHTBOX -->
+    <div id="imageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 md:p-10 bg-paper/95 backdrop-blur-md">
+        <button onclick="closeImageModal()" aria-label="Close" class="absolute top-4 right-5 text-ink/70 hover:text-ink text-xl p-2 z-50">
             <i class="fa-solid fa-xmark"></i>
         </button>
 
-        <button onclick="stepImageModal(-1)" data-cursor="link" aria-label="Previous" class="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-ink-900/80 border border-vellum/15 text-vellum/80 hover:text-ochre flex items-center justify-center transition-colors z-50">
+        <button onclick="stepImageModal(-1)" aria-label="Previous" class="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 text-ink/70 hover:text-ink text-lg p-3 z-50">
             <i class="fa-solid fa-chevron-left"></i>
         </button>
 
         <div class="flex flex-col items-center gap-4 max-w-full max-h-[calc(100svh-3rem)]">
-            <img id="modalImg" src="" alt="Portfolio photograph" class="max-w-full max-h-[calc(100svh-8.5rem)] w-auto h-auto object-contain rounded-sm border border-vellum/10 shadow-2xl">
-            <button id="modalCatJump" onclick="" data-cursor="link" class="hidden px-4 py-1.5 rounded-full border border-vellum/20 bg-ink-900/80 text-[11px] uppercase tracking-[0.18em] text-ochre hover:border-ochre transition-colors"></button>
+            <img id="modalImg" src="" alt="Portfolio photograph" class="max-w-full max-h-[calc(100svh-8rem)] w-auto h-auto object-contain">
+            <button id="modalCatJump" onclick="" class="hidden text-[11px] uppercase tracking-[0.16em] text-sepia hover:text-rust underline underline-offset-4 transition-colors"></button>
         </div>
 
-        <button onclick="stepImageModal(1)" data-cursor="link" aria-label="Next" class="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-ink-900/80 border border-vellum/15 text-vellum/80 hover:text-ochre flex items-center justify-center transition-colors z-50">
+        <button onclick="stepImageModal(1)" aria-label="Next" class="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 text-ink/70 hover:text-ink text-lg p-3 z-50">
             <i class="fa-solid fa-chevron-right"></i>
         </button>
     </div>
 
-    <!-- VIDEO THEATER MODAL (YouTube + Local MP4) -->
-    <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-950/95 backdrop-blur-xl">
-        <button onclick="closeVideoModal()" data-cursor="link" aria-label="Close video" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-ink-900 border border-vellum/20 text-vellum/80 hover:text-ochre flex items-center justify-center transition-colors z-50">
+    <!-- VIDEO THEATER MODAL -->
+    <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/90 backdrop-blur-md">
+        <button onclick="closeVideoModal()" aria-label="Close video" class="absolute top-4 right-5 text-paper/80 hover:text-paper text-xl p-2 z-50">
             <i class="fa-solid fa-xmark"></i>
         </button>
-        <div class="w-full max-w-5xl aspect-video bg-black border border-vellum/15 rounded-sm overflow-hidden shadow-2xl relative">
+        <div class="w-full max-w-5xl aspect-video bg-black overflow-hidden relative">
             <iframe id="modalIframe" class="hidden absolute inset-0 w-full h-full" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             <video id="modalLocalVideo" class="hidden absolute inset-0 w-full h-full object-contain bg-black" controls playsinline></video>
         </div>
@@ -802,52 +539,51 @@
 
     <script>
         // =========================================================
-        // PORTFOLIO ASSETS (Preserving 100% of Real Photos & Videos)
+        // PORTFOLIO DATA (All 32 Photographs & 3 Videos Preserved)
         // =========================================================
         const CATEGORIES = {
             street: {
                 label: 'Street & People',
-                titleHtml: 'Street &amp; <span class="italic text-ochre">People</span>',
-                // Asymmetric editorial span sequence (all images remain uncropped via w-full h-auto)
+                titleHtml: 'Street &amp; <span class="italic">People</span>',
                 photos: [
                     { src: 'photography/street/Street 1-2.png', span: 'md:col-span-8' },
-                    { src: 'photography/street/108 moon-25.png', span: 'md:col-span-4 md:mt-14' },
-                    { src: 'photography/street/108 moon.png', span: 'md:col-span-5 md:mt-8' },
+                    { src: 'photography/street/108 moon-25.png', span: 'md:col-span-4 md:mt-16' },
+                    { src: 'photography/street/108 moon.png', span: 'md:col-span-5 md:mt-10' },
                     { src: 'photography/street/108 moon-19.png', span: 'md:col-span-7' },
                     { src: 'photography/street/Street 1-3.png', span: 'md:col-span-6' },
-                    { src: 'photography/street/Street 1-4.png', span: 'md:col-span-6 md:mt-10' }
+                    { src: 'photography/street/Street 1-4.png', span: 'md:col-span-6 md:mt-12' }
                 ]
             },
             wildlife: {
                 label: 'Wildlife & Nature',
-                titleHtml: 'Wildlife &amp; <span class="italic text-sage">Nature</span>',
+                titleHtml: 'Wildlife &amp; <span class="italic">Nature</span>',
                 photos: [
                     { src: 'photography/wildlife/108 moon-24.png', span: 'md:col-span-5' },
-                    { src: 'photography/wildlife/108 moon-3.png', span: 'md:col-span-7 md:mt-12' },
+                    { src: 'photography/wildlife/108 moon-3.png', span: 'md:col-span-7 md:mt-14' },
                     { src: 'photography/wildlife/108 moon-10.png', span: 'md:col-span-7' },
-                    { src: 'photography/wildlife/108 moon-11.png', span: 'md:col-span-5 md:mt-10' },
+                    { src: 'photography/wildlife/108 moon-11.png', span: 'md:col-span-5 md:mt-12' },
                     { src: 'photography/wildlife/108 moon-12.png', span: 'md:col-span-4' },
-                    { src: 'photography/wildlife/108 moon-21.png', span: 'md:col-span-8 md:mt-8' },
+                    { src: 'photography/wildlife/108 moon-21.png', span: 'md:col-span-8 md:mt-10' },
                     { src: 'photography/wildlife/108 moon-31.png', span: 'md:col-span-6 md:mt-8' },
                     { src: 'photography/wildlife/108 moon-23.png', span: 'md:col-span-6' },
                     { src: 'photography/wildlife/108 moon-22.png', span: 'md:col-span-7' },
-                    { src: 'photography/wildlife/108 moon-14.png', span: 'md:col-span-5 md:mt-12' },
+                    { src: 'photography/wildlife/108 moon-14.png', span: 'md:col-span-5 md:mt-14' },
                     { src: 'photography/wildlife/108 moon-5.png', span: 'md:col-span-8' },
                     { src: 'photography/wildlife/108 moon-26.png', span: 'md:col-span-4 md:mt-10' },
                     { src: 'photography/wildlife/108 moon-13.png', span: 'md:col-span-4' },
-                    { src: 'photography/wildlife/108 moon-27.png', span: 'md:col-span-8 md:mt-6' },
-                    { src: 'photography/wildlife/108 moon-15.png', span: 'md:col-span-5 md:mt-10' },
+                    { src: 'photography/wildlife/108 moon-27.png', span: 'md:col-span-8 md:mt-8' },
+                    { src: 'photography/wildlife/108 moon-15.png', span: 'md:col-span-5 md:mt-12' },
                     { src: 'photography/wildlife/108 moon-4.png', span: 'md:col-span-7' },
                     { src: 'photography/wildlife/108 moon-28.png', span: 'md:col-span-6' },
-                    { src: 'photography/wildlife/108 moon-29.png', span: 'md:col-span-6 md:mt-10' }
+                    { src: 'photography/wildlife/108 moon-29.png', span: 'md:col-span-6 md:mt-12' }
                 ]
             },
             mobile: {
                 label: 'Mobile Photography',
-                titleHtml: 'Mobile <span class="italic text-vermilion">Photography</span>',
+                titleHtml: 'Mobile <span class="italic">Photography</span>',
                 photos: [
                     { src: 'photography/mobile photography/108 moon-8.png', span: 'md:col-span-8' },
-                    { src: 'photography/mobile photography/108 moon-20.png', span: 'md:col-span-4 md:mt-10' },
+                    { src: 'photography/mobile photography/108 moon-20.png', span: 'md:col-span-4 md:mt-12' },
                     { src: 'photography/mobile photography/108 moon-17.png', span: 'md:col-span-5 md:mt-8' },
                     { src: 'photography/mobile photography/108 moon-9.png', span: 'md:col-span-7' },
                     { src: 'photography/mobile photography/108 moon-18.png', span: 'md:col-span-10 md:col-start-2' },
@@ -858,60 +594,33 @@
             },
             motion: {
                 label: 'Motion & Edit',
-                titleHtml: 'Motion &amp; <span class="italic text-ochre">Edit</span>',
+                titleHtml: 'Motion &amp; <span class="italic">Edit</span>',
                 videos: [
-                    {
-                        type: 'local',
-                        src: 'video/India in motion.mp4',
-                        title: 'India in Motion',
-                        meta: 'Filming &amp; Edit'
-                    },
-                    {
-                        type: 'youtube',
-                        id: 'ROGhgz8qKb0',
-                        title: 'PROMO LCA 2025',
-                        meta: 'Promotional Media'
-                    },
-                    {
-                        type: 'youtube',
-                        id: 'i1T090PPQ9Q',
-                        title: 'KHEL — Short Film',
-                        meta: 'Director, Cinematographer, Editor'
-                    }
+                    { type: 'local', src: 'video/India in motion.mp4', title: 'India in Motion', meta: 'Filming &amp; Edit' },
+                    { type: 'youtube', id: 'ROGhgz8qKb0', title: 'PROMO LCA 2025', meta: 'Promotional Media' },
+                    { type: 'youtube', id: 'i1T090PPQ9Q', title: 'KHEL — Short Film', meta: 'Director, Cinematographer, Editor' }
                 ]
             }
         };
 
-        // Thoughtful Homepage Deck: Balanced mix of Street, Wildlife, Nature & Mobile
         const HOME_DECK = [
-            { src: 'photography/wildlife/108 moon-24.png', cat: 'wildlife', w: 205 },
-            { src: 'photography/street/Street 1-2.png', cat: 'street', w: 255 },
-            { src: 'photography/mobile photography/108 moon-8.png', cat: 'mobile', w: 280 },
-            { src: 'photography/wildlife/108 moon-3.png', cat: 'wildlife', w: 245 },
-            { src: 'photography/street/108 moon-25.png', cat: 'street', w: 230 },
-            { src: 'photography/mobile photography/108 moon-20.png', cat: 'mobile', w: 195 },
-            { src: 'photography/wildlife/108 moon-10.png', cat: 'wildlife', w: 245 },
-            { src: 'photography/street/108 moon.png', cat: 'street', w: 235 },
-            { src: 'photography/wildlife/108 moon-12.png', cat: 'wildlife', w: 190 },
-            { src: 'photography/mobile photography/108 moon-9.png', cat: 'mobile', w: 275 },
-            { src: 'photography/wildlife/108 moon-31.png', cat: 'wildlife', w: 240 },
-            { src: 'photography/street/108 moon-19.png', cat: 'street', w: 235 },
-            { src: 'photography/mobile photography/108 moon-17.png', cat: 'mobile', w: 240 },
-            { src: 'photography/wildlife/108 moon-21.png', cat: 'wildlife', w: 235 },
-            { src: 'photography/mobile photography/108 moon-18.png', cat: 'mobile', w: 270 },
-            { src: 'photography/wildlife/108 moon-14.png', cat: 'wildlife', w: 190 },
-            { src: 'photography/street/Street 1-3.png', cat: 'street', w: 240 },
-            { src: 'photography/mobile photography/108 moon-16.png', cat: 'mobile', w: 195 }
+            { src: 'photography/wildlife/108 moon-24.png', cat: 'wildlife', w: 185 },
+            { src: 'photography/street/Street 1-2.png', cat: 'street', w: 235 },
+            { src: 'photography/mobile photography/108 moon-8.png', cat: 'mobile', w: 260 },
+            { src: 'photography/wildlife/108 moon-3.png', cat: 'wildlife', w: 225 },
+            { src: 'photography/street/108 moon-25.png', cat: 'street', w: 215 },
+            { src: 'photography/mobile photography/108 moon-20.png', cat: 'mobile', w: 175 },
+            { src: 'photography/wildlife/108 moon-10.png', cat: 'wildlife', w: 225 },
+            { src: 'photography/street/108 moon.png', cat: 'street', w: 220 },
+            { src: 'photography/wildlife/108 moon-12.png', cat: 'wildlife', w: 175 },
+            { src: 'photography/mobile photography/108 moon-9.png', cat: 'mobile', w: 255 },
+            { src: 'photography/wildlife/108 moon-31.png', cat: 'wildlife', w: 220 },
+            { src: 'photography/street/108 moon-19.png', cat: 'street', w: 215 },
+            { src: 'photography/mobile photography/108 moon-17.png', cat: 'mobile', w: 220 },
+            { src: 'photography/wildlife/108 moon-21.png', cat: 'wildlife', w: 215 },
+            { src: 'photography/mobile photography/108 moon-18.png', cat: 'mobile', w: 245 },
+            { src: 'photography/wildlife/108 moon-14.png', cat: 'wildlife', w: 175 }
         ];
-
-        // =========================================================
-        // PLAYFUL INTRO CURTAIN
-        // =========================================================
-        window.addEventListener('DOMContentLoaded', () => {
-            setTimeout(() => {
-                document.getElementById('introCurtain').classList.add('is-done');
-            }, 580);
-        });
 
         // =========================================================
         // VIEW & CATEGORY ROUTING
@@ -924,6 +633,7 @@
             if (!VIEW_LABELS[view]) view = 'home';
             currentView = view;
 
+            document.body.classList.toggle('is-internal-view', view !== 'home');
             document.querySelectorAll('.page-view').forEach(el => el.classList.remove('is-active'));
             document.getElementById(`view-${view}`).classList.add('is-active');
 
@@ -963,7 +673,7 @@
         }
 
         // =========================================================
-        // RENDER INTERNAL EDITORIAL PORTFOLIO (NO CURSOR TRAIL HERE)
+        // RENDER INTERNAL EDITORIAL PORTFOLIO (BORDERLESS)
         // =========================================================
         function renderCategory(catKey) {
             const cat = CATEGORIES[catKey];
@@ -973,8 +683,8 @@
             document.querySelectorAll('[data-cat-btn]').forEach(btn => {
                 const active = btn.getAttribute('data-cat-btn') === catKey;
                 btn.className = active
-                    ? 'cat-tab px-4 py-2 rounded-full border border-ochre bg-ochre text-ink-950 font-medium transition-all'
-                    : 'cat-tab px-4 py-2 rounded-full border border-vellum/20 text-vellum/75 hover:border-vellum/60 hover:text-vellum transition-all';
+                    ? 'cat-tab pb-1 text-ink border-b border-ink transition-colors'
+                    : 'cat-tab pb-1 text-sepia hover:text-ink transition-colors';
             });
 
             const canvas = document.getElementById('portfolioCanvas');
@@ -982,22 +692,21 @@
 
             if (catKey === 'motion') {
                 const grid = document.createElement('div');
-                grid.className = 'grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10';
+                grid.className = 'grid grid-cols-1 md:grid-cols-12 gap-10';
 
                 cat.videos.forEach((vid, i) => {
                     const card = document.createElement('div');
-                    card.className = (i === 0 ? 'md:col-span-12' : 'md:col-span-6') + ' reveal-node space-y-3';
+                    card.className = (i === 0 ? 'md:col-span-12' : 'md:col-span-6') + ' reveal-item space-y-3';
 
                     const frame = document.createElement('div');
-                    frame.className = 'relative aspect-video overflow-hidden rounded-sm border border-vellum/15 bg-ink-900 shadow-2xl group';
-                    frame.setAttribute('data-cursor', 'video');
+                    frame.className = 'relative aspect-video overflow-hidden bg-ink/10 cursor-pointer group';
 
                     if (vid.type === 'local') {
                         frame.innerHTML = `
-                            <video src="${vid.src}#t=2" preload="metadata" muted loop playsinline class="local-preview absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"></video>
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                            <video src="${vid.src}#t=2" preload="metadata" muted loop playsinline class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"></video>
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
                             <div class="absolute inset-0 flex items-center justify-center">
-                                <div class="w-16 h-16 rounded-full bg-vellum/90 text-ink-950 flex items-center justify-center shadow-xl group-hover:scale-110 group-hover:bg-ochre transition-all">
+                                <div class="w-16 h-16 rounded-full bg-paper/90 text-ink flex items-center justify-center group-hover:scale-110 transition-transform">
                                     <i class="fa-solid fa-play ml-1"></i>
                                 </div>
                             </div>
@@ -1014,9 +723,9 @@
                     } else {
                         frame.innerHTML = `
                             <img src="https://img.youtube.com/vi/${vid.id}/hqdefault.jpg" alt="${vid.title}" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition-colors"></div>
+                            <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors"></div>
                             <div class="absolute inset-0 flex items-center justify-center">
-                                <div class="w-14 h-14 rounded-full bg-vermilion/95 text-vellum flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                                <div class="w-14 h-14 rounded-full bg-paper/90 text-ink flex items-center justify-center group-hover:scale-110 transition-transform">
                                     <i class="fa-solid fa-play ml-0.5"></i>
                                 </div>
                             </div>
@@ -1027,8 +736,8 @@
                     const caption = document.createElement('div');
                     caption.className = 'flex items-baseline justify-between gap-4 pt-1';
                     caption.innerHTML = `
-                        <h3 class="font-serif text-xl md:text-2xl text-vellum">${vid.title}</h3>
-                        <span class="text-[11px] uppercase tracking-[0.18em] text-vellum/55">${vid.meta}</span>
+                        <h3 class="font-serif text-xl md:text-2xl text-ink">${vid.title}</h3>
+                        <span class="text-[11px] uppercase tracking-[0.14em] text-sepia">${vid.meta}</span>
                     `;
 
                     card.appendChild(frame);
@@ -1039,16 +748,15 @@
                 canvas.appendChild(grid);
             } else {
                 const grid = document.createElement('div');
-                grid.className = 'grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-start';
+                grid.className = 'grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start';
                 const photoList = cat.photos.map(p => ({ src: p.src, cat: catKey }));
 
                 cat.photos.forEach((item, idx) => {
                     const wrap = document.createElement('div');
-                    wrap.className = `${item.span} reveal-node`;
+                    wrap.className = `${item.span} reveal-item`;
 
                     const frame = document.createElement('div');
-                    frame.className = 'editorial-frame';
-                    frame.setAttribute('data-cursor', 'photo');
+                    frame.className = 'gallery-photo';
 
                     const img = document.createElement('img');
                     img.src = item.src;
@@ -1073,238 +781,210 @@
         }
 
         // =========================================================
-        // HOMEPAGE CURSOR-FOLLOWING PHOTOGRAPHY PLAYGROUND (HOME ONLY)
+        // HOMEPAGE CLEAN BORDERLESS TRAIL (Bridget Baker inspired)
+        // Strict Safe-Zone: Photos NEVER cover the name or bottom bar
         // =========================================================
         const homeStage = document.getElementById('homeStage');
         const trailLayer = document.getElementById('trailLayer');
-        let shuffledDeck = [];
-        let deckPointer = 0;
-        let lastSpawnX = -999;
-        let lastSpawnY = -999;
-        let lastSpawnTime = 0;
-        let zCounter = 10;
-        let trailPaused = false;
-        const MAX_TRAIL_PRINTS = 8;
+        const nameSafeZone = document.getElementById('homeNameSafeZone');
+        const bottomBar = document.getElementById('homeBottomBar');
 
-        function refillDeck() {
+        let shuffledDeck = [];
+        let deckIdx = 0;
+        let lastX = -999;
+        let lastY = -999;
+        let lastTime = 0;
+        let zStep = 10;
+        const MAX_VISIBLE = 5;
+        const DISTANCE_THRESHOLD = 165;
+
+        function shuffleDeck() {
             shuffledDeck = [...HOME_DECK];
             for (let i = shuffledDeck.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
                 [shuffledDeck[i], shuffledDeck[j]] = [shuffledDeck[j], shuffledDeck[i]];
             }
-            deckPointer = 0;
+            deckIdx = 0;
         }
-        refillDeck();
+        shuffleDeck();
 
-        function nextDeckItem() {
-            if (deckPointer >= shuffledDeck.length) refillDeck();
-            return shuffledDeck[deckPointer++];
+        function nextItem() {
+            if (deckIdx >= shuffledDeck.length) shuffleDeck();
+            return shuffledDeck[deckIdx++];
         }
 
-        function spawnPrintAt(x, y, vx = 0, vy = 0) {
+        function overlapsProtectedZone(left, top, width, estHeight, stageRect) {
+            const nameRect = nameSafeZone.getBoundingClientRect();
+            const barRect = bottomBar.getBoundingClientRect();
+
+            // Convert candidate box to viewport coordinates with generous breathing margin
+            const candLeft = stageRect.left + left;
+            const candTop = stageRect.top + top;
+            const candRight = candLeft + width;
+            const candBottom = candTop + estHeight;
+
+            const pad = 28;
+            const hitsName = !(
+                candRight < nameRect.left - pad ||
+                candLeft > nameRect.right + pad ||
+                candBottom < nameRect.top - pad ||
+                candTop > nameRect.bottom + pad
+            );
+            const hitsBottomBar = candBottom > barRect.top - 16;
+
+            return hitsName || hitsBottomBar;
+        }
+
+        function spawnTrailPhoto(cursorX, cursorY) {
             if (currentView !== 'home') return;
-            const item = nextDeckItem();
+            const item = nextItem();
             const stageRect = homeStage.getBoundingClientRect();
 
-            const print = document.createElement('div');
-            print.className = 'trail-print';
-            print.setAttribute('data-cursor', 'photo');
+            const isSmall = window.innerWidth < 768;
+            const width = isSmall ? Math.round(item.w * 0.65) : item.w;
+            const estHeight = Math.round(width * 1.35);
 
-            const isSmallScreen = window.innerWidth < 768;
-            const width = isSmallScreen ? Math.round(item.w * 0.68) : item.w;
-            const rot = (Math.random() * 14 - 7).toFixed(2);
-            const jitterX = (Math.random() - 0.5) * 44;
-            const jitterY = (Math.random() - 0.5) * 34;
+            let left = cursorX - width / 2;
+            let top = cursorY - estHeight / 2;
 
-            // Clamp comfortably inside stage bounds
-            const clampedX = Math.max(width * 0.52, Math.min(stageRect.width - width * 0.52, x + jitterX));
-            const clampedY = Math.max(90, Math.min(stageRect.height - 130, y + jitterY));
+            // Clamp inside stage
+            left = Math.max(16, Math.min(stageRect.width - width - 16, left));
+            top = Math.max(24, Math.min(stageRect.height - estHeight - 74, top));
 
-            print.style.width = `${width}px`;
-            print.style.left = `${clampedX - width / 2}px`;
-            print.style.top = `${clampedY - width * 0.4}px`;
-            print.style.zIndex = ++zCounter;
-            print.style.opacity = '0';
-            print.style.transform = `translate3d(${-vx * 1.4}px, ${-vy * 1.4}px, 0) scale(0.8) rotate(${rot}deg)`;
+            // Keep the name completely unobstructed and clean
+            if (overlapsProtectedZone(left, top, width, estHeight, stageRect)) {
+                return;
+            }
+
+            const el = document.createElement('div');
+            el.className = 'trail-photo';
+            el.style.width = `${width}px`;
+            el.style.left = `${left}px`;
+            el.style.top = `${top}px`;
+            el.style.zIndex = ++zStep;
+            el.style.opacity = '0';
+            el.style.transform = 'scale(0.94)';
 
             const img = document.createElement('img');
             img.src = item.src;
             img.alt = CATEGORIES[item.cat].label;
-            print.appendChild(img);
+            el.appendChild(img);
 
-            // Clicking a discovered print opens it in Lightbox with option to jump to its collection
-            print.addEventListener('click', (e) => {
+            el.addEventListener('click', (e) => {
                 e.stopPropagation();
                 const catPhotos = CATEGORIES[item.cat].photos.map(p => ({ src: p.src, cat: item.cat }));
                 const idx = Math.max(0, catPhotos.findIndex(p => p.src === item.src));
                 openImageModal(catPhotos, idx, true);
             });
 
-            trailLayer.appendChild(print);
+            trailLayer.appendChild(el);
 
             requestAnimationFrame(() => {
                 requestAnimationFrame(() => {
-                    print.style.opacity = '1';
-                    print.style.transform = `translate3d(${vx * 0.45}px, ${vy * 0.45}px, 0) scale(1) rotate(${rot}deg)`;
+                    el.style.opacity = '1';
+                    el.style.transform = 'scale(1)';
                 });
             });
 
-            // Gently retire oldest print when limit exceeded
-            while (trailLayer.children.length > MAX_TRAIL_PRINTS) {
-                const oldest = trailLayer.firstElementChild;
-                if (!oldest || oldest.dataset.removing) break;
+            // Keep screen sparse and airy (max 5 active visible photos)
+            const active = Array.from(trailLayer.children).filter(c => !c.dataset.removing);
+            while (active.length > MAX_VISIBLE) {
+                const oldest = active.shift();
                 oldest.dataset.removing = '1';
                 oldest.style.opacity = '0';
-                oldest.style.transform += ' scale(0.86)';
+                oldest.style.transform = 'scale(0.96)';
                 setTimeout(() => oldest.remove(), 450);
-                break;
             }
         }
 
         function clearTrail() {
-            Array.from(trailLayer.children).forEach(el => {
-                el.style.opacity = '0';
-                setTimeout(() => el.remove(), 300);
+            Array.from(trailLayer.children).forEach(node => {
+                node.style.opacity = '0';
+                setTimeout(() => node.remove(), 350);
             });
         }
 
-        function toggleTrailPause() {
-            trailPaused = !trailPaused;
-            document.getElementById('trailToggleBtn').textContent = trailPaused ? 'Resume' : 'Freeze';
-        }
-
-        function scatterRandomBurst() {
-            clearTrail();
-            const rect = homeStage.getBoundingClientRect();
-            const count = window.innerWidth < 768 ? 4 : 6;
-            for (let i = 0; i < count; i++) {
-                setTimeout(() => {
-                    const rx = rect.width * (0.16 + Math.random() * 0.68);
-                    const ry = rect.height * (0.18 + Math.random() * 0.58);
-                    spawnPrintAt(rx, ry, 0, 0);
-                }, i * 95);
-            }
-        }
-
-        // Desktop cursor-trail listener (restricted to #homeStage)
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const isFinePointer = window.matchMedia('(pointer: fine)').matches;
 
         if (isFinePointer && !prefersReducedMotion) {
             homeStage.addEventListener('mousemove', (e) => {
-                if (currentView !== 'home' || trailPaused) return;
-                // Ignore moves directly over bottom toolbar buttons
+                if (currentView !== 'home') return;
                 if (e.target.closest('button, a')) return;
 
                 const rect = homeStage.getBoundingClientRect();
                 const x = e.clientX - rect.left;
                 const y = e.clientY - rect.top;
                 const now = performance.now();
-                const dist = Math.hypot(x - lastSpawnX, y - lastSpawnY);
 
-                if (dist > 98 && now - lastSpawnTime > 85) {
-                    const vx = Math.max(-24, Math.min(24, (x - lastSpawnX) * 0.14));
-                    const vy = Math.max(-24, Math.min(24, (y - lastSpawnY) * 0.14));
-                    lastSpawnX = x;
-                    lastSpawnY = y;
-                    lastSpawnTime = now;
-                    spawnPrintAt(x, y, vx, vy);
+                if (Math.hypot(x - lastX, y - lastY) >= DISTANCE_THRESHOLD && now - lastTime > 125) {
+                    lastX = x;
+                    lastY = y;
+                    lastTime = now;
+                    spawnTrailPhoto(x, y);
                 }
             });
         }
 
-        // Touch / Click-to-scatter fallback on Homepage
+        // Touch / Click fallback on Homepage
         homeStage.addEventListener('click', (e) => {
             if (currentView !== 'home') return;
-            if (e.target.closest('button, a, .trail-print')) return;
+            if (e.target.closest('button, a, .trail-photo')) return;
             const rect = homeStage.getBoundingClientRect();
-            spawnPrintAt(e.clientX - rect.left, e.clientY - rect.top, 0, 0);
-        });
-
-        // Initial welcoming scatter on homepage load
-        window.addEventListener('DOMContentLoaded', () => {
-            setTimeout(() => {
-                if (currentView === 'home' && trailLayer.children.length === 0) {
-                    const rect = homeStage.getBoundingClientRect();
-                    const initialPts = window.innerWidth < 768
-                        ? [[0.28, 0.28], [0.72, 0.34], [0.35, 0.68], [0.68, 0.65]]
-                        : [[0.2, 0.28], [0.78, 0.26], [0.22, 0.68], [0.76, 0.68]];
-                    initialPts.forEach(([px, py], i) => {
-                        setTimeout(() => spawnPrintAt(rect.width * px, rect.height * py, 0, 0), 650 + i * 110);
-                    });
-                }
-            }, 100);
+            spawnTrailPhoto(e.clientX - rect.left, e.clientY - rect.top);
         });
 
         // =========================================================
-        // FLOATING MOTIF PARALLAX + CUSTOM CURSOR + MAGNETIC HOVER
+        // ANIMATED MOVING ELEMENT ACROSS WEBSITE (elements/moving element.jpg)
+        // Smooth organic flight loop inspired by Milkink Studio
         // =========================================================
-        if (isFinePointer && !prefersReducedMotion) {
-            const cursor = document.getElementById('customCursor');
-            const cursorTag = document.getElementById('cursorTag');
-            document.body.classList.add('custom-cursor-on');
+        (function initMovingElement() {
+            const el = document.getElementById('floatingArtwork');
+            if (!el) return;
 
-            let cx = -100, cy = -100, tx = -100, ty = -100, shown = false;
+            if (prefersReducedMotion) {
+                el.style.transform = 'translate3d(72vw, 14vh, 0) rotate(-8deg)';
+                return;
+            }
 
-            window.addEventListener('mousemove', (e) => {
-                tx = e.clientX;
-                ty = e.clientY;
-                if (!shown) {
-                    shown = true;
-                    cursor.style.opacity = '1';
-                }
+            let t = 0.6;
+            let cursorOffsetX = 0;
+            let cursorOffsetY = 0;
+            let targetOffsetX = 0;
+            let targetOffsetY = 0;
 
-                // Subtle background motif parallax
-                const nx = e.clientX - window.innerWidth / 2;
-                const ny = e.clientY - window.innerHeight / 2;
-                document.querySelectorAll('.motif[data-depth]').forEach(el => {
-                    const depth = parseFloat(el.getAttribute('data-depth'));
-                    el.style.transform = `translate3d(${(nx * depth).toFixed(1)}px, ${(ny * depth).toFixed(1)}px, 0)`;
+            if (isFinePointer) {
+                window.addEventListener('mousemove', (e) => {
+                    const nx = (e.clientX / window.innerWidth) - 0.5;
+                    const ny = (e.clientY / window.innerHeight) - 0.5;
+                    targetOffsetX = nx * 42;
+                    targetOffsetY = ny * 28;
                 });
+            }
 
-                const hit = e.target.closest('[data-cursor], a, button');
-                cursor.classList.remove('is-link', 'is-photo', 'is-video');
-                if (hit) {
-                    const mode = hit.getAttribute('data-cursor') || 'link';
-                    if (mode === 'photo') {
-                        cursor.classList.add('is-photo');
-                        cursorTag.textContent = 'View';
-                    } else if (mode === 'video') {
-                        cursor.classList.add('is-video');
-                        cursorTag.textContent = 'Play';
-                    } else {
-                        cursor.classList.add('is-link');
-                    }
-                }
-            });
+            function animateFlight() {
+                t += 0.0028;
+                const vw = window.innerWidth;
+                const vh = window.innerHeight;
+                const elW = el.offsetWidth || 150;
 
-            window.addEventListener('mousedown', () => cursor.classList.add('is-pressed'));
-            window.addEventListener('mouseup', () => cursor.classList.remove('is-pressed'));
-            document.addEventListener('mouseleave', () => {
-                shown = false;
-                cursor.style.opacity = '0';
-            });
+                // Continuous organic Lissajous glide across the canvas
+                const baseX = (0.5 + 0.38 * Math.sin(t * 0.72)) * (vw - elW);
+                const baseY = (0.42 + 0.28 * Math.sin(t * 1.15 + 0.8)) * (vh - elW);
 
-            (function loopCursor() {
-                cx += (tx - cx) * 0.24;
-                cy += (ty - cy) * 0.24;
-                cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-                requestAnimationFrame(loopCursor);
-            })();
+                cursorOffsetX += (targetOffsetX - cursorOffsetX) * 0.04;
+                cursorOffsetY += (targetOffsetY - cursorOffsetY) * 0.04;
 
-            // Magnetic navigation buttons
-            document.querySelectorAll('.magnetic-btn').forEach(btn => {
-                btn.addEventListener('mousemove', (e) => {
-                    const r = btn.getBoundingClientRect();
-                    const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
-                    const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
-                    btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-                });
-                btn.addEventListener('mouseleave', () => {
-                    btn.style.transform = '';
-                });
-            });
-        }
+                const x = baseX + cursorOffsetX;
+                const y = baseY + cursorOffsetY;
+                const tilt = Math.cos(t * 0.72) * 14 + Math.sin(t * 2.4) * 3;
+                const wingScaleX = 0.92 + 0.08 * Math.sin(t * 5.2);
+
+                el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${tilt.toFixed(1)}deg) scaleX(${wingScaleX.toFixed(3)})`;
+                requestAnimationFrame(animateFlight);
+            }
+            requestAnimationFrame(animateFlight);
+        })();
 
         // =========================================================
         // IMAGE LIGHTBOX & VIDEO THEATER MODALS
@@ -1402,19 +1082,16 @@
         });
 
         // =========================================================
-        // CONTACT INTERACTIONS & EASTER EGGS
+        // CONTACT INTERACTIONS
         // =========================================================
-        let selectedTopic = 'Photography';
+        let currentTopic = 'Photography';
 
-        function selectStamp(btn, topic) {
-            selectedTopic = topic;
-            document.querySelectorAll('.stamp-btn').forEach(b => {
-                b.className = 'stamp-btn px-3 py-1 rounded-sm border border-vellum/20 text-vellum/70 text-[11px] uppercase tracking-[0.16em] hover:border-vellum/50';
+        function setSubject(btn, topic) {
+            currentTopic = topic;
+            document.querySelectorAll('.topic-btn').forEach(b => {
+                b.className = 'topic-btn text-sepia hover:text-ink';
             });
-            btn.className = 'stamp-btn px-3 py-1 rounded-sm border border-ochre bg-ochre/15 text-ochre text-[11px] uppercase tracking-[0.16em]';
-            const stamp = document.getElementById('postageStamp');
-            stamp.classList.toggle('rotate-3');
-            stamp.classList.toggle('-rotate-3');
+            btn.className = 'topic-btn text-ink underline underline-offset-4';
         }
 
         function copyEmail() {
@@ -1425,28 +1102,24 @@
             });
         }
 
-        function dispatchPostcard(e) {
+        function sendNote(e) {
             e.preventDefault();
-            const name = document.getElementById('postcardName').value.trim();
-            const note = document.getElementById('postcardNote').value.trim();
-            const subject = encodeURIComponent(`[${selectedTopic}] Note from ${name}`);
-            const body = encodeURIComponent(`${note}\n\n— ${name}`);
-            document.getElementById('dispatchStatus').textContent = 'Opening mail client...';
-            window.location.href = `mailto:akanshap033@gmail.com?subject=${subject}&body=${body}`;
-        }
-
-        function toggleMoodEgg() {
-            document.body.classList.toggle('mood-amber');
+            const name = document.getElementById('noteName').value.trim();
+            const body = document.getElementById('noteBody').value.trim();
+            const subject = encodeURIComponent(`[${currentTopic}] ${name}`);
+            const text = encodeURIComponent(`${body}\n\n— ${name}`);
+            document.getElementById('noteStatus').textContent = 'Opening mail client...';
+            window.location.href = `mailto:akanshap033@gmail.com?subject=${subject}&body=${text}`;
         }
 
         // =========================================================
-        // SCROLL REVEALS & INITIAL HASH ROUTE
+        // SCROLL REVEALS & INITIAL ROUTE
         // =========================================================
         let revealObs;
         function observeReveals() {
             if (revealObs) revealObs.disconnect();
             if (prefersReducedMotion) {
-                document.querySelectorAll('.reveal-node').forEach(n => n.classList.add('is-visible'));
+                document.querySelectorAll('.reveal-item').forEach(n => n.classList.add('is-visible'));
                 return;
             }
             revealObs = new IntersectionObserver((entries) => {
@@ -1458,12 +1131,11 @@
                 });
             }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
 
-            document.querySelectorAll('.page-view.is-active .reveal-node').forEach(el => {
+            document.querySelectorAll('.page-view.is-active .reveal-item').forEach(el => {
                 revealObs.observe(el);
             });
         }
 
-        // Handle deep links like #portfolio/wildlife, #about, #contact
         (function initRoute() {
             const raw = window.location.hash.replace('#', '');
             if (raw.startsWith('portfolio/')) {
