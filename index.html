@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Akanksha Priya | Photography &amp; Motion</title>
+    <title>Akanksha Priya — Photography &amp; Motion</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts: Whimsical Editorial Serif + Clean Sans + Subtle Mono -->
+    <!-- Expressive Display Serif + Crisp Editorial Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,50,1,300..600;1,9..144,100,1,300..600&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <!-- FontAwesome for Icons -->
+    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <script>
@@ -21,25 +21,19 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Outfit', 'sans-serif'],
-                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        serif: ['Fraunces', 'serif'],
                     },
                     colors: {
-                        forest: {
-                            950: '#080b09',
-                            900: '#0e1410',
-                            800: '#162019',
+                        ink: {
+                            950: '#100f0d',
+                            900: '#171612',
+                            800: '#211f1a',
                         },
-                        moss: {
-                            300: '#b7cbb4',
-                            400: '#8fb392',
-                            500: '#658b6a',
-                        },
-                        amberwarm: {
-                            300: '#ebd0a7',
-                            400: '#d8a66c',
-                        },
-                        parchment: '#f3eee4',
+                        vellum: '#f2ece1',
+                        sage: '#9ab596',
+                        ochre: '#e0a96d',
+                        vermilion: '#df6c52',
                     }
                 }
             }
@@ -48,1177 +42,1439 @@
 
     <style>
         :root {
-            --bg-deep: #080b09;
-            --bg-card: #101612;
-            --text-main: #f3eee4;
-            --text-muted: #9aa59b;
-            --accent-moss: #8fb392;
-            --accent-amber: #d8a66c;
+            --bg-ink: #100f0d;
+            --bg-paper: #171612;
+            --text-vellum: #f2ece1;
+            --text-muted: #a69f92;
+            --accent-sage: #9ab596;
+            --accent-ochre: #e0a96d;
+            --accent-vermilion: #df6c52;
         }
 
         html, body {
-            background-color: var(--bg-deep);
-            color: var(--text-main);
+            background-color: var(--bg-ink);
+            color: var(--text-vellum);
             overflow-x: hidden;
             max-width: 100%;
+            min-height: 100vh;
         }
 
-        /* Custom subtle scrollbar */
+        /* Subtle Darkroom Mood Toggle (Easter Egg) */
+        body.mood-amber {
+            --bg-ink: #16110c;
+            --bg-paper: #1f1710;
+            --accent-sage: #e0a96d;
+        }
+
+        /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #080b09;
+            background: #100f0d;
         }
         ::-webkit-scrollbar-thumb {
-            background: #233026;
+            background: #2f2c24;
             border-radius: 3px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #3a4f3f;
+            background: #4b4538;
         }
 
-        /* Moving Ambient Nature Mist Layers */
-        .ambient-mist {
+        /* =========================================================
+           LAYERED PAPER TEXTURE, TOPOGRAPHIC FIELD & FLOATING MOTIFS
+           ========================================================= */
+        .paper-texture {
             position: fixed;
             inset: 0;
             z-index: 0;
             pointer-events: none;
-            overflow: hidden;
+            background:
+                radial-gradient(circle at 18% 22%, rgba(154, 181, 150, 0.11) 0%, transparent 42%),
+                radial-gradient(circle at 82% 76%, rgba(224, 169, 109, 0.1) 0%, transparent 44%),
+                radial-gradient(circle at 52% 48%, rgba(223, 108, 82, 0.05) 0%, transparent 50%),
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(242, 236, 225, 0.015) 0px,
+                    rgba(242, 236, 225, 0.015) 1px,
+                    transparent 1px,
+                    transparent 36px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(242, 236, 225, 0.012) 0px,
+                    rgba(242, 236, 225, 0.012) 1px,
+                    transparent 1px,
+                    transparent 36px
+                );
         }
 
-        .mist-orb {
-            position: absolute;
-            border-radius: 9999px;
-            filter: blur(110px);
-            opacity: 0.24;
-            will-change: transform;
-        }
-
-        .mist-orb-1 {
-            width: 55vw;
-            height: 55vw;
-            max-width: 720px;
-            max-height: 720px;
-            top: -12%;
-            left: -10%;
-            background: radial-gradient(circle, rgba(101, 139, 106, 0.55) 0%, rgba(22, 32, 25, 0) 70%);
-            animation: driftSlowOne 24s ease-in-out infinite alternate;
-        }
-
-        .mist-orb-2 {
-            width: 50vw;
-            height: 50vw;
-            max-width: 640px;
-            max-height: 640px;
-            bottom: -15%;
-            right: -8%;
-            background: radial-gradient(circle, rgba(216, 166, 108, 0.35) 0%, rgba(22, 32, 25, 0) 70%);
-            animation: driftSlowTwo 28s ease-in-out infinite alternate;
-        }
-
-        .mist-orb-3 {
-            width: 42vw;
-            height: 42vw;
-            max-width: 520px;
-            max-height: 520px;
-            top: 40%;
-            left: 35%;
-            background: radial-gradient(circle, rgba(75, 118, 108, 0.3) 0%, rgba(14, 20, 16, 0) 70%);
-            animation: driftSlowThree 22s ease-in-out infinite alternate;
-        }
-
-        @keyframes driftSlowOne {
-            0% { transform: translate3d(0, 0, 0) scale(1); }
-            100% { transform: translate3d(8vw, 6vh, 0) scale(1.12); }
-        }
-        @keyframes driftSlowTwo {
-            0% { transform: translate3d(0, 0, 0) scale(1); }
-            100% { transform: translate3d(-9vw, -7vh, 0) scale(1.15); }
-        }
-        @keyframes driftSlowThree {
-            0% { transform: translate3d(-4vw, 3vh, 0) scale(0.95); }
-            100% { transform: translate3d(6vw, -5vh, 0) scale(1.08); }
-        }
-
-        /* Subtle film grain overlay */
-        .film-grain {
+        .grain-overlay {
             position: fixed;
             inset: 0;
             z-index: 1;
             pointer-events: none;
-            opacity: 0.035;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
-        /* Camera Lens Custom Cursor (Desktop fine pointers only) */
+        .world-stage {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .motif {
+            position: absolute;
+            pointer-events: auto;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+            will-change: transform;
+        }
+
+        .motif-spin {
+            animation: slowSpin 38s linear infinite;
+        }
+        .motif-float {
+            animation: slowFloat 11s ease-in-out infinite alternate;
+        }
+        .motif-sway {
+            animation: slowSway 9s ease-in-out infinite alternate;
+        }
+
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes slowFloat {
+            from { transform: translateY(-10px) rotate(-3deg); }
+            to { transform: translateY(14px) rotate(4deg); }
+        }
+        @keyframes slowSway {
+            from { transform: translateX(-8px) rotate(-4deg); }
+            to { transform: translateX(10px) rotate(5deg); }
+        }
+
+        .motif:hover svg {
+            filter: drop-shadow(0 0 12px rgba(224, 169, 109, 0.45));
+            transform: scale(1.12) rotate(8deg);
+        }
+        .motif svg {
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+        }
+
+        /* =========================================================
+           PLAYFUL OPTICAL INTRO CURTAIN
+           ========================================================= */
+        #introCurtain {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            background: #100f0d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+        }
+        #introCurtain.is-done {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .iris-loader {
+            width: 78px;
+            height: 78px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(242, 236, 225, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: irisPulse 0.85s ease-in-out infinite alternate;
+        }
+        @keyframes irisPulse {
+            from { transform: scale(0.86) rotate(0deg); border-color: rgba(154, 181, 150, 0.45); }
+            to { transform: scale(1.06) rotate(90deg); border-color: rgba(224, 169, 109, 0.9); }
+        }
+
+        /* =========================================================
+           CUSTOM PURPOSEFUL CURSOR (Desktop fine pointer only)
+           ========================================================= */
         @media (pointer: fine) {
-            body.has-lens-cursor,
-            body.has-lens-cursor a,
-            body.has-lens-cursor button,
-            body.has-lens-cursor [data-cursor] {
+            body.custom-cursor-on,
+            body.custom-cursor-on a,
+            body.custom-cursor-on button,
+            body.custom-cursor-on [data-cursor] {
                 cursor: none !important;
             }
         }
 
-        #lensCursor {
+        #customCursor {
             position: fixed;
             top: 0;
             left: 0;
-            pointer-events: none;
             z-index: 9999;
-            transform: translate3d(-100px, -100px, 0);
-            transition: opacity 0.25s ease;
+            pointer-events: none;
             opacity: 0;
+            transition: opacity 0.25s ease;
+            transform: translate3d(-100px, -100px, 0);
         }
 
-        .lens-ring {
+        .cursor-ring {
             position: absolute;
-            width: 40px;
-            height: 40px;
-            margin-left: -20px;
-            margin-top: -20px;
+            width: 32px;
+            height: 32px;
+            margin: -16px 0 0 -16px;
             border-radius: 9999px;
-            border: 1px solid rgba(243, 238, 228, 0.55);
-            box-shadow: 0 0 20px rgba(143, 179, 146, 0.14), inset 0 0 12px rgba(255, 255, 255, 0.04);
-            transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                        height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                        margin 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                        border-color 0.28s ease,
-                        background-color 0.28s ease,
-                        transform 0.28s ease;
+            border: 1.25px solid rgba(242, 236, 225, 0.65);
             display: flex;
             align-items: center;
             justify-content: center;
+            transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        height 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        margin 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.25s ease,
+                        background-color 0.25s ease,
+                        transform 0.2s ease;
         }
-
-        .lens-ticks {
-            position: absolute;
-            inset: -4px;
-            border-radius: 9999px;
-            border: 1px dashed rgba(216, 166, 108, 0.32);
-            opacity: 0.45;
-            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
-        }
-
-        .lens-dot {
+        .cursor-dot {
             position: absolute;
             width: 5px;
             height: 5px;
-            margin-left: -2.5px;
-            margin-top: -2.5px;
+            margin: -2.5px 0 0 -2.5px;
             border-radius: 9999px;
-            background-color: #d8a66c;
+            background: var(--accent-ochre);
             transition: transform 0.2s ease, opacity 0.2s ease;
         }
-
-        .lens-label {
-            font-family: 'Outfit', sans-serif;
+        .cursor-tag {
             font-size: 9px;
-            letter-spacing: 0.22em;
+            letter-spacing: 0.18em;
             text-transform: uppercase;
-            color: #f3eee4;
+            color: #100f0d;
+            font-weight: 500;
             opacity: 0;
-            transform: scale(0.8);
-            transition: opacity 0.2s ease, transform 0.2s ease;
+            transition: opacity 0.2s ease;
         }
 
-        /* Cursor Hover States */
-        #lensCursor.cursor-photo .lens-ring {
-            width: 72px;
-            height: 72px;
-            margin-left: -36px;
-            margin-top: -36px;
-            border-color: rgba(216, 166, 108, 0.85);
-            background-color: rgba(8, 11, 9, 0.35);
-            backdrop-filter: blur(2px);
+        #customCursor.is-link .cursor-ring {
+            width: 46px;
+            height: 46px;
+            margin: -23px 0 0 -23px;
+            border-color: var(--accent-sage);
+            background: rgba(154, 181, 150, 0.12);
         }
-        #lensCursor.cursor-photo .lens-ticks {
-            opacity: 0.9;
-            transform: rotate(65deg) scale(1.06);
+        #customCursor.is-photo .cursor-ring,
+        #customCursor.is-video .cursor-ring {
+            width: 62px;
+            height: 62px;
+            margin: -31px 0 0 -31px;
+            border-color: var(--accent-ochre);
+            background: rgba(224, 169, 109, 0.92);
         }
-        #lensCursor.cursor-photo .lens-dot {
+        #customCursor.is-photo .cursor-dot,
+        #customCursor.is-video .cursor-dot {
             opacity: 0;
         }
-        #lensCursor.cursor-photo .lens-label {
+        #customCursor.is-photo .cursor-tag,
+        #customCursor.is-video .cursor-tag {
             opacity: 1;
-            transform: scale(1);
+        }
+        #customCursor.is-pressed .cursor-ring {
+            transform: scale(0.76);
         }
 
-        #lensCursor.cursor-video .lens-ring {
-            width: 76px;
-            height: 76px;
-            margin-left: -38px;
-            margin-top: -38px;
-            border-color: rgba(143, 179, 146, 0.9);
-            background-color: rgba(14, 20, 16, 0.45);
-            backdrop-filter: blur(3px);
-        }
-        #lensCursor.cursor-video .lens-ticks {
-            opacity: 0.95;
-            transform: rotate(-75deg) scale(1.08);
-        }
-        #lensCursor.cursor-video .lens-dot {
-            opacity: 0;
-        }
-        #lensCursor.cursor-video .lens-label {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        #lensCursor.cursor-interactive .lens-ring {
-            width: 52px;
-            height: 52px;
-            margin-left: -26px;
-            margin-top: -26px;
-            border-color: rgba(143, 179, 146, 0.8);
-            background-color: rgba(143, 179, 146, 0.08);
-        }
-
-        #lensCursor.cursor-shutter .lens-ring {
-            transform: scale(0.74);
-            border-color: #f3eee4;
-        }
-
-        /* Photo Cards & Interactive Hover */
-        .photo-card {
-            position: relative;
-            overflow: hidden;
-            background-color: var(--bg-card);
-            border: 1px solid rgba(243, 238, 228, 0.08);
-            border-radius: 4px;
-            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-                        border-color 0.4s ease,
-                        box-shadow 0.55s ease;
-        }
-
-        .photo-card:hover {
-            border-color: rgba(216, 166, 108, 0.35);
-            box-shadow: 0 22px 45px -18px rgba(0, 0, 0, 0.75);
-        }
-
-        .photo-card img {
-            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease;
-            filter: saturate(0.92) contrast(1.02);
-        }
-
-        .photo-card:hover img {
-            transform: scale(1.045);
-            filter: saturate(1.04) contrast(1.04);
-        }
-
-        /* Subtle viewfinder corner brackets on hover */
-        .viewfinder-corners::before,
-        .viewfinder-corners::after {
-            content: '';
+        /* =========================================================
+           HOMEPAGE CURSOR-SPAWNED PHOTOGRAPHY CARDS (HOME ONLY)
+           ========================================================= */
+        .trail-print {
             position: absolute;
-            width: 14px;
-            height: 14px;
+            padding: 6px;
+            background: #1b1915;
+            border: 1px solid rgba(242, 236, 225, 0.16);
+            border-radius: 3px;
+            box-shadow: 0 24px 48px -14px rgba(0, 0, 0, 0.78);
+            pointer-events: auto;
+            user-select: none;
+            will-change: transform, opacity;
+            transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+        }
+        .trail-print:hover {
+            border-color: rgba(224, 169, 109, 0.85);
+            z-index: 80 !important;
+        }
+        .trail-print img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 1px;
             pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.35s ease, transform 0.35s ease;
-            z-index: 5;
-        }
-        .viewfinder-corners::before {
-            top: 10px;
-            left: 10px;
-            border-top: 1.5px solid rgba(243, 238, 228, 0.75);
-            border-left: 1.5px solid rgba(243, 238, 228, 0.75);
-            transform: translate(4px, 4px);
-        }
-        .viewfinder-corners::after {
-            bottom: 10px;
-            right: 10px;
-            border-bottom: 1.5px solid rgba(243, 238, 228, 0.75);
-            border-right: 1.5px solid rgba(243, 238, 228, 0.75);
-            transform: translate(-4px, -4px);
-        }
-        .photo-card:hover .viewfinder-corners::before,
-        .photo-card:hover .viewfinder-corners::after {
-            opacity: 1;
-            transform: translate(0, 0);
         }
 
-        /* Tab Panel Transition */
-        .tab-panel {
+        /* =========================================================
+           PAGE VIEWS & INTERNAL EDITORIAL GALLERY
+           ========================================================= */
+        .page-view {
             display: none;
-            animation: panelFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: viewEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        .tab-panel.active {
+        .page-view.is-active {
             display: block;
         }
-
-        @keyframes panelFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(14px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        @keyframes viewEnter {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Reveal on scroll */
-        .reveal-item {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal-item.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Prevent background scroll when modal open */
-        .modal-open {
-            overflow: hidden !important;
-        }
-
-        /* Floating gentle sway for botanical ornaments */
-        @keyframes gentleSway {
-            0%, 100% { transform: rotate(-2deg) translateY(0px); }
-            50% { transform: rotate(2deg) translateY(-5px); }
-        }
-        .animate-sway {
-            animation: gentleSway 7s ease-in-out infinite;
-        }
-
-        /* Nav active indicator */
-        .nav-tab-btn {
+        .nav-pill {
             position: relative;
+            transition: color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .nav-tab-btn::after {
+        .nav-pill::after {
             content: '';
             position: absolute;
             left: 0;
             right: 0;
-            bottom: -6px;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #d8a66c, transparent);
+            bottom: -4px;
+            height: 1.5px;
+            background: var(--accent-ochre);
             transform: scaleX(0);
-            transition: transform 0.35s ease;
+            transform-origin: center;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .nav-tab-btn.is-active {
-            color: #f3eee4;
+        .nav-pill.is-active {
+            color: var(--text-vellum);
         }
-        .nav-tab-btn.is-active::after {
+        .nav-pill.is-active::after {
             transform: scaleX(1);
+        }
+
+        /* Internal Editorial Photo Frames */
+        .editorial-frame {
+            position: relative;
+            background: #171612;
+            border: 1px solid rgba(242, 236, 225, 0.08);
+            border-radius: 3px;
+            overflow: hidden;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.55s ease;
+        }
+        .editorial-frame:hover {
+            border-color: rgba(224, 169, 109, 0.45);
+            box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.78);
+        }
+        .editorial-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            opacity: 0;
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+        }
+        .editorial-frame img.is-loaded {
+            opacity: 1;
+        }
+        .editorial-frame:hover img.is-loaded {
+            transform: scale(1.025);
+        }
+
+        /* Scroll Reveal */
+        .reveal-node {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-node.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .modal-open {
+            overflow: hidden !important;
+        }
+
+        /* Respect Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .reveal-node {
+                opacity: 1 !important;
+                transform: none !important;
+            }
         }
     </style>
 </head>
-<body class="font-sans antialiased selection:bg-amberwarm-400 selection:text-forest-950 relative">
+<body class="font-sans antialiased selection:bg-ochre selection:text-ink-950 relative">
 
-    <!-- Scroll Progress Horizon Line -->
-    <div id="scrollProgress" class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-moss-400 via-amberwarm-400 to-moss-300 z-50 w-0 transition-[width] duration-100"></div>
-
-    <!-- Moving Ambient Nature & Travel Background -->
-    <div class="ambient-mist" aria-hidden="true">
-        <div class="mist-orb mist-orb-1" id="mistOne"></div>
-        <div class="mist-orb mist-orb-2" id="mistTwo"></div>
-        <div class="mist-orb mist-orb-3" id="mistThree"></div>
-    </div>
-    <canvas id="fireflyCanvas" class="fixed inset-0 z-[1] pointer-events-none" aria-hidden="true"></canvas>
-    <div class="film-grain" aria-hidden="true"></div>
-
-    <!-- Custom Camera Lens Cursor (Desktop) -->
-    <div id="lensCursor" aria-hidden="true">
-        <div class="lens-ring">
-            <div class="lens-ticks"></div>
-            <span id="lensLabel" class="lens-label">FOCUS</span>
+    <!-- Playful Loading Curtain -->
+    <div id="introCurtain" aria-hidden="true">
+        <div class="flex flex-col items-center gap-4">
+            <div class="iris-loader">
+                <svg viewBox="0 0 40 40" class="w-6 h-6 text-ochre" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <circle cx="20" cy="20" r="10"/>
+                    <path d="M20 4V10 M20 30V36 M4 20H10 M30 20H36"/>
+                </svg>
+            </div>
+            <span class="font-serif italic text-sm text-vellum/75 tracking-wide">Akanksha Priya</span>
         </div>
-        <div class="lens-dot"></div>
     </div>
 
-    <!-- Navigation -->
-    <nav class="fixed w-full z-40 top-0 transition-all duration-300 backdrop-blur-md bg-forest-950/75 border-b border-parchment/10 px-4 md:px-10 py-4">
-        <div class="max-w-7xl mx-auto flex justify-between items-center gap-4">
-            <button onclick="switchTab('home')" data-cursor="interactive" class="text-left group focus:outline-none">
-                <span class="text-xl md:text-2xl font-serif font-medium tracking-[0.14em] text-parchment group-hover:text-amberwarm-300 transition-colors">
-                    AKANKSHA PRIYA<span class="text-moss-400">.</span>
-                </span>
-            </button>
+    <!-- Multi-Layered Tactile Background -->
+    <div class="paper-texture" aria-hidden="true"></div>
+    <div class="grain-overlay" aria-hidden="true"></div>
 
-            <!-- Desktop Navigation Tabs -->
-            <div class="hidden md:flex items-center space-x-10 text-xs uppercase tracking-[0.22em] text-parchment/60">
-                <button onclick="switchTab('home')" data-tab-btn="home" data-cursor="interactive" class="nav-tab-btn is-active hover:text-parchment transition-colors duration-300 py-1">
+    <!-- Floating Organic / Whimsical Illustrated World Layer -->
+    <div class="world-stage" aria-hidden="true">
+        <!-- Top Left: Celestial Moon & Botanical Stem -->
+        <div class="motif motif-float top-24 left-[5%] w-24 md:w-32 opacity-30 text-sage" data-depth="0.03">
+            <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.1">
+                <path d="M46 20 C24 32, 22 68, 48 84 C32 66, 36 38, 56 26 C52 22, 49 20, 46 20 Z"/>
+                <path d="M58 98 C62 72, 74 52, 92 38" stroke-dasharray="3 4"/>
+                <path d="M74 60 C84 54, 92 56, 94 64 C84 68, 76 66, 74 60 Z"/>
+                <circle cx="88" cy="28" r="2.2" fill="currentColor"/>
+            </svg>
+        </div>
+
+        <!-- Top Right: Hand-drawn Aperture Ring & Compass Arc -->
+        <div class="motif motif-spin top-28 right-[7%] w-28 md:w-40 opacity-25 text-ochre" data-depth="-0.04">
+            <svg viewBox="0 0 140 140" fill="none" stroke="currentColor" stroke-width="0.9">
+                <circle cx="70" cy="70" r="56" stroke-dasharray="6 7"/>
+                <circle cx="70" cy="70" r="38" stroke-opacity="0.6"/>
+                <path d="M70 6 L70 20 M70 120 L70 134 M6 70 L20 70 M120 70 L134 70"/>
+                <polygon points="70,28 74,40 70,36 66,40" fill="currentColor"/>
+            </svg>
+        </div>
+
+        <!-- Bottom Left: Paper-cut Organic Pebble & Fern Curve -->
+        <div class="motif motif-sway bottom-20 left-[8%] w-32 md:w-44 opacity-20 text-vermilion" data-depth="0.025">
+            <svg viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="1.1">
+                <path d="M22 76 C14 44, 48 16, 92 24 C132 32, 148 64, 124 90 C100 112, 32 108, 22 76 Z"/>
+                <path d="M48 84 C68 58, 92 48, 120 44" stroke-opacity="0.7"/>
+            </svg>
+        </div>
+
+        <!-- Bottom Right: Tiny Moth / Travel Stamp Outline -->
+        <div class="motif motif-float bottom-24 right-[9%] w-24 md:w-32 opacity-25 text-vellum" data-depth="-0.03">
+            <svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="1">
+                <path d="M60 32 L60 72"/>
+                <path d="M60 40 C38 18, 14 26, 22 48 C28 62, 48 58, 60 50"/>
+                <path d="M60 40 C82 18, 106 26, 98 48 C92 62, 72 58, 60 50"/>
+                <path d="M60 54 C44 64, 34 78, 44 82 C52 84, 58 72, 60 64"/>
+                <path d="M60 54 C76 64, 86 78, 76 82 C68 84, 62 72, 60 64"/>
+                <circle cx="38" cy="40" r="3" stroke-opacity="0.7"/>
+                <circle cx="82" cy="40" r="3" stroke-opacity="0.7"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Custom Purposeful Cursor -->
+    <div id="customCursor" aria-hidden="true">
+        <div class="cursor-ring">
+            <span id="cursorTag" class="cursor-tag">View</span>
+        </div>
+        <div class="cursor-dot"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="fixed top-0 inset-x-0 z-40 backdrop-blur-md bg-ink-950/75 border-b border-vellum/10">
+        <div class="max-w-7xl mx-auto px-4 md:px-10 h-16 md:h-20 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <!-- Easter Egg Trigger: Tiny Moon / Darkroom Switch -->
+                <button id="moodEggBtn" onclick="toggleMoodEgg()" data-cursor="link" title="108 moon" aria-label="Toggle darkroom tint" class="w-7 h-7 rounded-full border border-vellum/20 flex items-center justify-center text-ochre hover:border-ochre hover:rotate-45 transition-all duration-300">
+                    <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M14.5 3.5a8.5 8.5 0 1 0 6 14.5A7 7 0 0 1 14.5 3.5Z"/>
+                    </svg>
+                </button>
+                <button onclick="navigateTo('home')" data-cursor="link" class="font-serif text-lg md:text-xl tracking-wide text-vellum hover:text-ochre transition-colors">
+                    Akanksha Priya
+                </button>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.2em] text-vellum/65">
+                <button onclick="navigateTo('home')" data-nav="home" data-cursor="link" class="nav-pill is-active magnetic-btn py-1">
                     Home
                 </button>
-                <button onclick="switchTab('photography')" data-tab-btn="photography" data-cursor="interactive" class="nav-tab-btn hover:text-parchment transition-colors duration-300 py-1">
-                    Photography
-                </button>
-                <button onclick="switchTab('motion-and-direction')" data-tab-btn="motion-and-direction" data-cursor="interactive" class="nav-tab-btn hover:text-parchment transition-colors duration-300 py-1">
-                    Motion &amp; Direction
-                </button>
-            </div>
 
-            <!-- Mobile Navigation Toggle -->
-            <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden border border-parchment/20 bg-parchment/5 text-parchment px-3.5 py-1.5 rounded-full text-[11px] tracking-[0.2em] uppercase flex items-center gap-2">
-                <span id="mobileActiveTabLabel">Home</span>
-                <i class="fa-solid fa-bars text-[10px] text-amberwarm-400"></i>
+                <!-- Portfolio Dropdown + Direct Access -->
+                <div class="relative group py-2">
+                    <button onclick="navigateTo('portfolio')" data-nav="portfolio" data-cursor="link" class="nav-pill magnetic-btn py-1 inline-flex items-center gap-1.5">
+                        <span>Portfolio</span>
+                        <i class="fa-solid fa-chevron-down text-[9px] opacity-60 group-hover:rotate-180 transition-transform duration-300"></i>
+                    </button>
+                    <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2 w-56">
+                        <div class="bg-ink-900/95 backdrop-blur-xl border border-vellum/15 rounded-sm p-2 shadow-2xl flex flex-col gap-1 text-[11px] tracking-[0.16em]">
+                            <button onclick="openCategory('street')" data-cursor="link" class="text-left px-3 py-2 rounded-sm text-vellum/80 hover:bg-vellum/10 hover:text-ochre transition-colors">Street &amp; People</button>
+                            <button onclick="openCategory('wildlife')" data-cursor="link" class="text-left px-3 py-2 rounded-sm text-vellum/80 hover:bg-vellum/10 hover:text-ochre transition-colors">Wildlife &amp; Nature</button>
+                            <button onclick="openCategory('mobile')" data-cursor="link" class="text-left px-3 py-2 rounded-sm text-vellum/80 hover:bg-vellum/10 hover:text-ochre transition-colors">Mobile Photography</button>
+                            <button onclick="openCategory('motion')" data-cursor="link" class="text-left px-3 py-2 rounded-sm text-vellum/80 hover:bg-vellum/10 hover:text-ochre transition-colors">Motion &amp; Edit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="navigateTo('about')" data-nav="about" data-cursor="link" class="nav-pill magnetic-btn py-1">
+                    About
+                </button>
+                <button onclick="navigateTo('contact')" data-nav="contact" data-cursor="link" class="nav-pill magnetic-btn py-1">
+                    Contact
+                </button>
+            </nav>
+
+            <!-- Mobile Menu Toggle -->
+            <button onclick="toggleMobileDrawer()" aria-label="Open menu" class="md:hidden px-3.5 py-1.5 rounded-full border border-vellum/20 text-[11px] uppercase tracking-[0.18em] text-vellum flex items-center gap-2">
+                <span id="mobilePageLabel">Home</span>
+                <i class="fa-solid fa-bars text-ochre text-[10px]"></i>
             </button>
         </div>
 
-        <!-- Mobile Dropdown Tabs -->
-        <div id="mobileMenu" class="hidden md:hidden pt-4 pb-2 border-t border-parchment/10 mt-3 flex flex-col space-y-2 text-xs uppercase tracking-[0.2em]">
-            <button onclick="switchTab('home'); toggleMobileMenu(false)" data-tab-btn="home" class="nav-tab-btn text-left py-2 px-2 text-parchment/80 hover:text-parchment">Home</button>
-            <button onclick="switchTab('photography'); toggleMobileMenu(false)" data-tab-btn="photography" class="nav-tab-btn text-left py-2 px-2 text-parchment/80 hover:text-parchment">Photography</button>
-            <button onclick="switchTab('motion-and-direction'); toggleMobileMenu(false)" data-tab-btn="motion-and-direction" class="nav-tab-btn text-left py-2 px-2 text-parchment/80 hover:text-parchment">Motion &amp; Direction</button>
+        <!-- Mobile Drawer -->
+        <div id="mobileDrawer" class="hidden md:hidden border-t border-vellum/10 bg-ink-950/95 px-5 py-4 space-y-3 text-xs uppercase tracking-[0.18em]">
+            <button onclick="navigateTo('home'); toggleMobileDrawer(false)" class="block w-full text-left py-1.5 text-vellum/85 hover:text-ochre">Home</button>
+            <div class="space-y-1.5">
+                <button onclick="navigateTo('portfolio'); toggleMobileDrawer(false)" class="block w-full text-left py-1.5 text-vellum/85 hover:text-ochre">Portfolio</button>
+                <div class="pl-4 border-l border-vellum/15 space-y-1.5 text-[11px] text-vellum/65">
+                    <button onclick="openCategory('street'); toggleMobileDrawer(false)" class="block w-full text-left py-1 hover:text-ochre">Street &amp; People</button>
+                    <button onclick="openCategory('wildlife'); toggleMobileDrawer(false)" class="block w-full text-left py-1 hover:text-ochre">Wildlife &amp; Nature</button>
+                    <button onclick="openCategory('mobile'); toggleMobileDrawer(false)" class="block w-full text-left py-1 hover:text-ochre">Mobile Photography</button>
+                    <button onclick="openCategory('motion'); toggleMobileDrawer(false)" class="block w-full text-left py-1 hover:text-ochre">Motion &amp; Edit</button>
+                </div>
+            </div>
+            <button onclick="navigateTo('about'); toggleMobileDrawer(false)" class="block w-full text-left py-1.5 text-vellum/85 hover:text-ochre">About</button>
+            <button onclick="navigateTo('contact'); toggleMobileDrawer(false)" class="block w-full text-left py-1.5 text-vellum/85 hover:text-ochre">Contact</button>
         </div>
-    </nav>
+    </header>
 
-    <!-- Main Container -->
-    <div class="relative z-10 pt-20">
+    <!-- =========================================================
+         MAIN CONTENT VIEWS
+         ========================================================= -->
+    <main class="relative z-10 pt-16 md:pt-20">
 
-        <!-- =========================================================
-             TAB 1: HOME (Whimsical Nature Hero + Curated Best Shots)
-             ========================================================= -->
-        <section id="tab-home" class="tab-panel active">
-            <!-- Hero -->
-            <header class="relative min-h-[86vh] flex items-center justify-center overflow-hidden px-4 py-16">
-                <!-- Interactive Parallax Botanical / Compass Backdrop -->
-                <div id="heroParallax" class="absolute inset-0 pointer-events-none flex items-center justify-center opacity-20">
-                    <svg viewBox="0 0 600 600" class="w-[520px] md:w-[680px] h-auto text-moss-400 animate-sway" fill="none" stroke="currentColor" stroke-width="0.7">
-                        <circle cx="300" cy="300" r="240" stroke-dasharray="4 8"/>
-                        <circle cx="300" cy="300" r="185" stroke-opacity="0.5"/>
-                        <path d="M300 40 V560 M40 300 H560" stroke-opacity="0.25"/>
-                        <path d="M300 115 C325 180, 360 225, 300 285 C240 225, 275 180, 300 115 Z" stroke-opacity="0.45"/>
-                        <path d="M165 380 C215 335, 255 315, 300 300 C275 350, 230 390, 165 380 Z" stroke-opacity="0.35"/>
-                        <path d="M435 380 C385 335, 345 315, 300 300 C325 350, 370 390, 435 380 Z" stroke-opacity="0.35"/>
-                    </svg>
-                </div>
+        <!-- =====================================================
+             VIEW 1: HOMEPAGE (Cursor-Following Photo Playground)
+             ===================================================== -->
+        <section id="view-home" class="page-view is-active">
+            <div id="homeStage" class="relative w-full min-h-[calc(100svh-4rem)] md:min-h-[calc(100vh-5rem)] overflow-hidden flex flex-col justify-between px-4 md:px-10 py-10">
 
-                <div class="relative z-10 text-center max-w-4xl mx-auto">
-                    <div class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.34em] text-moss-300/90 mb-6 px-4 py-1.5 rounded-full border border-moss-400/20 bg-forest-900/50 backdrop-blur-sm">
-                        <span class="w-1.5 h-1.5 rounded-full bg-amberwarm-400 animate-pulse"></span>
-                        <span>Wilderness &bull; Wanderlust &bull; Visual Stories</span>
-                    </div>
+                <!-- Spawned Photographs Layer (Desktop Cursor Trail + Mobile Tap Scatter) -->
+                <div id="trailLayer" class="absolute inset-0 z-20 overflow-hidden"></div>
 
-                    <h1 class="text-5xl sm:text-6xl md:text-8xl font-serif font-normal text-parchment mb-6 leading-[1.03] tracking-tight">
-                        Chasing Quiet <span class="italic text-amberwarm-300">Light</span>,<br class="hidden sm:inline">
-                        Wild <span class="italic text-moss-300">Horizons</span> &amp; Fleeting Life
+                <!-- Minimal Centerpiece Title (Stays Crisp & Readable) -->
+                <div class="relative z-30 my-auto max-w-3xl mx-auto text-center pointer-events-none select-none px-4 py-8">
+                    <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-normal tracking-tight leading-[0.95] text-vellum drop-shadow-[0_10px_30px_rgba(0,0,0,0.65)]">
+                        Akanksha <span class="italic text-ochre">Priya</span>
                     </h1>
-
-                    <p class="text-sm md:text-lg text-parchment/70 font-light mb-10 max-w-2xl mx-auto leading-relaxed">
-                        A travel-inspired visual journal of untamed wildlife, quiet botanicals, candid streets, and poetic motion captured through a curious lens.
+                    <p class="mt-4 text-xs sm:text-sm uppercase tracking-[0.26em] text-vellum/65 hidden md:block">
+                        Move cursor to uncover frames &bull; Click any print to view
                     </p>
-
-                    <div class="flex flex-wrap justify-center gap-4">
-                        <button onclick="switchTab('photography')" data-cursor="interactive" class="group px-7 py-3.5 rounded-full bg-parchment text-forest-950 text-xs uppercase tracking-[0.22em] font-medium hover:bg-amberwarm-300 transition-all duration-300 flex items-center gap-3 shadow-lg shadow-black/30">
-                            <span>Explore Photography</span>
-                            <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
-                        </button>
-                        <button onclick="switchTab('motion-and-direction')" data-cursor="interactive" class="px-7 py-3.5 rounded-full border border-parchment/25 bg-forest-900/40 backdrop-blur-sm text-parchment text-xs uppercase tracking-[0.22em] hover:border-moss-400 hover:text-moss-300 transition-all duration-300">
-                            Motion &amp; Direction
-                        </button>
-                    </div>
-                </div>
-            </header>
-
-            <!-- Curated Best Shots on Home Page -->
-            <section class="py-16 md:py-24 px-4 md:px-12 max-w-7xl mx-auto border-t border-parchment/10">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal-item">
-                    <div>
-                        <span class="text-[11px] uppercase tracking-[0.3em] text-moss-400 block mb-2">Curated Highlights</span>
-                        <h2 class="text-3xl md:text-5xl font-serif text-parchment">Selected <span class="italic text-amberwarm-300">Frames</span></h2>
-                    </div>
-                    <button onclick="switchTab('photography')" data-cursor="interactive" class="self-start sm:self-auto text-xs uppercase tracking-[0.22em] text-parchment/70 hover:text-amberwarm-300 transition-colors flex items-center gap-2">
-                        <span>View Complete Archive</span>
-                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                    </button>
+                    <p class="mt-4 text-xs uppercase tracking-[0.22em] text-vellum/65 md:hidden">
+                        Tap anywhere to scatter frames
+                    </p>
                 </div>
 
-                <!-- Editorial Curated Layout (No titles, no descriptions, no numberings) -->
-                <div id="homeCuratedGrid" class="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
-                    <!-- Populated cleanly via JS for unified lightbox navigation -->
-                </div>
-
-                <div class="mt-16 text-center reveal-item">
-                    <button onclick="switchTab('photography')" data-cursor="interactive" class="inline-flex items-center gap-3 px-8 py-4 rounded-full border border-moss-400/35 bg-forest-900/60 hover:bg-moss-400/15 hover:border-amberwarm-400/60 text-parchment text-xs uppercase tracking-[0.24em] transition-all duration-300">
-                        <span>Step Into the Full Photography Gallery</span>
-                        <i class="fa-solid fa-camera-retro text-amberwarm-400"></i>
-                    </button>
-                </div>
-            </section>
-        </section>
-
-        <!-- =========================================================
-             TAB 2: PHOTOGRAPHY (All Sorted Categories, No Numbers/Blurbs)
-             ========================================================= -->
-        <section id="tab-photography" class="tab-panel">
-            <div class="py-12 md:py-20 px-4 md:px-12 max-w-7xl mx-auto">
-                <!-- Gallery Header -->
-                <div class="text-center max-w-2xl mx-auto mb-12">
-                    <span class="text-[11px] uppercase tracking-[0.32em] text-moss-400 block mb-3">Visual Archive</span>
-                    <h1 class="text-4xl md:text-6xl font-serif text-parchment mb-6">
-                        Through the <span class="italic text-amberwarm-300">Lens</span>
-                    </h1>
-
-                    <!-- Interactive Category Filter Pills -->
-                    <div id="photoFilterBar" class="flex flex-wrap justify-center gap-2.5 mt-6">
-                        <button onclick="filterPhotography('all')" data-filter="all" data-cursor="interactive" class="filter-pill px-5 py-2 rounded-full text-xs uppercase tracking-[0.18em] border transition-all duration-300 bg-parchment text-forest-950 border-parchment">
-                            All
+                <!-- Bottom Bar: Direct Collection Links & Playground Controls -->
+                <div class="relative z-30 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-vellum/10">
+                    <div class="flex flex-wrap justify-center gap-2 sm:gap-3 text-[11px] uppercase tracking-[0.16em]">
+                        <button onclick="openCategory('street')" data-cursor="link" class="px-3.5 py-1.5 rounded-full border border-vellum/20 bg-ink-900/75 backdrop-blur-md text-vellum/85 hover:border-ochre hover:text-ochre transition-colors">
+                            Street &amp; People
                         </button>
-                        <button onclick="filterPhotography('wildlife')" data-filter="wildlife" data-cursor="interactive" class="filter-pill px-5 py-2 rounded-full text-xs uppercase tracking-[0.18em] border transition-all duration-300 border-parchment/20 text-parchment/75 hover:border-moss-400 hover:text-parchment">
-                            Wildlife &amp; Botanicals
+                        <button onclick="openCategory('wildlife')" data-cursor="link" class="px-3.5 py-1.5 rounded-full border border-vellum/20 bg-ink-900/75 backdrop-blur-md text-vellum/85 hover:border-ochre hover:text-ochre transition-colors">
+                            Wildlife &amp; Nature
                         </button>
-                        <button onclick="filterPhotography('street')" data-filter="street" data-cursor="interactive" class="filter-pill px-5 py-2 rounded-full text-xs uppercase tracking-[0.18em] border transition-all duration-300 border-parchment/20 text-parchment/75 hover:border-moss-400 hover:text-parchment">
-                            Street &amp; Portraits
-                        </button>
-                        <button onclick="filterPhotography('mobile')" data-filter="mobile" data-cursor="interactive" class="filter-pill px-5 py-2 rounded-full text-xs uppercase tracking-[0.18em] border transition-all duration-300 border-parchment/20 text-parchment/75 hover:border-moss-400 hover:text-parchment">
+                        <button onclick="openCategory('mobile')" data-cursor="link" class="px-3.5 py-1.5 rounded-full border border-vellum/20 bg-ink-900/75 backdrop-blur-md text-vellum/85 hover:border-ochre hover:text-ochre transition-colors">
                             Mobile Photography
                         </button>
+                        <button onclick="openCategory('motion')" data-cursor="link" class="px-3.5 py-1.5 rounded-full border border-vellum/20 bg-ink-900/75 backdrop-blur-md text-vellum/85 hover:border-sage hover:text-sage transition-colors">
+                            Motion &amp; Edit
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em]">
+                        <button onclick="scatterRandomBurst()" data-cursor="link" class="px-3 py-1.5 rounded-full border border-vellum/15 bg-ink-900/70 text-vellum/75 hover:text-ochre hover:border-ochre transition-colors">
+                            Shuffle
+                        </button>
+                        <button id="trailToggleBtn" onclick="toggleTrailPause()" data-cursor="link" class="hidden md:inline-flex px-3 py-1.5 rounded-full border border-vellum/15 bg-ink-900/70 text-vellum/75 hover:text-sage hover:border-sage transition-colors">
+                            Freeze
+                        </button>
+                        <button onclick="clearTrail()" data-cursor="link" class="px-3 py-1.5 rounded-full border border-vellum/15 bg-ink-900/70 text-vellum/75 hover:text-vermilion hover:border-vermilion transition-colors">
+                            Clear
+                        </button>
                     </div>
                 </div>
-
-                <!-- Dynamic Categorized Masonry Container -->
-                <div id="photographySections" class="space-y-20"></div>
             </div>
         </section>
 
-        <!-- =========================================================
-             TAB 3: MOTION & DIRECTION
-             ========================================================= -->
-        <section id="tab-motion-and-direction" class="tab-panel">
-            <div class="py-12 md:py-20 px-4 md:px-12 max-w-7xl mx-auto">
-                <div class="text-center mb-16">
-                    <h2 class="text-4xl md:text-6xl font-serif text-parchment">Motion &amp; Direction</h2>
+        <!-- =====================================================
+             VIEW 2: PORTFOLIO (4 Sections, Editorial Uncropped Layouts)
+             ===================================================== -->
+        <section id="view-portfolio" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 md:px-10 py-12 md:py-16">
+
+                <!-- Portfolio Section Switcher -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-12 border-b border-vellum/10">
+                    <h2 id="portfolioTitle" class="font-serif text-4xl md:text-6xl text-vellum tracking-tight">
+                        Street &amp; <span class="italic text-ochre">People</span>
+                    </h2>
+
+                    <div class="flex flex-wrap gap-2 text-[11px] uppercase tracking-[0.18em]">
+                        <button onclick="openCategory('street')" data-cat-btn="street" data-cursor="link" class="cat-tab px-4 py-2 rounded-full border transition-all">
+                            Street &amp; People
+                        </button>
+                        <button onclick="openCategory('wildlife')" data-cat-btn="wildlife" data-cursor="link" class="cat-tab px-4 py-2 rounded-full border transition-all">
+                            Wildlife &amp; Nature
+                        </button>
+                        <button onclick="openCategory('mobile')" data-cat-btn="mobile" data-cursor="link" class="cat-tab px-4 py-2 rounded-full border transition-all">
+                            Mobile Photography
+                        </button>
+                        <button onclick="openCategory('motion')" data-cat-btn="motion" data-cursor="link" class="cat-tab px-4 py-2 rounded-full border transition-all">
+                            Motion &amp; Edit
+                        </button>
+                    </div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                    <!-- India in Motion (Local Video) -->
-                    <div class="lg:col-span-2 reveal-item">
-                        <span class="text-[10px] uppercase tracking-[0.25em] text-moss-400 block mb-1.5">
-                            Travel &amp; Motion Film
-                        </span>
-                        <h3 class="text-2xl md:text-3xl font-serif text-parchment mb-3">
-                            India in Motion
-                        </h3>
-                        <div onclick="openLocalVideoTheater('video/India in motion.mp4')"
-                             data-cursor="video"
-                             class="tilt-card group relative aspect-video overflow-hidden rounded-sm border border-parchment/15 bg-forest-900 shadow-2xl">
-                            <video
-                                src="video/India in motion.mp4#t=2"
-                                preload="metadata"
-                                muted
-                                loop
-                                playsinline
-                                class="india-preview-video absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
-                            </video>
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent group-hover:bg-black/20 transition"></div>
-                            <div class="absolute inset-0 flex items-center justify-center">
-                                <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-parchment/90 text-forest-950 flex items-center justify-center shadow-2xl transition duration-300 group-hover:scale-110 group-hover:bg-amberwarm-300">
-                                    <i class="fa-solid fa-play text-xl md:text-2xl ml-1"></i>
-                                </div>
-                            </div>
+                <!-- Dynamic Editorial Gallery / Motion Container -->
+                <div id="portfolioCanvas"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 3: ABOUT (Minimal, Honest, Placeholder Ready)
+             ===================================================== -->
+        <section id="view-about" class="page-view">
+            <div class="max-w-5xl mx-auto px-4 md:px-10 py-14 md:py-24">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-start">
+
+                    <!-- Asymmetric Tactile Portrait Frame from Real Portfolio -->
+                    <div class="md:col-span-5 reveal-node">
+                        <div class="editorial-frame p-2.5 bg-ink-900 -rotate-1 hover:rotate-0 transition-transform duration-500">
+                            <img src="photography/mobile photography/108 moon-20.png" alt="Field frame by Akanksha Priya" class="is-loaded">
                         </div>
                     </div>
 
-                    <!-- Promo -->
-                    <div class="reveal-item">
-                        <span class="text-[10px] uppercase tracking-[0.25em] text-moss-400 block mb-1.5">
-                            Promotional Media
-                        </span>
-                        <h3 class="text-xl md:text-2xl font-serif text-parchment mb-2">
-                            Cinematic Previews (PROMO LCA 2025)
-                        </h3>
-                        <p class="text-xs text-parchment/65 font-light mb-6 leading-relaxed">
-                            A rhythmic and high-energy musical promotional showcase built on core themes of personal adventure,
-                            timing, companionship, and celestial wonders.
-                        </p>
-                        <div onclick="openVideoTheater('ROGhgz8qKb0')"
-                             data-cursor="video"
-                             class="tilt-card group relative aspect-video overflow-hidden rounded-sm border border-parchment/10 bg-forest-900 shadow-2xl">
-                            <img
-                                src="https://img.youtube.com/vi/ROGhgz8qKb0/hqdefault.jpg"
-                                alt="PROMO LCA 2025"
-                                loading="lazy"
-                                class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
-                            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition"></div>
-                            <div class="absolute inset-0 flex items-center justify-center">
-                                <div class="rounded-full bg-red-600/95 p-4 shadow-xl transition duration-300 group-hover:scale-110 group-hover:bg-red-700">
-                                    <i class="fa-brands fa-youtube text-3xl text-white"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <!-- Minimal Bio + Clean Replaceable Placeholder -->
+                    <div class="md:col-span-7 space-y-6 reveal-node">
+                        <h2 class="font-serif text-4xl md:text-6xl text-vellum leading-tight">
+                            Akanksha <span class="italic text-sage">Priya</span>
+                        </h2>
 
-                    <!-- Short Film -->
-                    <div class="reveal-item">
-                        <span class="text-[10px] uppercase tracking-[0.25em] text-moss-400 block mb-1.5">
-                            Independent Film Production
-                        </span>
-                        <h3 class="text-xl md:text-2xl font-serif text-parchment mb-2">
-                            KHEL — Short Film
-                        </h3>
-                        <p class="text-xs text-parchment/65 font-light mb-6 leading-relaxed">
-                            An emotional narrative exploring sports, perseverance, trust, competition, and friendship.
-                            Roles: Director, Cinematographer, Editor.
+                        <p class="text-base md:text-lg text-vellum/85 font-light leading-relaxed">
+                            Visual work across street, wildlife, nature, mobile photography, and moving image—filming, direction, and video editing.
                         </p>
-                        <div onclick="openVideoTheater('i1T090PPQ9Q')"
-                             data-cursor="video"
-                             class="tilt-card group relative aspect-video overflow-hidden rounded-sm border border-parchment/10 bg-forest-900 shadow-2xl">
-                            <img
-                                src="https://img.youtube.com/vi/i1T090PPQ9Q/hqdefault.jpg"
-                                alt="KHEL Short Film"
-                                loading="lazy"
-                                class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
-                            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition"></div>
-                            <div class="absolute inset-0 flex items-center justify-center">
-                                <div class="rounded-full bg-red-600/95 p-4 shadow-xl transition duration-300 group-hover:scale-110 group-hover:bg-red-700">
-                                    <i class="fa-brands fa-youtube text-3xl text-white"></i>
-                                </div>
-                            </div>
+
+                        <!-- REPLACEABLE PLACEHOLDER: Edit the paragraph below with your own personal statement -->
+                        <div class="border-l-2 border-ochre/60 pl-5 py-1 text-sm md:text-base text-vellum/65 italic leading-relaxed">
+                            [Placeholder: Add a short personal note here about how you approach photography, the places or subjects you gravitate toward, and your filmmaking practice.]
+                        </div>
+
+                        <div class="pt-4 flex flex-wrap gap-3 text-xs uppercase tracking-[0.18em]">
+                            <button onclick="openCategory('street')" data-cursor="link" class="px-4 py-2 rounded-full border border-vellum/20 hover:border-ochre hover:text-ochre transition-colors">Street &amp; People</button>
+                            <button onclick="openCategory('wildlife')" data-cursor="link" class="px-4 py-2 rounded-full border border-vellum/20 hover:border-ochre hover:text-ochre transition-colors">Wildlife &amp; Nature</button>
+                            <button onclick="openCategory('mobile')" data-cursor="link" class="px-4 py-2 rounded-full border border-vellum/20 hover:border-ochre hover:text-ochre transition-colors">Mobile Photography</button>
+                            <button onclick="openCategory('motion')" data-cursor="link" class="px-4 py-2 rounded-full border border-vellum/20 hover:border-sage hover:text-sage transition-colors">Motion &amp; Edit</button>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-    </div>
+        <!-- =====================================================
+             VIEW 4: CONTACT (Playful Postcard Dispatch Interaction)
+             ===================================================== -->
+        <section id="view-contact" class="page-view">
+            <div class="max-w-5xl mx-auto px-4 md:px-10 py-14 md:py-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
-    <!-- Footer (Location removed, Email updated to akanshap033@gmail.com) -->
-    <footer class="relative z-10 bg-forest-950/90 py-16 border-t border-parchment/10 text-center w-full max-w-full overflow-hidden">
-        <div class="max-w-4xl mx-auto px-4">
-            <h2 class="text-xl font-serif text-parchment tracking-[0.2em] mb-6">AKANKSHA PRIYA</h2>
+                    <!-- Left: Direct Signal & One-Click Copy Stamp -->
+                    <div class="lg:col-span-5 space-y-6 reveal-node">
+                        <h2 class="font-serif text-4xl md:text-6xl text-vellum">
+                            Send a <span class="italic text-ochre">Signal</span>
+                        </h2>
 
-            <div class="flex flex-wrap justify-center gap-6 text-xs text-parchment/65 mb-8 font-light max-w-full">
-                <a href="mailto:akanshap033@gmail.com" data-cursor="interactive" class="hover:text-amberwarm-300 transition-colors break-all inline-block">
-                    <i class="fa-regular fa-envelope mr-2 text-moss-400"></i>akanshap033@gmail.com
-                </a>
-                <a href="tel:+918540916141" data-cursor="interactive" class="hover:text-amberwarm-300 transition-colors break-all inline-block">
-                    <i class="fa-solid fa-phone mr-2 text-moss-400"></i>+91 8540916141
-                </a>
-                <a href="https://www.linkedin.com/in/akanksha-priya-46048a3b3/" target="_blank" rel="noopener noreferrer" data-cursor="interactive" class="hover:text-amberwarm-300 transition-colors inline-block">
-                    <i class="fa-brands fa-linkedin-in mr-2 text-moss-400"></i>LinkedIn
-                </a>
-                <a href="https://github.com/akp2305" target="_blank" rel="noopener noreferrer" data-cursor="interactive" class="hover:text-amberwarm-300 transition-colors inline-block">
-                    <i class="fa-brands fa-github mr-2 text-moss-400"></i>GitHub
-                </a>
+                        <div class="space-y-4 pt-2 text-sm">
+                            <div class="flex flex-wrap items-center gap-3">
+                                <a href="mailto:akanshap033@gmail.com" data-cursor="link" class="text-vellum hover:text-ochre transition-colors break-all">
+                                    akanshap033@gmail.com
+                                </a>
+                                <button id="copyEmailBtn" onclick="copyEmail()" data-cursor="link" class="px-3 py-1 rounded-full border border-vellum/20 text-[10px] uppercase tracking-[0.18em] text-vellum/75 hover:border-sage hover:text-sage transition-colors">
+                                    Copy
+                                </button>
+                            </div>
+
+                            <div>
+                                <a href="tel:+918540916141" data-cursor="link" class="text-vellum/80 hover:text-ochre transition-colors">
+                                    +91 8540916141
+                                </a>
+                            </div>
+
+                            <div class="flex gap-5 pt-2 text-xs uppercase tracking-[0.18em] text-vellum/70">
+                                <a href="https://www.linkedin.com/in/akanksha-priya-46048a3b3/" target="_blank" rel="noopener noreferrer" data-cursor="link" class="hover:text-ochre transition-colors">LinkedIn</a>
+                                <a href="https://github.com/akp2305" target="_blank" rel="noopener noreferrer" data-cursor="link" class="hover:text-ochre transition-colors">GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Tactile Interactive Postcard Composer -->
+                    <div class="lg:col-span-7 reveal-node">
+                        <div class="bg-ink-900/90 border border-vellum/15 rounded-sm p-6 md:p-8 shadow-2xl relative overflow-hidden">
+                            <!-- Postage Stamp Visual -->
+                            <div class="flex items-start justify-between gap-4 pb-6 mb-6 border-b border-dashed border-vellum/15">
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="text-[10px] uppercase tracking-[0.2em] text-vellum/50 w-full mb-1">Topic</span>
+                                    <button type="button" onclick="selectStamp(this, 'Photography')" data-cursor="link" class="stamp-btn px-3 py-1 rounded-sm border border-ochre bg-ochre/15 text-ochre text-[11px] uppercase tracking-[0.16em]">Photography</button>
+                                    <button type="button" onclick="selectStamp(this, 'Motion & Edit')" data-cursor="link" class="stamp-btn px-3 py-1 rounded-sm border border-vellum/20 text-vellum/70 text-[11px] uppercase tracking-[0.16em] hover:border-vellum/50">Motion &amp; Edit</button>
+                                    <button type="button" onclick="selectStamp(this, 'Collaboration')" data-cursor="link" class="stamp-btn px-3 py-1 rounded-sm border border-vellum/20 text-vellum/70 text-[11px] uppercase tracking-[0.16em] hover:border-vellum/50">Collaboration</button>
+                                </div>
+
+                                <div id="postageStamp" class="shrink-0 w-16 h-20 border border-dashed border-ochre/60 rounded-sm flex flex-col items-center justify-center text-ochre/85 rotate-3 select-none">
+                                    <svg viewBox="0 0 32 32" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.2">
+                                        <circle cx="16" cy="16" r="10"/>
+                                        <circle cx="16" cy="16" r="3"/>
+                                    </svg>
+                                    <span class="text-[8px] uppercase tracking-[0.2em] mt-1">Post</span>
+                                </div>
+                            </div>
+
+                            <form onsubmit="dispatchPostcard(event)" class="space-y-4">
+                                <div>
+                                    <input id="postcardName" type="text" required placeholder="Your name" class="w-full bg-transparent border-b border-vellum/20 focus:border-ochre py-2.5 text-sm text-vellum placeholder:text-vellum/35 focus:outline-none transition-colors">
+                                </div>
+                                <div>
+                                    <textarea id="postcardNote" rows="4" required placeholder="Write a note..." class="w-full bg-transparent border-b border-vellum/20 focus:border-ochre py-2.5 text-sm text-vellum placeholder:text-vellum/35 focus:outline-none transition-colors resize-none"></textarea>
+                                </div>
+                                <div class="pt-3 flex items-center justify-between gap-4">
+                                    <span id="dispatchStatus" class="text-xs text-sage"></span>
+                                    <button type="submit" data-cursor="link" class="px-6 py-2.5 rounded-full bg-vellum text-ink-950 text-xs uppercase tracking-[0.2em] font-medium hover:bg-ochre transition-colors">
+                                        Open in Mail
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <p class="text-[11px] text-parchment/40 tracking-[0.22em] uppercase">&copy; 2026 Akanksha Priya.</p>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="relative z-10 border-t border-vellum/10 py-10 px-4 md:px-10 mt-10">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-vellum/55">
+            <span class="font-serif text-sm text-vellum/80">Akanksha Priya</span>
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="mailto:akanshap033@gmail.com" data-cursor="link" class="hover:text-ochre transition-colors">akanshap033@gmail.com</a>
+                <a href="https://www.linkedin.com/in/akanksha-priya-46048a3b3/" target="_blank" rel="noopener noreferrer" data-cursor="link" class="hover:text-ochre transition-colors">LinkedIn</a>
+                <a href="https://github.com/akp2305" target="_blank" rel="noopener noreferrer" data-cursor="link" class="hover:text-ochre transition-colors">GitHub</a>
+            </div>
         </div>
     </footer>
 
-    <!-- CINEMA THEATER POPUP (Supports Both YouTube Embeds & Local MP4 Video) -->
-    <div id="videoTheaterModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/95 backdrop-blur-xl transition-all duration-300">
-        <button onclick="closeVideoTheater()" data-cursor="interactive" aria-label="Close video player" class="absolute top-4 right-4 text-parchment/70 hover:text-parchment text-xl z-50 bg-forest-900/80 w-11 h-11 rounded-full flex items-center justify-center border border-parchment/15 transition-colors">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-        <div class="w-full max-w-5xl aspect-video bg-forest-950 border border-parchment/15 rounded-sm overflow-hidden shadow-2xl relative">
-            <iframe id="theaterIframe" class="hidden absolute inset-0 w-full h-full" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-            <video id="theaterLocalVideo" class="hidden absolute inset-0 w-full h-full object-contain bg-black" controls playsinline></video>
-        </div>
-    </div>
-
-    <!-- LIGHTBOX IMAGE THEATER POPUP (With Next / Prev & Keyboard Controls) -->
-    <div id="imageTheaterModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/95 backdrop-blur-xl transition-all duration-300">
-        <button onclick="closeImageTheater()" data-cursor="interactive" aria-label="Close lightbox" class="absolute top-4 right-4 text-parchment/75 hover:text-parchment text-xl z-50 bg-forest-900/80 w-11 h-11 rounded-full flex items-center justify-center border border-parchment/15 transition-colors shadow-lg">
+    <!-- IMAGE LIGHTBOX MODAL (Original Aspect Ratio, Prev/Next, Collection Jump) -->
+    <div id="imageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-950/95 backdrop-blur-xl">
+        <button onclick="closeImageModal()" data-cursor="link" aria-label="Close" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-ink-900 border border-vellum/20 text-vellum/80 hover:text-ochre flex items-center justify-center transition-colors z-50">
             <i class="fa-solid fa-xmark"></i>
         </button>
 
-        <button onclick="stepImageTheater(-1)" data-cursor="interactive" aria-label="Previous photograph" class="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 text-parchment/75 hover:text-amberwarm-300 z-50 bg-forest-900/70 hover:bg-forest-900 w-11 h-11 rounded-full flex items-center justify-center border border-parchment/15 transition-all">
+        <button onclick="stepImageModal(-1)" data-cursor="link" aria-label="Previous" class="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-ink-900/80 border border-vellum/15 text-vellum/80 hover:text-ochre flex items-center justify-center transition-colors z-50">
             <i class="fa-solid fa-chevron-left"></i>
         </button>
 
-        <div class="max-w-full max-h-[calc(100svh-4rem)] flex items-center justify-center p-2 relative">
-            <img id="theaterImage" class="max-w-full max-h-[calc(100svh-5.5rem)] object-contain rounded-sm shadow-2xl border border-parchment/10 transition-transform duration-300" src="" alt="Photograph">
+        <div class="flex flex-col items-center gap-4 max-w-full max-h-[calc(100svh-3rem)]">
+            <img id="modalImg" src="" alt="Portfolio photograph" class="max-w-full max-h-[calc(100svh-8.5rem)] w-auto h-auto object-contain rounded-sm border border-vellum/10 shadow-2xl">
+            <button id="modalCatJump" onclick="" data-cursor="link" class="hidden px-4 py-1.5 rounded-full border border-vellum/20 bg-ink-900/80 text-[11px] uppercase tracking-[0.18em] text-ochre hover:border-ochre transition-colors"></button>
         </div>
 
-        <button onclick="stepImageTheater(1)" data-cursor="interactive" aria-label="Next photograph" class="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 text-parchment/75 hover:text-amberwarm-300 z-50 bg-forest-900/70 hover:bg-forest-900 w-11 h-11 rounded-full flex items-center justify-center border border-parchment/15 transition-all">
+        <button onclick="stepImageModal(1)" data-cursor="link" aria-label="Next" class="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-ink-900/80 border border-vellum/15 text-vellum/80 hover:text-ochre flex items-center justify-center transition-colors z-50">
             <i class="fa-solid fa-chevron-right"></i>
         </button>
     </div>
 
+    <!-- VIDEO THEATER MODAL (YouTube + Local MP4) -->
+    <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-950/95 backdrop-blur-xl">
+        <button onclick="closeVideoModal()" data-cursor="link" aria-label="Close video" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-ink-900 border border-vellum/20 text-vellum/80 hover:text-ochre flex items-center justify-center transition-colors z-50">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="w-full max-w-5xl aspect-video bg-black border border-vellum/15 rounded-sm overflow-hidden shadow-2xl relative">
+            <iframe id="modalIframe" class="hidden absolute inset-0 w-full h-full" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            <video id="modalLocalVideo" class="hidden absolute inset-0 w-full h-full object-contain bg-black" controls playsinline></video>
+        </div>
+    </div>
+
     <script>
         // =========================================================
-        // PHOTOGRAPHY DATA (Sorted cleanly, zero titles/blurbs/numbers)
+        // PORTFOLIO ASSETS (Preserving 100% of Real Photos & Videos)
         // =========================================================
-        const HOME_HIGHLIGHTS = [
-            { src: 'photography/wildlife/108 moon-24.png', category: 'wildlife' },
-            { src: 'photography/mobile photography/108 moon-8.png', category: 'mobile' },
-            { src: 'photography/wildlife/108 moon-3.png', category: 'wildlife' },
-            { src: 'photography/street/Street 1-2.png', category: 'street' },
-            { src: 'photography/mobile photography/108 moon-20.png', category: 'mobile' },
-            { src: 'photography/wildlife/108 moon-10.png', category: 'wildlife' },
-            { src: 'photography/wildlife/108 moon-12.png', category: 'wildlife' },
-            { src: 'photography/wildlife/108 moon-31.png', category: 'wildlife' },
-            { src: 'photography/mobile photography/108 moon-9.png', category: 'mobile' }
-        ];
-
-        const PHOTO_COLLECTIONS = [
-            {
-                id: 'wildlife',
-                heading: 'Wildlife & Botanicals',
+        const CATEGORIES = {
+            street: {
+                label: 'Street & People',
+                titleHtml: 'Street &amp; <span class="italic text-ochre">People</span>',
+                // Asymmetric editorial span sequence (all images remain uncropped via w-full h-auto)
                 photos: [
-                    'photography/wildlife/108 moon-3.png',
-                    'photography/wildlife/108 moon-24.png',
-                    'photography/wildlife/108 moon-10.png',
-                    'photography/wildlife/108 moon-11.png',
-                    'photography/wildlife/108 moon-12.png',
-                    'photography/wildlife/108 moon-21.png',
-                    'photography/wildlife/108 moon-22.png',
-                    'photography/wildlife/108 moon-14.png',
-                    'photography/wildlife/108 moon-31.png',
-                    'photography/wildlife/108 moon-5.png',
-                    'photography/wildlife/108 moon-23.png',
-                    'photography/wildlife/108 moon-26.png',
-                    'photography/wildlife/108 moon-13.png',
-                    'photography/wildlife/108 moon-15.png',
-                    'photography/wildlife/108 moon-4.png',
-                    'photography/wildlife/108 moon-27.png',
-                    'photography/wildlife/108 moon-28.png',
-                    'photography/wildlife/108 moon-29.png'
+                    { src: 'photography/street/Street 1-2.png', span: 'md:col-span-8' },
+                    { src: 'photography/street/108 moon-25.png', span: 'md:col-span-4 md:mt-14' },
+                    { src: 'photography/street/108 moon.png', span: 'md:col-span-5 md:mt-8' },
+                    { src: 'photography/street/108 moon-19.png', span: 'md:col-span-7' },
+                    { src: 'photography/street/Street 1-3.png', span: 'md:col-span-6' },
+                    { src: 'photography/street/Street 1-4.png', span: 'md:col-span-6 md:mt-10' }
                 ]
             },
-            {
-                id: 'street',
-                heading: 'Street & Portraits',
+            wildlife: {
+                label: 'Wildlife & Nature',
+                titleHtml: 'Wildlife &amp; <span class="italic text-sage">Nature</span>',
                 photos: [
-                    'photography/street/Street 1-2.png',
-                    'photography/108 moon-25.png',
-                    'photography/street/108 moon.png',
-                    'photography/108 moon-19.png',
-                    'photography/street/Street 1-3.png',
-                    'photography/street/Street 1-4.png'
+                    { src: 'photography/wildlife/108 moon-24.png', span: 'md:col-span-5' },
+                    { src: 'photography/wildlife/108 moon-3.png', span: 'md:col-span-7 md:mt-12' },
+                    { src: 'photography/wildlife/108 moon-10.png', span: 'md:col-span-7' },
+                    { src: 'photography/wildlife/108 moon-11.png', span: 'md:col-span-5 md:mt-10' },
+                    { src: 'photography/wildlife/108 moon-12.png', span: 'md:col-span-4' },
+                    { src: 'photography/wildlife/108 moon-21.png', span: 'md:col-span-8 md:mt-8' },
+                    { src: 'photography/wildlife/108 moon-31.png', span: 'md:col-span-6 md:mt-8' },
+                    { src: 'photography/wildlife/108 moon-23.png', span: 'md:col-span-6' },
+                    { src: 'photography/wildlife/108 moon-22.png', span: 'md:col-span-7' },
+                    { src: 'photography/wildlife/108 moon-14.png', span: 'md:col-span-5 md:mt-12' },
+                    { src: 'photography/wildlife/108 moon-5.png', span: 'md:col-span-8' },
+                    { src: 'photography/wildlife/108 moon-26.png', span: 'md:col-span-4 md:mt-10' },
+                    { src: 'photography/wildlife/108 moon-13.png', span: 'md:col-span-4' },
+                    { src: 'photography/wildlife/108 moon-27.png', span: 'md:col-span-8 md:mt-6' },
+                    { src: 'photography/wildlife/108 moon-15.png', span: 'md:col-span-5 md:mt-10' },
+                    { src: 'photography/wildlife/108 moon-4.png', span: 'md:col-span-7' },
+                    { src: 'photography/wildlife/108 moon-28.png', span: 'md:col-span-6' },
+                    { src: 'photography/wildlife/108 moon-29.png', span: 'md:col-span-6 md:mt-10' }
                 ]
             },
-            {
-                id: 'mobile',
-                heading: 'Mobile Photography',
+            mobile: {
+                label: 'Mobile Photography',
+                titleHtml: 'Mobile <span class="italic text-vermilion">Photography</span>',
                 photos: [
-                    'photography/mobile photography/108 moon-8.png',
-                    'photography/mobile photography/108 moon-20.png',
-                    'photography/mobile photography/108 moon-17.png',
-                    'photography/mobile photography/108 moon-9.png',
-                    'photography/mobile photography/108 moon-18.png',
-                    'photography/mobile photography/108 moon-7.png',
-                    'photography/mobile photography/108 moon-16.png',
-                    'photography/mobile photography/108 moon-6.png'
+                    { src: 'photography/mobile photography/108 moon-8.png', span: 'md:col-span-8' },
+                    { src: 'photography/mobile photography/108 moon-20.png', span: 'md:col-span-4 md:mt-10' },
+                    { src: 'photography/mobile photography/108 moon-17.png', span: 'md:col-span-5 md:mt-8' },
+                    { src: 'photography/mobile photography/108 moon-9.png', span: 'md:col-span-7' },
+                    { src: 'photography/mobile photography/108 moon-18.png', span: 'md:col-span-10 md:col-start-2' },
+                    { src: 'photography/mobile photography/108 moon-7.png', span: 'md:col-span-7' },
+                    { src: 'photography/mobile photography/108 moon-16.png', span: 'md:col-span-5 md:mt-12' },
+                    { src: 'photography/mobile photography/108 moon-6.png', span: 'md:col-span-9 md:col-start-3' }
+                ]
+            },
+            motion: {
+                label: 'Motion & Edit',
+                titleHtml: 'Motion &amp; <span class="italic text-ochre">Edit</span>',
+                videos: [
+                    {
+                        type: 'local',
+                        src: 'video/India in motion.mp4',
+                        title: 'India in Motion',
+                        meta: 'Filming &amp; Edit'
+                    },
+                    {
+                        type: 'youtube',
+                        id: 'ROGhgz8qKb0',
+                        title: 'PROMO LCA 2025',
+                        meta: 'Promotional Media'
+                    },
+                    {
+                        type: 'youtube',
+                        id: 'i1T090PPQ9Q',
+                        title: 'KHEL — Short Film',
+                        meta: 'Director, Cinematographer, Editor'
+                    }
                 ]
             }
-        ];
-
-        // =========================================================
-        // RENDER CURATED HOME GRID & FULL PHOTOGRAPHY GALLERY
-        // =========================================================
-        function createPhotoCard(src, listRef, index) {
-            const card = document.createElement('div');
-            card.className = 'photo-card break-inside-avoid mb-5 reveal-item';
-            card.setAttribute('data-cursor', 'photo');
-
-            const frame = document.createElement('div');
-            frame.className = 'viewfinder-corners relative w-full overflow-hidden';
-
-            const img = document.createElement('img');
-            img.src = src;
-            img.alt = 'Photograph by Akanksha Priya';
-            img.loading = 'lazy';
-            img.className = 'w-full h-auto block object-cover';
-
-            frame.appendChild(img);
-            card.appendChild(frame);
-            card.addEventListener('click', () => openImageTheater(listRef, index));
-            return card;
-        }
-
-        function renderHomeHighlights() {
-            const container = document.getElementById('homeCuratedGrid');
-            container.innerHTML = '';
-            const homeList = HOME_HIGHLIGHTS.map(item => item.src);
-            homeList.forEach((src, idx) => {
-                container.appendChild(createPhotoCard(src, homeList, idx));
-            });
-        }
-
-        let currentPhotoFilter = 'all';
-
-        function renderPhotography(filterId = 'all') {
-            currentPhotoFilter = filterId;
-            const container = document.getElementById('photographySections');
-            container.innerHTML = '';
-
-            const collectionsToShow = filterId === 'all'
-                ? PHOTO_COLLECTIONS
-                : PHOTO_COLLECTIONS.filter(col => col.id === filterId);
-
-            // Build combined list for seamless lightbox prev/next across visible photos
-            const activePhotoList = collectionsToShow.flatMap(col => col.photos);
-            let globalIdx = 0;
-
-            collectionsToShow.forEach(col => {
-                const sectionBlock = document.createElement('div');
-                sectionBlock.className = 'space-y-8';
-
-                const header = document.createElement('div');
-                header.className = 'flex items-center gap-4 border-b border-parchment/10 pb-4 reveal-item';
-                header.innerHTML = `
-                    <span class="w-2 h-2 rounded-full bg-amberwarm-400/80"></span>
-                    <h2 class="text-2xl md:text-3xl font-serif text-parchment tracking-wide">${col.heading}</h2>
-                `;
-                sectionBlock.appendChild(header);
-
-                const masonry = document.createElement('div');
-                masonry.className = 'columns-1 sm:columns-2 lg:columns-3 gap-5';
-
-                col.photos.forEach(src => {
-                    const idxForClick = globalIdx++;
-                    masonry.appendChild(createPhotoCard(src, activePhotoList, idxForClick));
-                });
-
-                sectionBlock.appendChild(masonry);
-                container.appendChild(sectionBlock);
-            });
-
-            observeRevealItems();
-        }
-
-        function filterPhotography(filterId) {
-            document.querySelectorAll('.filter-pill').forEach(btn => {
-                const active = btn.getAttribute('data-filter') === filterId;
-                if (active) {
-                    btn.className = 'filter-pill px-5 py-2 rounded-full text-xs uppercase tracking-[0.18em] border transition-all duration-300 bg-parchment text-forest-950 border-parchment';
-                } else {
-                    btn.className = 'filter-pill px-5 py-2 rounded-full text-xs uppercase tracking-[0.18em] border transition-all duration-300 border-parchment/20 text-parchment/75 hover:border-moss-400 hover:text-parchment';
-                }
-            });
-            renderPhotography(filterId);
-        }
-
-        // =========================================================
-        // TAB NAVIGATION (Home / Photography / Motion & Direction)
-        // =========================================================
-        const TAB_LABELS = {
-            'home': 'Home',
-            'photography': 'Photography',
-            'motion-and-direction': 'Motion & Direction'
         };
 
-        function switchTab(tabId, updateHash = true) {
-            if (!TAB_LABELS[tabId]) tabId = 'home';
-
-            document.querySelectorAll('.tab-panel').forEach(panel => {
-                panel.classList.remove('active');
-            });
-            const target = document.getElementById(`tab-${tabId}`);
-            if (target) target.classList.add('active');
-
-            document.querySelectorAll('[data-tab-btn]').forEach(btn => {
-                btn.classList.toggle('is-active', btn.getAttribute('data-tab-btn') === tabId);
-            });
-
-            const mobileLabel = document.getElementById('mobileActiveTabLabel');
-            if (mobileLabel) mobileLabel.textContent = TAB_LABELS[tabId];
-
-            if (updateHash) {
-                history.replaceState(null, '', `#${tabId}`);
-            }
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            setTimeout(observeRevealItems, 60);
-        }
-
-        function toggleMobileMenu(forceState) {
-            const menu = document.getElementById('mobileMenu');
-            if (typeof forceState === 'boolean') {
-                menu.classList.toggle('hidden', !forceState);
-            } else {
-                menu.classList.toggle('hidden');
-            }
-        }
+        // Thoughtful Homepage Deck: Balanced mix of Street, Wildlife, Nature & Mobile
+        const HOME_DECK = [
+            { src: 'photography/wildlife/108 moon-24.png', cat: 'wildlife', w: 205 },
+            { src: 'photography/street/Street 1-2.png', cat: 'street', w: 255 },
+            { src: 'photography/mobile photography/108 moon-8.png', cat: 'mobile', w: 280 },
+            { src: 'photography/wildlife/108 moon-3.png', cat: 'wildlife', w: 245 },
+            { src: 'photography/street/108 moon-25.png', cat: 'street', w: 230 },
+            { src: 'photography/mobile photography/108 moon-20.png', cat: 'mobile', w: 195 },
+            { src: 'photography/wildlife/108 moon-10.png', cat: 'wildlife', w: 245 },
+            { src: 'photography/street/108 moon.png', cat: 'street', w: 235 },
+            { src: 'photography/wildlife/108 moon-12.png', cat: 'wildlife', w: 190 },
+            { src: 'photography/mobile photography/108 moon-9.png', cat: 'mobile', w: 275 },
+            { src: 'photography/wildlife/108 moon-31.png', cat: 'wildlife', w: 240 },
+            { src: 'photography/street/108 moon-19.png', cat: 'street', w: 235 },
+            { src: 'photography/mobile photography/108 moon-17.png', cat: 'mobile', w: 240 },
+            { src: 'photography/wildlife/108 moon-21.png', cat: 'wildlife', w: 235 },
+            { src: 'photography/mobile photography/108 moon-18.png', cat: 'mobile', w: 270 },
+            { src: 'photography/wildlife/108 moon-14.png', cat: 'wildlife', w: 190 },
+            { src: 'photography/street/Street 1-3.png', cat: 'street', w: 240 },
+            { src: 'photography/mobile photography/108 moon-16.png', cat: 'mobile', w: 195 }
+        ];
 
         // =========================================================
-        // CINEMA VIDEO THEATER (YouTube + Local Video Support)
+        // PLAYFUL INTRO CURTAIN
         // =========================================================
-        const videoTheaterModal = document.getElementById('videoTheaterModal');
-        const theaterIframe = document.getElementById('theaterIframe');
-        const theaterLocalVideo = document.getElementById('theaterLocalVideo');
-
-        function openVideoTheater(youtubeId) {
-            theaterLocalVideo.pause();
-            theaterLocalVideo.src = '';
-            theaterLocalVideo.classList.add('hidden');
-
-            theaterIframe.src = `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&modestbranding=1&rel=0`;
-            theaterIframe.classList.remove('hidden');
-
-            videoTheaterModal.classList.remove('hidden');
-            videoTheaterModal.classList.add('flex');
-            document.body.classList.add('modal-open');
-        }
-
-        function openLocalVideoTheater(videoSrc) {
-            theaterIframe.src = '';
-            theaterIframe.classList.add('hidden');
-
-            theaterLocalVideo.src = videoSrc;
-            theaterLocalVideo.classList.remove('hidden');
-            theaterLocalVideo.currentTime = 0;
-            theaterLocalVideo.play().catch(() => {});
-
-            videoTheaterModal.classList.remove('hidden');
-            videoTheaterModal.classList.add('flex');
-            document.body.classList.add('modal-open');
-        }
-
-        function closeVideoTheater() {
-            videoTheaterModal.classList.add('hidden');
-            videoTheaterModal.classList.remove('flex');
-            theaterIframe.src = '';
-            theaterLocalVideo.pause();
-            theaterLocalVideo.src = '';
-            document.body.classList.remove('modal-open');
-        }
-
-        // Subtle live hover playback on the India in Motion card preview
-        document.querySelectorAll('.india-preview-video').forEach(vid => {
-            const wrapper = vid.parentElement;
-            wrapper.addEventListener('mouseenter', () => {
-                vid.play().catch(() => {});
-            });
-            wrapper.addEventListener('mouseleave', () => {
-                vid.pause();
-            });
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                document.getElementById('introCurtain').classList.add('is-done');
+            }, 580);
         });
 
         // =========================================================
-        // IMAGE LIGHTBOX WITH PREV/NEXT & KEYBOARD NAVIGATION
+        // VIEW & CATEGORY ROUTING
         // =========================================================
-        const imageTheaterModal = document.getElementById('imageTheaterModal');
-        const theaterImage = document.getElementById('theaterImage');
-        let activeGalleryList = [];
-        let activeGalleryIndex = 0;
+        let currentView = 'home';
+        let currentCategory = 'street';
+        const VIEW_LABELS = { home: 'Home', portfolio: 'Portfolio', about: 'About', contact: 'Contact' };
 
-        function openImageTheater(list, index) {
-            activeGalleryList = list;
-            activeGalleryIndex = index;
-            theaterImage.src = activeGalleryList[activeGalleryIndex];
-            imageTheaterModal.classList.remove('hidden');
-            imageTheaterModal.classList.add('flex');
+        function navigateTo(view, updateHash = true) {
+            if (!VIEW_LABELS[view]) view = 'home';
+            currentView = view;
+
+            document.querySelectorAll('.page-view').forEach(el => el.classList.remove('is-active'));
+            document.getElementById(`view-${view}`).classList.add('is-active');
+
+            document.querySelectorAll('[data-nav]').forEach(btn => {
+                btn.classList.toggle('is-active', btn.getAttribute('data-nav') === view);
+            });
+            document.getElementById('mobilePageLabel').textContent = VIEW_LABELS[view];
+
+            if (view === 'portfolio') {
+                renderCategory(currentCategory);
+            }
+
+            if (updateHash) {
+                const targetHash = view === 'portfolio' ? `#portfolio/${currentCategory}` : `#${view}`;
+                history.replaceState(null, '', targetHash);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(observeReveals, 50);
+        }
+
+        function openCategory(catKey) {
+            if (!CATEGORIES[catKey]) catKey = 'street';
+            currentCategory = catKey;
+            navigateTo('portfolio', false);
+            history.replaceState(null, '', `#portfolio/${catKey}`);
+            renderCategory(catKey);
+        }
+
+        function toggleMobileDrawer(force) {
+            const drawer = document.getElementById('mobileDrawer');
+            if (typeof force === 'boolean') {
+                drawer.classList.toggle('hidden', !force);
+            } else {
+                drawer.classList.toggle('hidden');
+            }
+        }
+
+        // =========================================================
+        // RENDER INTERNAL EDITORIAL PORTFOLIO (NO CURSOR TRAIL HERE)
+        // =========================================================
+        function renderCategory(catKey) {
+            const cat = CATEGORIES[catKey];
+            if (!cat) return;
+
+            document.getElementById('portfolioTitle').innerHTML = cat.titleHtml;
+            document.querySelectorAll('[data-cat-btn]').forEach(btn => {
+                const active = btn.getAttribute('data-cat-btn') === catKey;
+                btn.className = active
+                    ? 'cat-tab px-4 py-2 rounded-full border border-ochre bg-ochre text-ink-950 font-medium transition-all'
+                    : 'cat-tab px-4 py-2 rounded-full border border-vellum/20 text-vellum/75 hover:border-vellum/60 hover:text-vellum transition-all';
+            });
+
+            const canvas = document.getElementById('portfolioCanvas');
+            canvas.innerHTML = '';
+
+            if (catKey === 'motion') {
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10';
+
+                cat.videos.forEach((vid, i) => {
+                    const card = document.createElement('div');
+                    card.className = (i === 0 ? 'md:col-span-12' : 'md:col-span-6') + ' reveal-node space-y-3';
+
+                    const frame = document.createElement('div');
+                    frame.className = 'relative aspect-video overflow-hidden rounded-sm border border-vellum/15 bg-ink-900 shadow-2xl group';
+                    frame.setAttribute('data-cursor', 'video');
+
+                    if (vid.type === 'local') {
+                        frame.innerHTML = `
+                            <video src="${vid.src}#t=2" preload="metadata" muted loop playsinline class="local-preview absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"></video>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-16 h-16 rounded-full bg-vellum/90 text-ink-950 flex items-center justify-center shadow-xl group-hover:scale-110 group-hover:bg-ochre transition-all">
+                                    <i class="fa-solid fa-play ml-1"></i>
+                                </div>
+                            </div>
+                        `;
+                        frame.addEventListener('mouseenter', () => {
+                            const v = frame.querySelector('video');
+                            if (v) v.play().catch(() => {});
+                        });
+                        frame.addEventListener('mouseleave', () => {
+                            const v = frame.querySelector('video');
+                            if (v) v.pause();
+                        });
+                        frame.addEventListener('click', () => openVideoModal('local', vid.src));
+                    } else {
+                        frame.innerHTML = `
+                            <img src="https://img.youtube.com/vi/${vid.id}/hqdefault.jpg" alt="${vid.title}" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition-colors"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-14 h-14 rounded-full bg-vermilion/95 text-vellum flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-play ml-0.5"></i>
+                                </div>
+                            </div>
+                        `;
+                        frame.addEventListener('click', () => openVideoModal('youtube', vid.id));
+                    }
+
+                    const caption = document.createElement('div');
+                    caption.className = 'flex items-baseline justify-between gap-4 pt-1';
+                    caption.innerHTML = `
+                        <h3 class="font-serif text-xl md:text-2xl text-vellum">${vid.title}</h3>
+                        <span class="text-[11px] uppercase tracking-[0.18em] text-vellum/55">${vid.meta}</span>
+                    `;
+
+                    card.appendChild(frame);
+                    card.appendChild(caption);
+                    grid.appendChild(card);
+                });
+
+                canvas.appendChild(grid);
+            } else {
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-start';
+                const photoList = cat.photos.map(p => ({ src: p.src, cat: catKey }));
+
+                cat.photos.forEach((item, idx) => {
+                    const wrap = document.createElement('div');
+                    wrap.className = `${item.span} reveal-node`;
+
+                    const frame = document.createElement('div');
+                    frame.className = 'editorial-frame';
+                    frame.setAttribute('data-cursor', 'photo');
+
+                    const img = document.createElement('img');
+                    img.src = item.src;
+                    img.alt = cat.label;
+                    img.loading = 'lazy';
+                    if (img.complete) {
+                        img.classList.add('is-loaded');
+                    } else {
+                        img.addEventListener('load', () => img.classList.add('is-loaded'), { once: true });
+                    }
+
+                    frame.appendChild(img);
+                    frame.addEventListener('click', () => openImageModal(photoList, idx, false));
+                    wrap.appendChild(frame);
+                    grid.appendChild(wrap);
+                });
+
+                canvas.appendChild(grid);
+            }
+
+            setTimeout(observeReveals, 40);
+        }
+
+        // =========================================================
+        // HOMEPAGE CURSOR-FOLLOWING PHOTOGRAPHY PLAYGROUND (HOME ONLY)
+        // =========================================================
+        const homeStage = document.getElementById('homeStage');
+        const trailLayer = document.getElementById('trailLayer');
+        let shuffledDeck = [];
+        let deckPointer = 0;
+        let lastSpawnX = -999;
+        let lastSpawnY = -999;
+        let lastSpawnTime = 0;
+        let zCounter = 10;
+        let trailPaused = false;
+        const MAX_TRAIL_PRINTS = 8;
+
+        function refillDeck() {
+            shuffledDeck = [...HOME_DECK];
+            for (let i = shuffledDeck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffledDeck[i], shuffledDeck[j]] = [shuffledDeck[j], shuffledDeck[i]];
+            }
+            deckPointer = 0;
+        }
+        refillDeck();
+
+        function nextDeckItem() {
+            if (deckPointer >= shuffledDeck.length) refillDeck();
+            return shuffledDeck[deckPointer++];
+        }
+
+        function spawnPrintAt(x, y, vx = 0, vy = 0) {
+            if (currentView !== 'home') return;
+            const item = nextDeckItem();
+            const stageRect = homeStage.getBoundingClientRect();
+
+            const print = document.createElement('div');
+            print.className = 'trail-print';
+            print.setAttribute('data-cursor', 'photo');
+
+            const isSmallScreen = window.innerWidth < 768;
+            const width = isSmallScreen ? Math.round(item.w * 0.68) : item.w;
+            const rot = (Math.random() * 14 - 7).toFixed(2);
+            const jitterX = (Math.random() - 0.5) * 44;
+            const jitterY = (Math.random() - 0.5) * 34;
+
+            // Clamp comfortably inside stage bounds
+            const clampedX = Math.max(width * 0.52, Math.min(stageRect.width - width * 0.52, x + jitterX));
+            const clampedY = Math.max(90, Math.min(stageRect.height - 130, y + jitterY));
+
+            print.style.width = `${width}px`;
+            print.style.left = `${clampedX - width / 2}px`;
+            print.style.top = `${clampedY - width * 0.4}px`;
+            print.style.zIndex = ++zCounter;
+            print.style.opacity = '0';
+            print.style.transform = `translate3d(${-vx * 1.4}px, ${-vy * 1.4}px, 0) scale(0.8) rotate(${rot}deg)`;
+
+            const img = document.createElement('img');
+            img.src = item.src;
+            img.alt = CATEGORIES[item.cat].label;
+            print.appendChild(img);
+
+            // Clicking a discovered print opens it in Lightbox with option to jump to its collection
+            print.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const catPhotos = CATEGORIES[item.cat].photos.map(p => ({ src: p.src, cat: item.cat }));
+                const idx = Math.max(0, catPhotos.findIndex(p => p.src === item.src));
+                openImageModal(catPhotos, idx, true);
+            });
+
+            trailLayer.appendChild(print);
+
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    print.style.opacity = '1';
+                    print.style.transform = `translate3d(${vx * 0.45}px, ${vy * 0.45}px, 0) scale(1) rotate(${rot}deg)`;
+                });
+            });
+
+            // Gently retire oldest print when limit exceeded
+            while (trailLayer.children.length > MAX_TRAIL_PRINTS) {
+                const oldest = trailLayer.firstElementChild;
+                if (!oldest || oldest.dataset.removing) break;
+                oldest.dataset.removing = '1';
+                oldest.style.opacity = '0';
+                oldest.style.transform += ' scale(0.86)';
+                setTimeout(() => oldest.remove(), 450);
+                break;
+            }
+        }
+
+        function clearTrail() {
+            Array.from(trailLayer.children).forEach(el => {
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 300);
+            });
+        }
+
+        function toggleTrailPause() {
+            trailPaused = !trailPaused;
+            document.getElementById('trailToggleBtn').textContent = trailPaused ? 'Resume' : 'Freeze';
+        }
+
+        function scatterRandomBurst() {
+            clearTrail();
+            const rect = homeStage.getBoundingClientRect();
+            const count = window.innerWidth < 768 ? 4 : 6;
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const rx = rect.width * (0.16 + Math.random() * 0.68);
+                    const ry = rect.height * (0.18 + Math.random() * 0.58);
+                    spawnPrintAt(rx, ry, 0, 0);
+                }, i * 95);
+            }
+        }
+
+        // Desktop cursor-trail listener (restricted to #homeStage)
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+        if (isFinePointer && !prefersReducedMotion) {
+            homeStage.addEventListener('mousemove', (e) => {
+                if (currentView !== 'home' || trailPaused) return;
+                // Ignore moves directly over bottom toolbar buttons
+                if (e.target.closest('button, a')) return;
+
+                const rect = homeStage.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const now = performance.now();
+                const dist = Math.hypot(x - lastSpawnX, y - lastSpawnY);
+
+                if (dist > 98 && now - lastSpawnTime > 85) {
+                    const vx = Math.max(-24, Math.min(24, (x - lastSpawnX) * 0.14));
+                    const vy = Math.max(-24, Math.min(24, (y - lastSpawnY) * 0.14));
+                    lastSpawnX = x;
+                    lastSpawnY = y;
+                    lastSpawnTime = now;
+                    spawnPrintAt(x, y, vx, vy);
+                }
+            });
+        }
+
+        // Touch / Click-to-scatter fallback on Homepage
+        homeStage.addEventListener('click', (e) => {
+            if (currentView !== 'home') return;
+            if (e.target.closest('button, a, .trail-print')) return;
+            const rect = homeStage.getBoundingClientRect();
+            spawnPrintAt(e.clientX - rect.left, e.clientY - rect.top, 0, 0);
+        });
+
+        // Initial welcoming scatter on homepage load
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                if (currentView === 'home' && trailLayer.children.length === 0) {
+                    const rect = homeStage.getBoundingClientRect();
+                    const initialPts = window.innerWidth < 768
+                        ? [[0.28, 0.28], [0.72, 0.34], [0.35, 0.68], [0.68, 0.65]]
+                        : [[0.2, 0.28], [0.78, 0.26], [0.22, 0.68], [0.76, 0.68]];
+                    initialPts.forEach(([px, py], i) => {
+                        setTimeout(() => spawnPrintAt(rect.width * px, rect.height * py, 0, 0), 650 + i * 110);
+                    });
+                }
+            }, 100);
+        });
+
+        // =========================================================
+        // FLOATING MOTIF PARALLAX + CUSTOM CURSOR + MAGNETIC HOVER
+        // =========================================================
+        if (isFinePointer && !prefersReducedMotion) {
+            const cursor = document.getElementById('customCursor');
+            const cursorTag = document.getElementById('cursorTag');
+            document.body.classList.add('custom-cursor-on');
+
+            let cx = -100, cy = -100, tx = -100, ty = -100, shown = false;
+
+            window.addEventListener('mousemove', (e) => {
+                tx = e.clientX;
+                ty = e.clientY;
+                if (!shown) {
+                    shown = true;
+                    cursor.style.opacity = '1';
+                }
+
+                // Subtle background motif parallax
+                const nx = e.clientX - window.innerWidth / 2;
+                const ny = e.clientY - window.innerHeight / 2;
+                document.querySelectorAll('.motif[data-depth]').forEach(el => {
+                    const depth = parseFloat(el.getAttribute('data-depth'));
+                    el.style.transform = `translate3d(${(nx * depth).toFixed(1)}px, ${(ny * depth).toFixed(1)}px, 0)`;
+                });
+
+                const hit = e.target.closest('[data-cursor], a, button');
+                cursor.classList.remove('is-link', 'is-photo', 'is-video');
+                if (hit) {
+                    const mode = hit.getAttribute('data-cursor') || 'link';
+                    if (mode === 'photo') {
+                        cursor.classList.add('is-photo');
+                        cursorTag.textContent = 'View';
+                    } else if (mode === 'video') {
+                        cursor.classList.add('is-video');
+                        cursorTag.textContent = 'Play';
+                    } else {
+                        cursor.classList.add('is-link');
+                    }
+                }
+            });
+
+            window.addEventListener('mousedown', () => cursor.classList.add('is-pressed'));
+            window.addEventListener('mouseup', () => cursor.classList.remove('is-pressed'));
+            document.addEventListener('mouseleave', () => {
+                shown = false;
+                cursor.style.opacity = '0';
+            });
+
+            (function loopCursor() {
+                cx += (tx - cx) * 0.24;
+                cy += (ty - cy) * 0.24;
+                cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+                requestAnimationFrame(loopCursor);
+            })();
+
+            // Magnetic navigation buttons
+            document.querySelectorAll('.magnetic-btn').forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const r = btn.getBoundingClientRect();
+                    const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
+                    const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+                    btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = '';
+                });
+            });
+        }
+
+        // =========================================================
+        // IMAGE LIGHTBOX & VIDEO THEATER MODALS
+        // =========================================================
+        const imageModal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImg');
+        const modalCatJump = document.getElementById('modalCatJump');
+        let modalItems = [];
+        let modalIdx = 0;
+
+        function openImageModal(items, index, showCollectionJump = false) {
+            modalItems = items;
+            modalIdx = index;
+            updateModalDisplay(showCollectionJump);
+            imageModal.classList.remove('hidden');
+            imageModal.classList.add('flex');
             document.body.classList.add('modal-open');
         }
 
-        function stepImageTheater(delta) {
-            if (!activeGalleryList.length) return;
-            activeGalleryIndex = (activeGalleryIndex + delta + activeGalleryList.length) % activeGalleryList.length;
-            theaterImage.style.opacity = '0.35';
-            setTimeout(() => {
-                theaterImage.src = activeGalleryList[activeGalleryIndex];
-                theaterImage.style.opacity = '1';
-            }, 90);
+        function updateModalDisplay(showCollectionJump) {
+            const current = modalItems[modalIdx];
+            if (!current) return;
+            modalImg.src = current.src;
+            if (showCollectionJump && current.cat && CATEGORIES[current.cat]) {
+                modalCatJump.textContent = `${CATEGORIES[current.cat].label} →`;
+                modalCatJump.onclick = () => {
+                    closeImageModal();
+                    openCategory(current.cat);
+                };
+                modalCatJump.classList.remove('hidden');
+            } else {
+                modalCatJump.classList.add('hidden');
+            }
         }
 
-        function closeImageTheater() {
-            imageTheaterModal.classList.add('hidden');
-            imageTheaterModal.classList.remove('flex');
-            theaterImage.src = '';
+        function stepImageModal(delta) {
+            if (!modalItems.length) return;
+            modalIdx = (modalIdx + delta + modalItems.length) % modalItems.length;
+            updateModalDisplay(!modalCatJump.classList.contains('hidden'));
+        }
+
+        function closeImageModal() {
+            imageModal.classList.add('hidden');
+            imageModal.classList.remove('flex');
+            modalImg.src = '';
+            document.body.classList.remove('modal-open');
+        }
+
+        const videoModal = document.getElementById('videoModal');
+        const modalIframe = document.getElementById('modalIframe');
+        const modalLocalVideo = document.getElementById('modalLocalVideo');
+
+        function openVideoModal(type, val) {
+            if (type === 'local') {
+                modalIframe.src = '';
+                modalIframe.classList.add('hidden');
+                modalLocalVideo.src = val;
+                modalLocalVideo.classList.remove('hidden');
+                modalLocalVideo.currentTime = 0;
+                modalLocalVideo.play().catch(() => {});
+            } else {
+                modalLocalVideo.pause();
+                modalLocalVideo.src = '';
+                modalLocalVideo.classList.add('hidden');
+                modalIframe.src = `https://www.youtube-nocookie.com/embed/${val}?autoplay=1&modestbranding=1&rel=0`;
+                modalIframe.classList.remove('hidden');
+            }
+            videoModal.classList.remove('hidden');
+            videoModal.classList.add('flex');
+            document.body.classList.add('modal-open');
+        }
+
+        function closeVideoModal() {
+            videoModal.classList.add('hidden');
+            videoModal.classList.remove('flex');
+            modalIframe.src = '';
+            modalLocalVideo.pause();
+            modalLocalVideo.src = '';
             document.body.classList.remove('modal-open');
         }
 
         window.addEventListener('click', (e) => {
-            if (e.target === videoTheaterModal) closeVideoTheater();
-            if (e.target === imageTheaterModal) closeImageTheater();
+            if (e.target === imageModal) closeImageModal();
+            if (e.target === videoModal) closeVideoModal();
         });
 
         window.addEventListener('keydown', (e) => {
-            if (!imageTheaterModal.classList.contains('hidden')) {
-                if (e.key === 'Escape') closeImageTheater();
-                if (e.key === 'ArrowRight') stepImageTheater(1);
-                if (e.key === 'ArrowLeft') stepImageTheater(-1);
-            } else if (!videoTheaterModal.classList.contains('hidden')) {
-                if (e.key === 'Escape') closeVideoTheater();
+            if (!imageModal.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeImageModal();
+                if (e.key === 'ArrowRight') stepImageModal(1);
+                if (e.key === 'ArrowLeft') stepImageModal(-1);
+            } else if (!videoModal.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeVideoModal();
             }
         });
 
         // =========================================================
-        // CAMERA LENS INTERACTIVE CURSOR + SHUTTER PULSE
+        // CONTACT INTERACTIONS & EASTER EGGS
         // =========================================================
-        (function initLensCursor() {
-            if (!window.matchMedia('(pointer: fine)').matches) return;
+        let selectedTopic = 'Photography';
 
-            const cursor = document.getElementById('lensCursor');
-            const label = document.getElementById('lensLabel');
-            document.body.classList.add('has-lens-cursor');
-
-            let targetX = -100, targetY = -100;
-            let currentX = -100, currentY = -100;
-            let visible = false;
-
-            window.addEventListener('mousemove', (e) => {
-                targetX = e.clientX;
-                targetY = e.clientY;
-                if (!visible) {
-                    visible = true;
-                    cursor.style.opacity = '1';
-                }
-
-                const el = e.target.closest('[data-cursor], a, button');
-                cursor.classList.remove('cursor-photo', 'cursor-video', 'cursor-interactive');
-
-                if (el) {
-                    const type = el.getAttribute('data-cursor') || 'interactive';
-                    if (type === 'photo') {
-                        cursor.classList.add('cursor-photo');
-                        label.textContent = 'FOCUS';
-                    } else if (type === 'video') {
-                        cursor.classList.add('cursor-video');
-                        label.textContent = 'PLAY';
-                    } else {
-                        cursor.classList.add('cursor-interactive');
-                    }
-                }
+        function selectStamp(btn, topic) {
+            selectedTopic = topic;
+            document.querySelectorAll('.stamp-btn').forEach(b => {
+                b.className = 'stamp-btn px-3 py-1 rounded-sm border border-vellum/20 text-vellum/70 text-[11px] uppercase tracking-[0.16em] hover:border-vellum/50';
             });
+            btn.className = 'stamp-btn px-3 py-1 rounded-sm border border-ochre bg-ochre/15 text-ochre text-[11px] uppercase tracking-[0.16em]';
+            const stamp = document.getElementById('postageStamp');
+            stamp.classList.toggle('rotate-3');
+            stamp.classList.toggle('-rotate-3');
+        }
 
-            window.addEventListener('mousedown', () => {
-                cursor.classList.add('cursor-shutter');
+        function copyEmail() {
+            navigator.clipboard?.writeText('akanshap033@gmail.com').then(() => {
+                const btn = document.getElementById('copyEmailBtn');
+                btn.textContent = 'Copied';
+                setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
             });
-            window.addEventListener('mouseup', () => {
-                cursor.classList.remove('cursor-shutter');
-            });
-            document.addEventListener('mouseleave', () => {
-                visible = false;
-                cursor.style.opacity = '0';
-            });
+        }
 
-            function animateCursor() {
-                currentX += (targetX - currentX) * 0.22;
-                currentY += (targetY - currentY) * 0.22;
-                cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
-                requestAnimationFrame(animateCursor);
+        function dispatchPostcard(e) {
+            e.preventDefault();
+            const name = document.getElementById('postcardName').value.trim();
+            const note = document.getElementById('postcardNote').value.trim();
+            const subject = encodeURIComponent(`[${selectedTopic}] Note from ${name}`);
+            const body = encodeURIComponent(`${note}\n\n— ${name}`);
+            document.getElementById('dispatchStatus').textContent = 'Opening mail client...';
+            window.location.href = `mailto:akanshap033@gmail.com?subject=${subject}&body=${body}`;
+        }
+
+        function toggleMoodEgg() {
+            document.body.classList.toggle('mood-amber');
+        }
+
+        // =========================================================
+        // SCROLL REVEALS & INITIAL HASH ROUTE
+        // =========================================================
+        let revealObs;
+        function observeReveals() {
+            if (revealObs) revealObs.disconnect();
+            if (prefersReducedMotion) {
+                document.querySelectorAll('.reveal-node').forEach(n => n.classList.add('is-visible'));
+                return;
             }
-            animateCursor();
-        })();
-
-        // =========================================================
-        // AMBIENT FIREFLY & POLLEN MOVING BACKGROUND CANVAS
-        // =========================================================
-        (function initFireflies() {
-            const canvas = document.getElementById('fireflyCanvas');
-            const ctx = canvas.getContext('2d');
-            let width = canvas.width = window.innerWidth;
-            let height = canvas.height = window.innerHeight;
-            let mouseX = width / 2;
-            let mouseY = height / 2;
-
-            window.addEventListener('resize', () => {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
-            });
-
-            window.addEventListener('mousemove', (e) => {
-                mouseX = e.clientX;
-                mouseY = e.clientY;
-
-                // Subtle parallax on hero ornament & mist
-                const dx = (e.clientX / width - 0.5) * 26;
-                const dy = (e.clientY / height - 0.5) * 26;
-                const heroParallax = document.getElementById('heroParallax');
-                if (heroParallax) {
-                    heroParallax.style.transform = `translate3d(${dx * -0.6}px, ${dy * -0.6}px, 0)`;
-                }
-            });
-
-            const count = Math.min(44, Math.max(20, Math.floor(width / 36)));
-            const motes = Array.from({ length: count }, () => ({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                r: 0.9 + Math.random() * 2.1,
-                vx: (Math.random() - 0.5) * 0.32,
-                vy: -0.15 - Math.random() * 0.35,
-                phase: Math.random() * Math.PI * 2,
-                warm: Math.random() > 0.45
-            }));
-
-            function draw() {
-                ctx.clearRect(0, 0, width, height);
-                for (const m of motes) {
-                    m.phase += 0.018;
-                    const driftX = Math.sin(m.phase) * 0.25;
-
-                    // Gentle cursor breeze repulsion
-                    const distX = m.x - mouseX;
-                    const distY = m.y - mouseY;
-                    const dist = Math.hypot(distX, distY);
-                    if (dist < 130 && dist > 0) {
-                        const push = (130 - dist) / 130;
-                        m.x += (distX / dist) * push * 0.85;
-                        m.y += (distY / dist) * push * 0.85;
-                    }
-
-                    m.x += m.vx + driftX;
-                    m.y += m.vy;
-
-                    if (m.y < -10) { m.y = height + 10; m.x = Math.random() * width; }
-                    if (m.x < -10) m.x = width + 10;
-                    if (m.x > width + 10) m.x = -10;
-
-                    const alpha = 0.22 + (Math.sin(m.phase * 1.4) + 1) * 0.24;
-                    ctx.beginPath();
-                    ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-                    ctx.fillStyle = m.warm
-                        ? `rgba(216, 166, 108, ${alpha})`
-                        : `rgba(143, 179, 146, ${alpha})`;
-                    ctx.fill();
-                }
-                requestAnimationFrame(draw);
-            }
-            draw();
-        })();
-
-        // =========================================================
-        // SUBTLE 3D TILT ON VIDEO CARDS & SCROLL PROGRESS + REVEALS
-        // =========================================================
-        document.querySelectorAll('.tilt-card').forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = (e.clientX - rect.left) / rect.width - 0.5;
-                const y = (e.clientY - rect.top) / rect.height - 0.5;
-                card.style.transform = `perspective(950px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg)`;
-            });
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = 'perspective(950px) rotateX(0deg) rotateY(0deg)';
-            });
-        });
-
-        window.addEventListener('scroll', () => {
-            const doc = document.documentElement;
-            const scrollable = doc.scrollHeight - doc.clientHeight;
-            const progress = scrollable > 0 ? (doc.scrollTop / scrollable) * 100 : 0;
-            document.getElementById('scrollProgress').style.width = `${progress}%`;
-        });
-
-        let revealObserver;
-        function observeRevealItems() {
-            if (revealObserver) revealObserver.disconnect();
-            revealObserver = new IntersectionObserver((entries) => {
+            revealObs = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('is-visible');
-                        revealObserver.unobserve(entry.target);
+                        revealObs.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+            }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
 
-            document.querySelectorAll('.tab-panel.active .reveal-item').forEach(el => {
-                revealObserver.observe(el);
+            document.querySelectorAll('.page-view.is-active .reveal-node').forEach(el => {
+                revealObs.observe(el);
             });
         }
 
-        // =========================================================
-        // INITIALIZE PAGE & HASH ROUTING
-        // =========================================================
-        renderHomeHighlights();
-        renderPhotography('all');
-
-        const initialHash = window.location.hash.replace('#', '');
-        const hashAlias = initialHash === 'cinema' ? 'motion-and-direction' : initialHash;
-        if (TAB_LABELS[hashAlias]) {
-            switchTab(hashAlias, false);
-        } else {
-            observeRevealItems();
-        }
+        // Handle deep links like #portfolio/wildlife, #about, #contact
+        (function initRoute() {
+            const raw = window.location.hash.replace('#', '');
+            if (raw.startsWith('portfolio/')) {
+                const sub = raw.split('/')[1];
+                openCategory(CATEGORIES[sub] ? sub : 'street');
+            } else if (VIEW_LABELS[raw]) {
+                navigateTo(raw, false);
+            } else {
+                observeReveals();
+            }
+        })();
     </script>
 </body>
 </html>
