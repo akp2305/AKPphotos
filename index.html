@@ -424,9 +424,18 @@
         .video-feature {
             grid-column: 1 / -1;
         }
-
+        .video-card {
+            display: flex;
+            flex-direction: column;
+        }
+        .video-copy {
+            margin-bottom: var(--space-24);
+        }
+        .video-role {
+            margin-bottom: var(--space-16);
+        }
         .video-thumb {
-            margin-top: var(--space-16);
+            margin-top: auto;
         }
 
         .site-footer {
@@ -649,9 +658,18 @@
             <div class="video-grid">
 
                 <!-- India in Motion -->
-                <div class="video-feature" data-aos="fade-up">
-                    <span class="accent-label">Short Form Video</span>
-                    <h3 class="project-title">India in Motion</h3>
+                <div class="video-feature video-card" data-aos="fade-up">
+                    <div class="video-copy">
+                        <span class="accent-label">Short Form Video</span>
+                        <h3 class="project-title">India in Motion</h3>
+                        <span class="accent-label video-role">Role: Concept, Script, Direction, Videography, Editing</span>
+                        <p>
+                            The idea came from a conversation that happens in a lot of Indian homes, parents telling their kids to put the phone down and go see the world, and kids having a more practical plan. I wanted to take that everyday exchange, and the way we think and talk about travel here, and turn it into a short video.
+                        </p>
+                        <p>
+                            I wrote the script around that conversation, shot the footage and edited it myself. The video is a short mother-daughter exchange followed by footage of Indian landscapes and travel, made as my entry for Canon's India in Motion campaign competition.
+                        </p>
+                    </div>
                     <div onclick="openLocalVideoTheater('video/India in motion.mp4')"
                          class="video-thumb group relative aspect-video overflow-hidden rounded-sm border border-white/5 bg-zinc-900 shadow-2xl cursor-pointer">
                         <video
@@ -671,13 +689,18 @@
                 </div>
 
                 <!-- Promo -->
-                <div data-aos="fade-up">
-                    <span class="accent-label">Promotional Media</span>
-                    <h3 class="project-title">Cinematic Previews (PROMO LCA 2025)</h3>
-                    <p>
-                        A rhythmic and high-energy musical promotional showcase built on core themes of personal adventure,
-                        timing, companionship, and celestial wonders.
-                    </p>
+                <div class="video-card" data-aos="fade-up">
+                    <div class="video-copy">
+                        <span class="accent-label">Promotional Media</span>
+                        <h3 class="project-title">PROMO LCA 2025</h3>
+                        <span class="accent-label video-role">Role: Concept, Shot Planning, Videography</span>
+                        <p>
+                            A fest depends on the time, energy and coordination of many people, and most of that effort goes unseen. This promo was built around that idea, bringing the people behind the event into the frame alongside the spirit of the fest itself.
+                        </p>
+                        <p>
+                            The concept covered what to shoot, the look and feel, and how the video would be presented, with the shoot handled by me. The tone is upbeat, designed to hook the viewer quickly. Made to promote Lights Camera &amp; Action 2025, my department's annual fest.
+                        </p>
+                    </div>
                     <div onclick="openVideoTheater('ROGhgz8qKb0')"
                          class="video-thumb group relative aspect-video overflow-hidden rounded-sm border border-white/5 bg-zinc-900 shadow-2xl cursor-pointer">
                         <img
@@ -695,18 +718,26 @@
                 </div>
 
                 <!-- Short Film -->
-                <div data-aos="fade-up">
-                    <span class="accent-label">Independent Film Production</span>
-                    <h3 class="project-title">KHEL — Short Film</h3>
-                    <p>
-                        An emotional narrative exploring sports, perseverance, trust, competition, and friendship.
-                        Roles: Director, Cinematographer, Editor.
-                    </p>
+                <div class="video-card" data-aos="fade-up">
+                    <div class="video-copy">
+                        <span class="accent-label">Independent Film Production</span>
+                        <h3 class="project-title">KHEL (Short Film)</h3>
+                        <span class="accent-label video-role">Role: Direction, Videography, Editing</span>
+                        <p>
+                            KHEL is about what happens to friendships in the world of sport, where selection, competition and power can turn the people closest to you into the ones who let you down. The film follows two players going through this in different ways. It stays honest about the choices they have, sometimes you fight back, and sometimes leaving is how you choose yourself.
+                        </p>
+                        <p>
+                            It is shot in a naturalistic style, closer to real life, so the story feels real.
+                        </p>
+                        <p>
+                            As director, I took the film from ideation to the final output, coordinating with the team through planning, shooting and post-production. My main involvement was behind the camera, and in editing.
+                        </p>
+                    </div>
                     <div onclick="openVideoTheater('i1T090PPQ9Q')"
                          class="video-thumb group relative aspect-video overflow-hidden rounded-sm border border-white/5 bg-zinc-900 shadow-2xl cursor-pointer">
                         <img
                             src="https://img.youtube.com/vi/i1T090PPQ9Q/hqdefault.jpg"
-                            alt="KHEL Short Film"
+                            alt="KHEL (Short Film)"
                             loading="lazy"
                             class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
                         <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition"></div>
