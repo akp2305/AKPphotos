@@ -118,6 +118,7 @@
             line-height: var(--lh-body);
             overflow-x: hidden;
             max-width: 100%;
+            -webkit-tap-highlight-color: transparent;
         }
 
         h1, h2, h3 {
@@ -152,12 +153,17 @@
         .hero-title {
             font-size: var(--fs-hero);
             line-height: var(--lh-hero);
-            margin-bottom: var(--space-16);
+            margin-bottom: var(--space-32);
             text-align: center;
         }
         @media (min-width: 640px) {
             .hero-line-one {
                 white-space: nowrap;
+            }
+        }
+        @media (max-width: 768px) {
+            .hero-title {
+                margin-bottom: var(--space-24);
             }
         }
 
@@ -212,6 +218,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            min-height: var(--space-48);
             padding: var(--space-16) var(--space-24);
             border: 1px solid var(--border-strong);
             background-color: var(--bg-surface);
@@ -225,6 +232,7 @@
         }
 
         .filter-btn {
+            min-height: var(--space-48);
             padding: var(--space-8) var(--space-16);
             border: 1px solid var(--border-subtle);
             color: var(--text-secondary);
@@ -242,7 +250,7 @@
         }
 
         /* =========================================================
-           SHARED CONTAINER & SECTION SPACING
+           SHARED CONTAINER, NAVIGATION & SECTION SPACING
            ========================================================= */
         .site-container {
             width: 100%;
@@ -259,24 +267,59 @@
             z-index: 40;
             padding-top: var(--space-24);
             padding-bottom: var(--space-24);
-            background-color: rgba(5, 5, 5, 0.85);
+            background-color: rgba(5, 5, 5, 0.9);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-subtle);
         }
 
         .nav-inner {
             display: flex;
-            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: var(--space-16) var(--space-32);
+            gap: var(--space-16);
         }
 
         .nav-links {
             display: flex;
-            flex-wrap: wrap;
             align-items: center;
-            gap: var(--space-16) var(--space-32);
+            gap: var(--space-32);
+        }
+
+        .nav-toggle {
+            display: none;
+            align-items: center;
+            gap: var(--space-8);
+            min-height: var(--space-48);
+            padding: var(--space-8) var(--space-16);
+            border: 1px solid var(--border-strong);
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+        }
+
+        .mobile-drawer {
+            display: none;
+            padding-top: var(--space-16);
+            margin-top: var(--space-16);
+            border-top: 1px solid var(--border-subtle);
+        }
+        .mobile-drawer.is-open {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-8);
+        }
+        .mobile-drawer .nav-link {
+            display: flex;
+            align-items: center;
+            min-height: var(--space-48);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .nav-toggle {
+                display: inline-flex;
+            }
         }
 
         .hero-section {
@@ -311,6 +354,12 @@
             gap: var(--space-16);
         }
 
+        @media (max-width: 640px) {
+            .hero-actions .site-btn {
+                width: 100%;
+            }
+        }
+
         .filter-section {
             padding-top: var(--space-48);
             border-top: 1px solid var(--border-subtle);
@@ -319,7 +368,7 @@
         .filter-row {
             display: flex;
             flex-wrap: wrap;
-            gap: var(--space-16);
+            gap: var(--space-8);
         }
 
         .content-section {
@@ -425,6 +474,7 @@
             transition: color 0.25s ease;
             display: inline-flex;
             align-items: center;
+            min-height: var(--space-32);
             gap: var(--space-8);
         }
         .footer-link:hover {
@@ -455,6 +505,23 @@
             transform: scale(1.04);
             filter: grayscale(0%) brightness(1);
         }
+        /* Show full natural colors on touchscreens where hover does not apply */
+        @media (hover: none) {
+            .img-hover-effect {
+                filter: none;
+            }
+        }
+
+        /* Modals */
+        .modal-close-btn,
+        .modal-step-btn {
+            position: absolute;
+            z-index: 60;
+            width: var(--space-48);
+            height: var(--space-48);
+            padding: 0;
+            border-radius: 9999px;
+        }
 
         .modal-open {
             overflow: hidden !important;
@@ -465,11 +532,24 @@
 
     <!-- Navigation -->
     <nav class="site-nav">
-        <div class="site-container nav-inner">
-            <a href="#" class="nav-link nav-link-brand">AKANKSHA PRIYA</a>
-            <div class="nav-links">
-                <a href="#gallery" class="nav-link">Photography</a>
-                <a href="#motion-and-direction" class="nav-link">Motion &amp; Direction</a>
+        <div class="site-container">
+            <div class="nav-inner">
+                <a href="#" class="nav-link nav-link-brand">AKANKSHA PRIYA</a>
+
+                <div class="nav-links">
+                    <a href="#gallery" class="nav-link">Photography</a>
+                    <a href="#motion-and-direction" class="nav-link">Motion &amp; Direction</a>
+                </div>
+
+                <button id="navToggle" type="button" onclick="toggleMobileNav()" aria-expanded="false" aria-controls="mobileDrawer" class="nav-link nav-toggle">
+                    <span>Menu</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+            </div>
+
+            <div id="mobileDrawer" class="mobile-drawer">
+                <a href="#gallery" onclick="closeMobileNav()" class="nav-link">Photography</a>
+                <a href="#motion-and-direction" onclick="closeMobileNav()" class="nav-link">Motion &amp; Direction</a>
             </div>
         </div>
     </nav>
@@ -480,7 +560,10 @@
             <h1 class="hero-title"><span class="hero-line-one">Visual Content Creator</span><br>Photography, Videography &amp; Design</h1>
             <div class="hero-copy">
                 <p>
-                    I'm Akanksha, a visual content creator working across photography, videography and design. I studied Multimedia and Mass Communication at the University of Delhi, and since graduating I've worked as a Content &amp; Brand Associate at Altitude Living Private Limited, an early-stage venture where I was the whole content team. I handled research, ideas, shoots, edits, design and publishing for an art page, and developed early brand concepts for a new label. I work in Photoshop, Premiere Pro, After Effects and Audition.
+                    I'm Akanksha, a visual content creator working across photography, videography and design. I studied Multimedia and Mass Communication at the University of Delhi, and since graduating I've worked as a Content &amp; Brand Associate at Altitude Living Private Limited, an early-stage venture where I was the whole content team.
+                </p>
+                <p>
+                    I handled research, ideas, shoots, edits, design and publishing for an art page, and developed early brand concepts for a new label. I work in Photoshop, Premiere Pro, After Effects and Audition.
                 </p>
                 <p>
                     Looking for my next role in content, creative production or media. If you're building something and need someone who can take it from idea to finished piece, I'd like to hear about it.
@@ -508,7 +591,7 @@
 
         <!-- Wildlife & Nature -->
         <section id="sec-wildlife" data-cat-section="wildlife" class="site-container content-section">
-            <h2 class="section-heading" data-aos="fade-right">Wildlife &amp; Nature</h2>
+            <h2 class="section-heading" data-aos="fade-up">Wildlife &amp; Nature</h2>
             <div class="photo-grid">
                 <div class="group photo-card"><img src="photography/wildlife/108 moon-3.png" alt="Wildlife &amp; Nature" loading="lazy" class="w-full h-auto img-hover-effect"></div>
                 <div class="group photo-card"><img src="photography/wildlife/108 moon-24.png" alt="Wildlife &amp; Nature" loading="lazy" class="w-full h-auto img-hover-effect"></div>
@@ -533,7 +616,7 @@
 
         <!-- Street & People -->
         <section id="sec-street" data-cat-section="street" class="site-container content-section">
-            <h2 class="section-heading" data-aos="fade-right">Street &amp; People</h2>
+            <h2 class="section-heading" data-aos="fade-up">Street &amp; People</h2>
             <div class="photo-grid">
                 <div class="group photo-card"><img src="photography/street/Street 1-2.png" alt="Street &amp; People" loading="lazy" class="w-full h-auto img-hover-effect"></div>
                 <div class="group photo-card"><img src="photography/street/108 moon-25.png" alt="Street &amp; People" loading="lazy" class="w-full h-auto img-hover-effect"></div>
@@ -546,7 +629,7 @@
 
         <!-- Mobile Photography -->
         <section id="sec-mobile" data-cat-section="mobile" class="site-container content-section">
-            <h2 class="section-heading" data-aos="fade-right">Mobile Photography</h2>
+            <h2 class="section-heading" data-aos="fade-up">Mobile Photography</h2>
             <div class="photo-grid">
                 <div class="group photo-card"><img src="photography/mobile photography/108 moon-8.png" alt="Mobile Photography" loading="lazy" class="w-full h-auto img-hover-effect"></div>
                 <div class="group photo-card"><img src="photography/mobile photography/108 moon-20.png" alt="Mobile Photography" loading="lazy" class="w-full h-auto img-hover-effect"></div>
@@ -567,7 +650,7 @@
 
                 <!-- India in Motion -->
                 <div class="video-feature" data-aos="fade-up">
-                    <span class="accent-label">Travel &amp; Motion Film</span>
+                    <span class="accent-label">Short Form Video</span>
                     <h3 class="project-title">India in Motion</h3>
                     <div onclick="openLocalVideoTheater('video/India in motion.mp4')"
                          class="video-thumb group relative aspect-video overflow-hidden rounded-sm border border-white/5 bg-zinc-900 shadow-2xl cursor-pointer">
@@ -657,7 +740,7 @@
 
     <!-- LIGHTBOX CINEMA THEATER POPUP (YouTube + Local MP4) -->
     <div id="videoTheaterModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/95 backdrop-blur-xl transition-all duration-300">
-        <button onclick="closeVideoTheater()" aria-label="Close video" class="site-btn absolute top-4 right-4 w-12 h-12 rounded-full z-50" style="padding: 0;">
+        <button onclick="closeVideoTheater()" aria-label="Close video" class="site-btn modal-close-btn top-4 right-4">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
         <div class="w-full max-w-5xl aspect-video bg-zinc-950 border border-white/10 rounded-sm overflow-hidden shadow-2xl relative">
@@ -666,14 +749,20 @@
         </div>
     </div>
 
-    <!-- LIGHTBOX IMAGE THEATER POPUP -->
+    <!-- LIGHTBOX IMAGE THEATER POPUP (Swipe + Prev/Next on Mobile & Desktop) -->
     <div id="imageTheaterModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/95 backdrop-blur-xl transition-all duration-300">
-        <button onclick="closeImageTheater()" aria-label="Close image" class="site-btn absolute top-4 right-4 w-12 h-12 rounded-full z-55" style="padding: 0;">
+        <button onclick="closeImageTheater()" aria-label="Close image" class="site-btn modal-close-btn top-4 right-4">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+        <button onclick="stepImageTheater(-1)" aria-label="Previous photograph" class="site-btn modal-step-btn left-4 top-1/2 -translate-y-1/2">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
         <div class="max-w-full max-h-[calc(100svh-4rem)] flex items-center justify-center p-4 relative">
             <img id="theaterImage" class="max-w-full max-h-[calc(100svh-6rem)] object-contain rounded-sm shadow-2xl border border-white/5" src="" alt="">
         </div>
+        <button onclick="stepImageTheater(1)" aria-label="Next photograph" class="site-btn modal-step-btn right-4 top-1/2 -translate-y-1/2">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
     </div>
 
     <!-- Scripts -->
@@ -681,10 +770,24 @@
     <script>
         AOS.init({
             once: true,
-            offset: 80,
-            duration: 900,
+            offset: 64,
+            duration: 800,
             easing: 'ease-out-cubic',
         });
+
+        // Mobile Navigation Drawer
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const navToggle = document.getElementById('navToggle');
+
+        function toggleMobileNav() {
+            const isOpen = mobileDrawer.classList.toggle('is-open');
+            navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        function closeMobileNav() {
+            mobileDrawer.classList.remove('is-open');
+            navToggle.setAttribute('aria-expanded', 'false');
+        }
 
         // Category Filter
         function filterCategory(cat) {
@@ -740,16 +843,35 @@
             document.body.classList.remove('modal-open');
         }
 
-        // Image Lightbox Controls
+        // Image Lightbox Controls (with Prev/Next + Mobile Touch Swipe)
         const imageTheaterModal = document.getElementById('imageTheaterModal');
         const theaterImage = document.getElementById('theaterImage');
+        const galleryImages = Array.from(document.querySelectorAll('img.img-hover-effect'));
+        let activeImageIndex = 0;
 
-        function openImageTheater(src, alt) {
-            theaterImage.src = src;
-            theaterImage.alt = alt;
+        function visibleGalleryImages() {
+            return galleryImages.filter(img => {
+                const sec = img.closest('[data-cat-section]');
+                return !sec || !sec.classList.contains('hidden');
+            });
+        }
+
+        function openImageTheater(imgEl) {
+            const visible = visibleGalleryImages();
+            activeImageIndex = Math.max(0, visible.indexOf(imgEl));
+            theaterImage.src = imgEl.src;
+            theaterImage.alt = imgEl.alt;
             imageTheaterModal.classList.remove('hidden');
             imageTheaterModal.classList.add('flex');
             document.body.classList.add('modal-open');
+        }
+
+        function stepImageTheater(delta) {
+            const visible = visibleGalleryImages();
+            if (!visible.length) return;
+            activeImageIndex = (activeImageIndex + delta + visible.length) % visible.length;
+            theaterImage.src = visible[activeImageIndex].src;
+            theaterImage.alt = visible[activeImageIndex].alt;
         }
 
         function closeImageTheater() {
@@ -759,13 +881,26 @@
             document.body.classList.remove('modal-open');
         }
 
-        // Bind click listeners to gallery photos
-        document.querySelectorAll('img.img-hover-effect').forEach(img => {
+        galleryImages.forEach(img => {
             img.classList.add('cursor-pointer');
             img.addEventListener('click', function() {
-                openImageTheater(this.src, this.alt);
+                openImageTheater(this);
             });
         });
+
+        // Touch swipe support inside image lightbox
+        let touchStartX = 0;
+        imageTheaterModal.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+        imageTheaterModal.addEventListener('touchend', (e) => {
+            if (e.changedTouches.length === 1) {
+                const dx = e.changedTouches[0].clientX - touchStartX;
+                if (Math.abs(dx) > 48) {
+                    stepImageTheater(dx < 0 ? 1 : -1);
+                }
+            }
+        }, { passive: true });
 
         window.addEventListener('click', function(e) {
             if (e.target === videoTheaterModal) closeVideoTheater();
@@ -773,9 +908,12 @@
         });
 
         window.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                if (!videoTheaterModal.classList.contains('hidden')) closeVideoTheater();
-                if (!imageTheaterModal.classList.contains('hidden')) closeImageTheater();
+            if (!videoTheaterModal.classList.contains('hidden') && e.key === 'Escape') {
+                closeVideoTheater();
+            } else if (!imageTheaterModal.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeImageTheater();
+                if (e.key === 'ArrowRight') stepImageTheater(1);
+                if (e.key === 'ArrowLeft') stepImageTheater(-1);
             }
         });
     </script>
